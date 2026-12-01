@@ -8,7 +8,7 @@ test('Hub snapshot partitions into visible apps, games, merged editions and entr
   assert.equal(hubProjects.length,35);
   assert.deepEqual(featuredHubIds,['gamespec-relay','planmap','codex-multi-thread-workbench']);
   assert.equal(hubApps.length,18);
-  assert.equal(hubGames.length,5);
+  assert.equal(hubGames.length,4);
   assert.ok(hubApps.every(project=>project.status!=='game'));
   assert.ok(hubGames.every(project=>project.status==='game'));
   const partition=[...featuredHubIds,...hubApps.map(p=>p.id),...hubGames.map(p=>p.id),...Object.values(hubGameEditions),...excludedHubIds];
@@ -16,7 +16,7 @@ test('Hub snapshot partitions into visible apps, games, merged editions and entr
   const apps=renderHubTools(),games=renderHubGames();
   assert.equal((apps.match(/class="hub-tool-feature"/gu)||[]).length,3);
   assert.equal((apps.match(/class="hub-catalog-item"/gu)||[]).length,18);
-  assert.equal((games.match(/class="ai-game-card"/gu)||[]).length,5);
+  assert.equal((games.match(/class="ai-game-card"/gu)||[]).length,4);
   for(const id of excludedHubIds.filter(id=>id!=='hub'))assert.ok(!apps.includes('id="hub-'+id+'"')&&!games.includes('id="hub-'+id+'"'),id);
 });
 

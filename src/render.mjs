@@ -145,12 +145,12 @@ export function renderHome(aiHtml='') {
     ...taptapGames.map(game => [game.slug,renderTapTapCard(game)]),
     ...hubGames.map(game => [game.id,renderHubGames([game])]),
     ['ring-haven',renderRingHavenEntry()],
-    ['poetry-letters',renderRecentGameEntry(recent('poetry-letters'))],
+    ['poetry-letters',renderRecentGameEntry(recent('poetry-letters'),{legacyAnchor:'hub-fill-what'})],
     ['nanjie-repair-shop',renderNanjieEntry()],
     ['zhuyin-jianghu',renderZhuyinEntry()],
   ]);
   const mobileOrder = [
-    'jigmeme','sticker-scenery','ring-haven','after-hours-stall','fill-what','poetry-letters',
+    'jigmeme','sticker-scenery','ring-haven','after-hours-stall','poetry-letters',
     'xiang-le-ge-xiang','zhuanglege-sha','nang-keng-pai-pai-xiang','icecream-master','food-car',
     'wangwang-stack','coin-forge','nanjie-repair-shop','repair-day','your-child','my-life',
     'lunar-freight','throne-war','daynight-fate','fengshen-duel','tiankeng','zhuyin-jianghu',

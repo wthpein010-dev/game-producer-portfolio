@@ -1,0 +1,32 @@
+{
+  "version": "0.52.60",
+  "versionCode": 116,
+  "platform": "Android 模拟器",
+  "source": "隐藏图案教程独立开发试玩包",
+  "shots": [
+    {
+      "id": "hidden-guide",
+      "width": 1080,
+      "height": 1920,
+      "alt": "开盘后弹出隐藏图案说明，示范怎样将碎片拼成星星",
+      "caption": "Android 独立开发试玩 0.52.60 的模拟器画面，首次接触隐藏图案。",
+      "source": "01-new-guide.png",
+      "sourceSha256": "8c9840881b6cf8716efb1bd341a82827935ebf7a0d33ff9fec7346b13c010469",
+      "sha256": "4d2e1a5e37e03fc0233b6b367f20d8aa4e763aa927596515482a4c1ae8ce58f3",
+      "src": "assets/taptap/jigmeme/hidden-lesson/hidden-guide.webp",
+      "label": "首遇隐藏图案后看演示"
+    },
+    {
+      "id": "hidden-lesson-replay",
+      "width": 1080,
+      "height": 1920,
+      "alt": "玩家从玩法说明手动重看隐藏图案短教程",
+      "caption": "Android 独立开发试玩 0.52.60 的模拟器画面，教程可手动重看。",
+      "source": "07-manual-replay.png",
+      "sourceSha256": "a202161e3b363c15611f99403a553974cc5f38b31684d7d9b04ed5cf05eb983f",
+      "sha256": "dd77cd4009dcc5ba939d1764b57d7db5ec298cf712483c6830eed6811582636b",
+      "src": "assets/taptap/jigmeme/hidden-lesson/hidden-lesson-replay.webp",
+      "label": "可从玩法说明主动重看"
+    }
+  ]
+}

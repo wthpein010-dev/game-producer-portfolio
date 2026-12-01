@@ -17,7 +17,7 @@ export const hubGameEditions = {
 // outside the portfolio's publication scope for project data and prototypes.
 export const excludedHubIds = [
   'hub', 'clickflow', 'brick-character-copy-preview', 'trinket-market',
-  'v-curve-tool', 'holiday-gifts', 'announcement-center',
+  'v-curve-tool', 'holiday-gifts', 'announcement-center', 'fill-what',
 ];
 
 const standaloneProjects = hubProjects.filter(project =>
@@ -113,7 +113,6 @@ function renderCatalogCard(project) {
 
 const gameLabels = {
   'zhuanglege-sha': { tags: ['行李安检', 'X 光视图', '闯关判断'], status: 'Unity 网页试玩' },
-  'fill-what': { tags: ['成语填字', '诗意来信', '过关结算'], status: 'Unity 小游戏原型' },
   'xiang-le-ge-xiang': { tags: ['推箱解谜', '地图探索', '两关挑战'], status: '网页试玩原型' },
   'nang-keng-pai-pai-xiang': { tags: ['火候与温区', '订单顺序', '十关解谜'], status: 'Unity 网页试玩' },
   'lighthouse-rescue': { tags: ['合作救援', '风暴航行', '修船照明'], status: 'WebGL 本地模拟' },

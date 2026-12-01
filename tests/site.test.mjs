@@ -514,7 +514,7 @@ test('AI game cards use one attributable landscape cover and aligned content row
   const cards=nodes(section,n=>hasClass(n,'ai-game-card'));
   const {covers}=JSON.parse(await readFile(join(root,'assets/ai-game-covers/manifest.json'),'utf8'));
   const coversBySource=new Map(Object.values(covers).map(cover=>[cover.src,cover]));
-  assert.equal(cards.length,31);
+  assert.equal(cards.length,30);
   for(const card of cards){
     const children=card.children.filter(child=>typeof child!=='string');
     assert.deepEqual(children.map(n=>n.tag),['header','figure','p','ul','p','footer']);
@@ -562,7 +562,7 @@ test('Fading Shadows links the personal-works card to the verified game design c
 
 test('All AI game details show play and design without standalone role and version panels',async()=>{
   const {home,gamePages,hubGamePages}=await site();
-  assert.equal(gamePages.length,31);
+  assert.equal(gamePages.length,30);
   for(const detail of gamePages){
     const main=one(detail.document,n=>n.tag==='main','Game details');
     assert.ok(nodes(main,n=>n.tag==='h2').length>=2,detail.path);
@@ -581,20 +581,33 @@ test('All AI game details show play and design without standalone role and versi
   }
 });
 
+test('Poetry Letters replaces the older word puzzle in the mobile catalog', async () => {
+  const {home}=await site();
+  const mobile=one(home.document,node=>node.attrs.id==='mobile-games','Mobile projects');
+  const featured=mobile.children.find(node=>typeof node!=='string'&&hasClass(node,'ai-game-grid'));
+  const current=one(featured,node=>node.tag==='article'&&node.attrs.id==='poetry-letters','Featured Poetry Letters card');
+  one(current,node=>node.attrs.id==='hub-fill-what','Former homepage anchor');
+  assert.equal(nodes(mobile,node=>node.tag==='article'&&node.attrs.id==='poetry-letters').length,1);
+  assert.doesNotMatch(textOf(mobile),/填了个啥/u);
+  const former=await page('projects/hub-fill-what/index.html');
+  one(former.document,node=>node.tag==='meta'&&node.attrs.content==='0; url=../poetry-letters/','Former project redirect');
+  one(former.document,node=>node.tag==='a'&&node.attrs.href==='../poetry-letters/','Redirect fallback');
+});
+
 test('Before Sign Off presents the Windows trial as a computer project', async () => {
   const {home,gamePages}=await site();
   const catalog=one(home.document,node=>node.attrs.id==='hub-games','Computer and web works');
   const card=one(catalog,node=>node.attrs.id==='before-sign-off','Before Sign Off card');
-  assert.match(textOf(card), /Windows 0\.5\.5 本地试玩/u);
+  assert.match(textOf(card), /Windows 0\.5\.26 本地试玩/u);
   one(card,node=>node.tag==='a'&&node.attrs.href==='projects/before-sign-off/','Story case link');
   const detail=gamePages.find(page=>page.path==='projects/before-sign-off/index.html');
-  for (const id of ['opening','choice','story-map','chapters']) {
+  for (const id of ['opening','choice','evidence','story-map','chapters','endings']) {
     const part=one(detail.document,node=>node.tag==='article'&&node.attrs.id===id,'Interactive story case');
     const original='../../assets/before-sign-off/'+id+'.webp';
     one(part,node=>node.tag==='a'&&node.attrs.href===original,'Public full image');
     one(part,node=>node.tag==='img'&&originalSource(node)===original&&node.attrs.srcset,'Responsive preview');
   }
-  assert.match(textOf(detail.document),/序章与第一章《回声登记处》/u);
+  assert.match(textOf(detail.document),/序章至第三章/u);
   one(detail.document,node=>node.tag==='a'&&node.attrs.href==='../../index.html#before-sign-off'&&hasClass(node,'button'),'Return to the card');
 });
 

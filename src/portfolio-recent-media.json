@@ -182,6 +182,150 @@
       "sha256": "6580908deb82d0d054c611e051434e1095f64f1d2dadf2fab3751113163fc39f",
       "src": "assets/poetry-letters/letter-turn-win.webp",
       "bytes": 484450
+    },
+    {
+      "id": "home-064",
+      "src": "assets/poetry-letters/home-064.webp",
+      "alt": "为你赋诗首页显示红伞章节信笺与开始答题按钮",
+      "caption": "江南首页展示当前章节封面，可直接打开下一封信。 2026-12-01 Unity 0.6.4 本地验收。",
+      "width": 720,
+      "height": 1280,
+      "bytes": 803516,
+      "source": "01-home.png",
+      "sourceSha256": "ce042ca9848c14cd59592dfc544b140ce8e05c3634f7bf330bbbb2d213f20750",
+      "sha256": "0028882757a9f73d2732241a481a138d4553961540f841ed4722e71960d28c14"
+    },
+    {
+      "id": "first-letter-064",
+      "src": "assets/poetry-letters/first-letter-064.webp",
+      "alt": "第一封信只突出正在填写的段落与引导候选字",
+      "caption": "首封信逐段引导，先聚焦当前题面。 2026-12-01 Unity 0.6.4 本地验收。",
+      "width": 720,
+      "height": 1280,
+      "bytes": 582902,
+      "source": "02-first-letter.png",
+      "sourceSha256": "b3f598117be95a7c7aba33bff305aa15c1e144408099cc6a96b61b563f4454db",
+      "sha256": "9768a347cd9d1bcf7f3bf51091d153ab735f03dac7f6c3757ae7c77822fdf98f"
+    },
+    {
+      "id": "correction-064",
+      "src": "assets/poetry-letters/correction-064.webp",
+      "alt": "信纸中的正确字与错字以不同颜色标记，错字角上有撤回标记",
+      "caption": "错字可点回候选盘，已经确认的字留在信纸上。 2026-12-01 Unity 0.6.4 本地验收。",
+      "width": 720,
+      "height": 1280,
+      "bytes": 906246,
+      "source": "15-letter-correction.png",
+      "sourceSha256": "6d63cf833b49db77ffca4544314bf220c885c245ea04e0df34e606d8c384d9e6",
+      "sha256": "8e9e0b4caf61dd3077b21d3033297c808e4b6cc8b6609729a49615893ded9e75"
+    },
+    {
+      "id": "hint-064",
+      "src": "assets/poetry-letters/hint-064.webp",
+      "alt": "信纸上的待填空格高亮，底部仍保留可选字",
+      "caption": "先定位一个空格，再向这个空格使用提示。 2026-12-01 Unity 0.6.4 本地验收。",
+      "width": 720,
+      "height": 1280,
+      "bytes": 896272,
+      "source": "17-targeted-hint.png",
+      "sourceSha256": "d1fa6d37edd687775b43f7f937a9a7a82d3700acd29d7877b24f4231e4c1f2f6",
+      "sha256": "a2bf367cc7cf160e938b5af6b4df6e2e580ac66197ff0c6a0751159c5a8cfb64"
+    },
+    {
+      "id": "resume-home-064",
+      "src": "assets/poetry-letters/resume-home-064.webp",
+      "alt": "首页章节信笺下方显示继续主线按钮",
+      "caption": "从首页回到未完成的信。 2026-12-01 Unity 0.6.4 本地验收。",
+      "width": 720,
+      "height": 1280,
+      "bytes": 779240,
+      "source": "22-resume-home.png",
+      "sourceSha256": "1d250c4627bded5c5502479a72e2c000dc683f01fb652ffb1e456d1ac5bb9e43",
+      "sha256": "b7c9359c0465c0f17180fd3d9d0d7bd1c9586605f678fed3e2bcd91ffa2f83b5"
+    },
+    {
+      "id": "letter-complete-064",
+      "src": "assets/poetry-letters/letter-complete-064.webp",
+      "alt": "答完后显示完整的信件正文和下一封入口",
+      "caption": "当前信件全部填完后，可读完全文再翻到下一封。 2026-12-01 Unity 0.6.4 本地验收。",
+      "width": 720,
+      "height": 1280,
+      "bytes": 823854,
+      "source": "article-complete.png",
+      "sourceSha256": "73cf3afc2d8e417798a1a198099b45358715ee09ae7914f7ba1f8cd6bde17e6d",
+      "sha256": "25d8b12fbf1cb889b01da171b1be81f9377a455f6ca976b0d1d417f20d0b4c73"
+    },
+    {
+      "id": "compact-deck-064",
+      "src": "assets/poetry-letters/compact-deck-064.webp",
+      "alt": "320×568 竖屏验证画面中题面、虚焦上下文和三行字盘同屏",
+      "caption": "320×568 小屏模拟，三行候选字盘与阅读上下文同屏。 2026-12-01 Unity 0.6.4 本地验收。",
+      "width": 320,
+      "height": 568,
+      "bytes": 223312,
+      "source": "viewport-three-row-deck-320x568.png",
+      "sourceSha256": "befeab6f668a76a2d0865ce25036c8207ea7d504996db53cbd6aeb5eafdb7816",
+      "sha256": "07af1d7d3e532217b62c750e8f62def116897615bb05e626485a4e279658e2b8"
+    },
+    {
+      "id": "theme-letter-064",
+      "src": "assets/poetry-letters/theme-letter-064.webp",
+      "alt": "失物招领室主题中的一封信与暖色场景插画",
+      "caption": "《失物招领室》的题目与故事共用同一张信纸。 2026-12-01 Unity 0.6.4 本地验收。",
+      "width": 720,
+      "height": 1280,
+      "bytes": 660536,
+      "source": "theme-lost_found-072.png",
+      "sourceSha256": "c384bbaf20a55eb2e8ee606fda8940087d0167f303817e51b1d2d49ddcac76e4",
+      "sha256": "a0f04ad26f650894d4caf5afb035e287920f97df05007b27bc5c2352c6d8d689"
+    },
+    {
+      "id": "chapter-home-064",
+      "src": "assets/poetry-letters/chapter-home-064.webp",
+      "alt": "江南首页翻到第二章信笺，封面和阅读进度随章节切换",
+      "caption": "首页左右翻动，切换已开放的章节。 2026-12-01 Unity 0.6.4 本地验收。",
+      "width": 720,
+      "height": 1280,
+      "bytes": 731836,
+      "source": "home-chapter-2.png",
+      "sourceSha256": "4862903dbf23308b5ae471244d72a56bc12f944860177bf03f57760c1c07a2bd",
+      "sha256": "7ce78e6278ad39489eb78b4c5d5d0846fb20128c8e7b35b87092feb4f712a585"
+    },
+    {
+      "id": "letter-turn-064",
+      "src": "assets/poetry-letters/letter-turn-064.webp",
+      "alt": "为你赋诗信纸展开，右下纸角翘起、下方显示下一封",
+      "caption": "段落完成或阅读推进时，纸角动效衔接当前信件。 2026-12-01 Unity 0.6.4 本地验收。",
+      "width": 720,
+      "height": 1280,
+      "bytes": 843520,
+      "source": "article-page-turn.png",
+      "sourceSha256": "88e56f7ab54c8a290445e2da379ff317819bedf177856cc9f9637e2105485561",
+      "sha256": "b215a4c285309394b910a4b3407f8cb80301d3a0fe79915709b702c6639ca1c0"
+    },
+    {
+      "id": "directory-064",
+      "src": "assets/poetry-letters/directory-064.webp",
+      "alt": "主线来信目录按照组分页并显示各封完成状态",
+      "caption": "目录按信件分组，可回读已完成的来信。 2026-12-01 Unity 0.6.4 本地验收。",
+      "width": 720,
+      "height": 1280,
+      "bytes": 367968,
+      "source": "main-directory.png",
+      "sourceSha256": "bb9cc088629ca2b1ecfa660c53d355c43972a1779e2ba377a14be278f3f0a237",
+      "sha256": "ef9a171f180f4164327983dedbdae63541b1ee52e9e890626b4faccaa96fe2a4"
+    },
+    {
+      "id": "theme-shelf-064",
+      "src": "assets/poetry-letters/theme-shelf-064.webp",
+      "alt": "主题集打开后显示完整的主题封面列表和当前阅读进度",
+      "caption": "不同题材的独立书信整理在同一个主题集。 2026-12-01 Unity 0.6.4 本地验收。",
+      "width": 720,
+      "height": 1280,
+      "bytes": 598878,
+      "source": "06-theme-shelf.png",
+      "sourceSha256": "4c39bcae23b83f16d1283345db0a478f251713e9456937bea608dba04c25c935",
+      "sha256": "a6beb7fe3b11a63398f475695cc25358dad12573841add8cc54edfdd8bc24251"
     }
   ],
   "laurel-arena": [
@@ -331,6 +475,42 @@
       "height": 450,
       "bytes": 47818,
       "sha256": "a7feaada73f0f7bbb3d4ed5ee5d6ef8043c72afe3c74259fd0193ed52f8de693"
+    },
+    {
+      "id": "stage-retry-web",
+      "width": 1920,
+      "height": 1080,
+      "alt": "网页玩法第一关中怪物装齐但头部未达图纸目标，主播台和观众画面都提示未达标",
+      "caption": "Web 1.0.1 本机模拟验收。部件装齐后，还要检查指定部位的目标和投票来源。",
+      "source": "02-装齐未通关.jpg",
+      "sourceSha256": "588a8cf37bb76be1760bd0bc97894decd7867afbafd5baac404966095e128366",
+      "sha256": "ea096779c78afc004de09c3d73181caa300a71143d9a989b837d2ac5aab82c2e",
+      "src": "assets/monster-workshop/stage-retry-web.webp",
+      "bytes": 929008
+    },
+    {
+      "id": "stage-double-web",
+      "width": 1920,
+      "height": 1080,
+      "alt": "第二关的左臂和右臂分别显示图纸指定的两种材料",
+      "caption": "Web 1.0.1 本机模拟验收。第二关同时检查两条手臂。",
+      "source": "05-第二关双目标.jpg",
+      "sourceSha256": "9d2c889fa52721b0f5abdae395c82a7e659ef98860c1e0e595a1e0d57cdff322",
+      "sha256": "f500e32b73e9a4ddf6f606cf2cf9aaa4b87ac78b8e014daef97e1e3dc2c662a1",
+      "src": "assets/monster-workshop/stage-double-web.webp",
+      "bytes": 912514
+    },
+    {
+      "id": "stage-clear-web",
+      "width": 1920,
+      "height": 1080,
+      "alt": "网页端第三关三项部件目标全亮，主播台与观众画面都标记全部通关",
+      "caption": "Web 1.0.1 本机模拟验收。头部与双臂全部达标后结算通关。",
+      "source": "08-三关完成.jpg",
+      "sourceSha256": "14cb7fc06fca794c198059294a6f2e66caaad012e82461f542061c47f5b3d967",
+      "sha256": "82174b14fd040db18da2674c40e05262ec530aa070b5e328d4e54800b31093d9",
+      "src": "assets/monster-workshop/stage-clear-web.webp",
+      "bytes": 939820
     }
   ]
 }

@@ -1,4 +1,5 @@
 import jigmemeExhibit from '../assets/taptap/jigmeme/exhibit-review/media.json' with {type:'json'};
+import jigmemeHiddenLesson from '../assets/taptap/jigmeme/hidden-lesson/media.json' with {type:'json'};
 
 export const taptapDesignStories = {
   'daynight-fate': {
@@ -16,13 +17,15 @@ export const taptapDesignStories = {
   jigmeme: {
     hook: '橘猫的耳朵夹在蓝莓挞和手风琴之间。找对接缝，把连起来的碎片整组拖走，清掉一幅就能看见下一批。',
     gameplay: '一块棋盘同时铺开几幅生活插画。看纹理和边缘找邻片，拼好一幅就让它退场，接住按列落下的新碎片。把本关作品全部拼完，就能在结算里翻看完整插画。',
-    mediaNote: '拼图与结算保留 Android 试玩版 0.60.0 图。展厅地图与作品墙来自独立开发试玩 0.52.45 的 Android 模拟器验收。',
+    mediaNote: '拼图与结算保留 Android 试玩版 0.60.0 图。展厅与隐藏图案教程分别来自独立开发试玩 0.52.45 和 0.52.60 的 Android 模拟器验收。',
     stories: [
       { title: '拼好的碎片可以一起拖', text: '两片接上之后会组成可移动的小组。棋盘混着几幅图时，可以先找到容易辨认的接缝，再把小组拖去和其他碎片拼合。', shot: 'zh-level-one.webp' },
       { title: '每幅画都会腾出下一轮空间', text: '拼完一幅，画面退场，各列按剩余数量补进碎片。最后一批落稳后，棋盘再向上展开，让剩下的碎片有更多腾挪空间。', shot: 'zh-after-deal.webp' },
       { title: '通关后把插画带走', text: '结算记录用时、步数和连击，也能逐幅翻看刚拼好的原图。作品图鉴按主题和收集状态筛选，隐藏收藏则单独提示还需要解锁的关卡。', shot: 'zh-artwork.webp' },
       { title: '在画廊地图上继续找下一幅', text: '独立展厅分支把作品按主题分布在三页参观路线。地图同时标明展区整体的上墙进度和单幅目标，玩家能从当前路线知道下一面墙有什么。', shot: jigmemeExhibit.shots[0] },
       { title: '作品墙保留收集进度', text: '进入作品墙，看见实际收集的拼片与当前进度。要换一幅作品时可以回到路线，继续原来的展区，不用重新找入口。此处展示开发试玩的本地模拟器验收。', shot: jigmemeExhibit.shots[1] },
+      { title: '等开盘稳定，再教玩家找隐藏图案', text: '首次遇到隐藏图案时，等碎片发完再弹出动图示范。示范邀请玩家把印有半颗星的两块碎片拼到一起。点「知道了」后保存确认记录，下次继续时可以直接开拼。', shot: jigmemeHiddenLesson.shots[0] },
+      { title: '从玩法说明主动重看', text: '需要复习时可在玩法说明重新播放演示。教程占用的是独立弹窗，不会移动当前棋盘上的碎片，让玩家关掉说明后继续刚才的位置。', shot: jigmemeHiddenLesson.shots[1] },
     ],
   },
   'your-child': {

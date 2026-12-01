@@ -84,6 +84,11 @@ export async function build() {
     await mkdir(dir,{recursive:true});
     await writeFile(path.join(dir,'index.html'),renderHubGameDetail(game));
   }
+  const formerWordPuzzle=path.join(siteRoot,'projects','hub-fill-what');
+  await mkdir(formerWordPuzzle,{recursive:true});
+  await writeFile(path.join(formerWordPuzzle,'index.html'),`<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="0; url=../poetry-letters/"><link rel="canonical" href="../poetry-letters/"><title>为你赋诗 · 个人作品</title></head><body><main><p>前往 <a href="../poetry-letters/">《为你赋诗》玩法详情</a>。</p></main></body></html>
+`);
   for(const game of taptapGames) {
     const dir=path.join(siteRoot,'projects','taptap-'+game.slug);
     await mkdir(dir,{recursive:true});

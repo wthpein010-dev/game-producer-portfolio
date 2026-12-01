@@ -25,6 +25,11 @@ function figure(id, base) {
   return `<figure class="token-game-figure"><a href="${src}" aria-label="放大查看${alt}"><img src="${src}" width="${width}" height="${height}" alt="${alt}" loading="lazy" decoding="async"></a><figcaption>${caption} <a href="${src}">查看原图 ↗</a></figcaption></figure>`;
 }
 
+function newerFigure({file,width,height,alt,caption}, base) {
+  const src = `${base}assets/token-game/${file}`;
+  return `<figure class="token-game-figure token-game-update"><a href="${src}" aria-label="放大查看${alt}"><img src="${src}" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${alt}"></a><figcaption>${caption}</figcaption></figure>`;
+}
+
 export function renderTokenGameEntry() {
   return renderAiGameCard({id: 'token-game', title,
     description: '靠 AI 接活养活工作室。玩家接单、分配 Token，决定遇到返工时继续修还是及时止损。',
@@ -44,7 +49,7 @@ export function renderTokenGameBody() {
       <p>从漫剧试片、宣传短句到提示词模板，每件活都要花 Token。今天能做几单、要留多少给返工，都得在看到到账金额之前决定。</p>
       <p class="token-game-source">Godot / GDScript · Windows 可玩原型 ${media.version} · 画面取自同版本导出包的测试场景</p>
       <p class="token-game-source">开发更新 · Windows ${media.currentBuild.version} 导出包已完成无界面验收。</p>
-      <nav class="collaboration-nav" aria-label="游戏玩法目录"><a href="#token-game-production">委托与制作 ↓</a><a href="#token-game-day">返工与日结 ↓</a><a href="#token-game-phone">工作室手机 ↓</a><a href="#token-game-current">工单、音乐与小游戏 ↓</a><a href="#token-game-progression">成就与收藏 ↓</a></nav>
+      <nav class="collaboration-nav" aria-label="游戏玩法目录"><a href="#token-game-production">委托与制作 ↓</a><a href="#token-game-day">返工与日结 ↓</a><a href="#token-game-phone">工作室手机 ↓</a><a href="#token-game-first-month">首月计划与工坊 ↓</a><a href="#token-game-current">工单、音乐与小游戏 ↓</a><a href="#token-game-progression">成就与收藏 ↓</a></nav>
     </header>
     ${figure('workbench', base)}
     <section class="token-game-section" id="token-game-production" aria-labelledby="token-game-design-title">
@@ -70,6 +75,14 @@ export function renderTokenGameBody() {
         <article><h3>用作品相册回看本局成果</h3><p>相册以双列展示作品，可以区分已交付、已上架和库存内容，也能回看有预览的试片。</p>${figure('phone-album', base)}</article>
       </div>
     </section>
+    <section class="token-game-section" id="token-game-first-month" aria-labelledby="token-game-first-month-title">
+      <h2 id="token-game-first-month-title">首月先选经营路线，再用质检影响复测</h2>
+      <p>首日做完第一单后，玩家可以在第二天走回头客或自营代表作路线。试样、复测和交付都接续原工单。遇到模型变更时，可花 Token 保住范围并立即复测，也可缩小范围，次日以较低成本再试。已有适用的工坊质检记录时，可带着记录免费保住原范围。</p>
+      <p>AI 游戏工坊已有 23 款可制作小游戏。以《样板间验收》为例，玩家通过交换家具满足锁定位置、同列和相邻等线索。即使初版的进度计数出错，仍能看清哪条验收条件打了勾，打补丁后可继续上次未解的房型。设置中也能查看手柄按键图，直接了解从工作台切换工单、打开手机，以及怎样在小游戏内操作。</p>
+      <div class="token-game-pair">
+        ${media.currentBuild.screenshots.map(image=>newerFigure(image,base)).join('')}
+      </div>
+    </section>
     <section class="token-game-section" id="token-game-current" aria-labelledby="token-game-current-title">
       <h2 id="token-game-current-title">工单随营业阶段变化，手机可以边做边听</h2>
       <p>不同营业阶段逐步增加播客开场铃、访谈逐字稿、像素音效包等专属工单。每日工单从当时已开放的品类中抽取，读档会保留当天已经抽到的内容。工单插画贯穿预览、交付回执与手机产物记录。</p>
@@ -77,7 +90,7 @@ export function renderTokenGameBody() {
       <h3>用 Token 做一款自己的电台小游戏</h3>
       <p>0.32.0 在手机的 AI 游戏工坊加入《电台小家》和《电台调频》。前者开播累积音符，用于布置小屋，摆设会影响挂机收益。后者用左右方向提示缩小频点范围，完成三轮再看成绩。生成初版会遇到缓存容量或信号显示问题，可再安排一个制作线程修补。</p>
       <div class="token-game-pair">
-        ${media.currentBuild.artwork.map(({file,width,height,alt,caption})=>`<figure class="token-game-figure token-game-artwork"><a href="${base}assets/token-game/${file}" aria-label="放大查看${alt}"><img src="${base}assets/token-game/${file}" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${alt}"></a><figcaption>${caption}</figcaption></figure>`).join('')}
+        ${media.currentBuild.artwork.map(image=>newerFigure(image,base)).join('')}
       </div>
     </section>
     <section class="token-game-section" id="token-game-progression" aria-labelledby="token-game-progression-title">

@@ -1,6 +1,7 @@
 import { renderAiGameCard } from './ai-game-card.mjs';
 
 const title = '竹隐江湖2D';
+const version = '0.4.105';
 const summary = '从竹林营地整备武学，找灵木、寻装备，再进入十四关首领连战。读预警、绕地形、打断冲锋，逐关打开新的成长与战斗选择。序章也能提灯穿过夜雨竹道。';
 const images = {
   home: ['竹林营地', '从营地出发，武器和武学槽在画面下方。', 720, 1280],
@@ -14,20 +15,21 @@ const images = {
   pine: ['松门驿院', '注意无伤侧步后的攻击线路，低气血阶段还会重新标记落点。', 720, 1280],
   projectile: ['首领投掷物', '陶壶抛起后还有离开落点的时间，伤害在真正落地时结算。', 720, 1280],
   reinforcements: ['援兵进场', '首领先以地面墨印预告援兵，入场后可用原有攻击转火。', 720, 1280],
+  'counter-bridge-04105': ['竹关木桥的反击提示', '首领状态栏提示近身反击，脚下的标记定位这次破绽。', 720, 1280, `12 月 1 日 Windows ${version} 实机`],
+  'counter-stele-04105': ['守碑刀客撞碑后的破绽', '冲锋被石碑截停后，脚下标记提示短暂的近身反击机会。', 720, 1280, `12 月 1 日 Windows ${version} 实机`],
 };
 
 const rushShots = new Set(['stele', 'pine', 'projectile', 'reinforcements']);
 
 function figure(key, base) {
-  const [label, caption, width=810, height=1440] = images[key];
+  const [label, caption, width, height, source = rushShots.has(key) ? '竹阵原 Windows 开发版实机' : '2026-11-28 Windows 0.4.30 实机'] = images[key];
   const src = base + 'assets/zhuyin-jianghu/' + key + '.webp';
-  const source = rushShots.has(key) ? '竹阵原 Windows 开发版实机' : '2026-11-28 Windows 0.4.30 实机';
   return `<figure class="ring-haven-figure" data-shot-format="portrait"><a class="taptap-image-link" href="${src}"><img src="${src}" width="${width}" height="${height}" alt="${label}实机截图" loading="lazy" decoding="async"></a><figcaption><strong>${label}</strong>　${caption} <small>${source}</small></figcaption></figure>`;
 }
 
 export function renderZhuyinEntry() {
   return renderAiGameCard({id: 'zhuyin-jianghu', title, description: summary,
-    tags: ['竹林探索', '武学成长', '十四关首领连战'], status: 'Unity · Windows 开发试玩 0.4.30',
+    tags: ['竹林探索', '武学成长', '十四关首领连战'], status: `Unity · Windows 开发试玩 ${version}`,
     href: 'projects/zhuyin-jianghu/', detailLabel: '查看探索、装备与成长',
   });
 }
@@ -39,9 +41,9 @@ export function renderZhuyinBody() {
       <p class="taptap-genre">AI 游戏作品 / 竖屏武侠 RPG</p>
       <h1>${title}<span class="title-dot">.</span></h1>
       <p class="detail-lede">${summary}</p>
-      <p class="record-source">11 月 28 日的 Windows 0.4.30 已跑通夜雨序章、营地探索与十四关连战。营地、地图与成长截图来自这次 Windows 验收。</p>
+      <p class="record-source">12 月 1 日 Windows 开发试玩更新至 ${version}，补充首领破绽、自动选敌与地形遮挡的实机示例。营地、地图与成长图保留 11 月 28 日版本的记录。</p>
       <nav class="collaboration-nav" aria-label="游戏玩法目录">
-        <a href="#zhuyin-exploration">竹林探索 ↓</a><a href="#zhuyin-combat-feedback">动作与交互 ↓</a><a href="#zhuyin-progression">装备与成长 ↓</a><a href="#zhuyin-bamboo-rush">竹阵首领连战 ↓</a>
+        <a href="#zhuyin-exploration">竹林探索 ↓</a><a href="#zhuyin-combat-feedback">动作与交互 ↓</a><a href="#zhuyin-progression">装备与成长 ↓</a><a href="#zhuyin-bamboo-rush">竹阵首领连战 ↓</a><a href="#zhuyin-counterplay">破绽与反击 ↓</a>
       </nav>
     </header>
     <section class="ring-haven-section" id="zhuyin-exploration" aria-labelledby="zhuyin-exploration-title">
@@ -74,6 +76,21 @@ export function renderZhuyinBody() {
         <article><h3>鸣沙碑庭让掩体参与判定</h3><p>石碑挡住刀客的直冲和部分投射物，攻击预警也扣掉被遮挡的区域。截停后出现反击窗口，绕碑与贴身各有机会。</p>${figure('stele', base)}</article>
         <article><h3>预警和实际命中分开</h3><p>陶壶按落点结算，水弹和飞刃沿实际弹道预警，遇到护栏或石碑会截断。玩家可以先离开预警路径，再根据飞行速度决定何时切回攻击线。</p>${figure('projectile', base)}</article>
         <article><h3>援兵可以打断首领战的惯性</h3><p>墨印提示援兵将入场，同场至多两名。玩家可转火近卫或游兵，击倒正蓄力的远程援兵会立即撤掉它的预警。首领倒下或转关后，场地会清除遗留的援兵与投射物。</p>${figure('reinforcements', base)}</article>
+      </div>
+    </section>
+    <section class="ring-haven-section" id="zhuyin-counterplay" aria-labelledby="zhuyin-counterplay-title">
+      <h2 id="zhuyin-counterplay-title">看见首领破绽，判断来不来得及反击</h2>
+      <div class="ring-haven-pair">
+        <article>
+          <h3>按当前武器的出手时间选目标</h3>
+          <p>首领露出破绽时，状态栏提示反击，脚下光环标出位置。首领在攻击距离内，而且手中武器能在窗口结束前打中时，自动攻击优先指向首领。窗口太短或首领太远时，优先攻击最近的可命中目标，例如贴近主角的援兵。</p>
+          ${figure('counter-bridge-04105', base)}
+        </article>
+        <article>
+          <h3>绕开掩体，找能打中的角度</h3>
+          <p>守碑刀客冲锋撞到石碑会停下，给玩家留下短暂反击时间。破绽光环随首领脚下移动，遇到石碑或场地边缘会裁掉被遮住的部分。武器也会被石碑挡住，站到有空隙的一侧再出手。</p>
+          ${figure('counter-stele-04105', base)}
+        </article>
       </div>
     </section>
     <p><a class="text-link" href="${base}#ai-games">返回 AI 游戏作品 ↑</a></p>

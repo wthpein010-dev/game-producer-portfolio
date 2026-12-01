@@ -17,7 +17,7 @@ function trailerVideo(base){
 
 export function renderFadingShadowsEntry(){
   return renderAiGameCard({id:'fading-shadows',title,description:fadingShadowsSummary,
-    tags:['武侠动作','同屏对战','合作闯关'],status:'Windows / 横屏 Web 开发试玩 · 0.23.0',
+    tags:['武侠动作','同屏对战','合作闯关'],status:'Windows / 横屏 Web 开发试玩 · 0.27.0',
     href:'projects/fading-shadows/',detailLabel:'看玩法设计',
     secondaryLink:{href:gameplaySection,label:'看实机'},
     supplement:`<template id="fading-shadows-preview">
@@ -51,12 +51,12 @@ export function renderFadingShadowsBody(e){
         <div class="taptap-hero-actions"><a class="button primary" href="#fading-play">看实机预告 <span aria-hidden="true">↓</span></a><a class="text-link" href="#fading-combat">看战斗设计 <span aria-hidden="true">↓</span></a></div>
       </header>
       ${screenshot('title',e,{hero:true})}
-      <div class="taptap-hero-context"><p class="taptap-hero-status">Windows / 横屏 Web 开发版 0.23.0 · Steam 发行筹备</p></div>
+      <div class="taptap-hero-context"><p class="taptap-hero-status">Windows / 横屏 Web 开发版 0.27.0 · Steam 发行筹备</p></div>
     </div>
-    <nav class="taptap-section-nav" aria-label="本页内容"><a href="#fading-play">实机预告</a><a href="#fading-combat">普攻与连段</a><a href="#fading-techniques">招式与反制</a><a href="#fading-campaign">主线关卡</a><a href="#fading-biography">人物传</a><a href="#fading-input">对战与练习</a><a href="#fading-publishing">发行合作</a></nav>
+    <nav class="taptap-section-nav" aria-label="本页内容"><a href="#fading-play">实机预告</a><a href="#fading-combat">普攻与连段</a><a href="#fading-techniques">招式与反制</a><a href="#fading-roof-step">纸鹤过檐</a><a href="#fading-campaign">主线关卡</a><a href="#fading-biography">人物传</a><a href="#fading-input">对战与练习</a><a href="#fading-publishing">发行合作</a></nav>
 
     <section class="taptap-gallery" id="fading-play" aria-labelledby="fading-play-title">
-      <header><h2 id="fading-play-title">看一场实机交锋</h2><p>先看玩家怎样在一条线上交手，再看侧闪、投掷和双人配合如何改变局面。</p></header>
+      <header><h2 id="fading-play-title">看一场实机交锋</h2><p>预告取自 0.23.0 开发版。先看玩家怎样在一条线上交手，再看侧闪、投掷和双人配合如何改变局面。</p></header>
       <div class="fading-trailer">
         ${trailerVideo('../../')}
       </div>
@@ -84,6 +84,17 @@ export function renderFadingShadowsBody(e){
         <article><div class="game-design-copy"><h3>跑攻拦路，跳攻看高度</h3><p>赤砧的横锤撞阵借跑动缩短距离，出手后要收势。白风跃起后可接燕落斜削，命中要同时看横向距离和双方高度，跳过对手头顶也可能挥空。</p></div><div class="fading-move-pair">${shot('rush')}${shot('air')}</div></article>
         <article><div class="game-design-copy"><h3>逐线飞芒封正面，红光逼走位</h3><p>逐线飞芒沿面向送出细窄剑气，适合堵住一条进路。千线寂灭蓄势后绕身重斩，红光提示不可格挡。蓝光可防的提示与红光一起，让防守方判断该接招还是离开攻击范围。</p></div>${shot('ranged')}</article>
         <article><div class="game-design-copy"><h3>箱子、酒瓶和落地兵器也能抢节奏</h3><p>拾取要花站位和出手的机会。拉开半步捡兵器，能用新攻击方式再进场。场边的箱子能抛出，酒瓶也能在地面或跳起后投掷，逼对手重新判断进路。</p></div><div class="fading-move-pair">${shot('throw')}${shot('bottle-toss')}</div></article>
+      </div>
+    </section>
+
+    <section class="taptap-gallery" id="fading-roof-step" aria-labelledby="fading-roof-step-title">
+      <header>
+        <h2 id="fading-roof-step-title">纸鹤过檐：借地面踏板重选进攻高度</h2>
+        <p>0.27.0「纸鹤过檐」的 Windows 实包和手机横屏 Web 已完成本地运行验证。下图来自 Windows 实包验收。</p>
+      </header>
+      <div class="game-design-stories">
+        <article><div class="game-design-copy"><h3>一步踏进方框，再按跳跃</h3><p>「借檐踏」先在地面放下可见的踏板，等它就绪后，踩进方框按跳跃即可借力抬升。一次起跳就会消耗踏板，对手也可以抢先用掉。试练会明确提示还没进入范围、踏板过期或对手先用时怎样重试。</p></div><div class="fading-move-pair">${shot('roof-step-ready-027')}${shot('roof-step-air-027')}</div></article>
+        <article><div class="game-design-copy"><h3>裁云客在纸鹤收拢时打出终斩</h3><p>「归云长卷」用纸鹤的收拢提示出招即将进入收尾，把准备与终斩分成可辨认的动作。新版也加入第七关的倚碑卫，并能在主线结算里回看刚获得的人物传线索。</p></div>${shot('cloud-scroll-finish-027')}</article>
       </div>
     </section>
 

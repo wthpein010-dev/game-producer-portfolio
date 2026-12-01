@@ -5465,130 +5465,130 @@
       ]
     },
     "assets/before-sign-off/chapters.webp": {
-      "sourceSha256": "9b3633efc0acccb56d37e8e55f5f39b73f1e22c88e3b5b11acd1975412ef2ce3",
+      "sourceSha256": "a51ad9f34d1d15c999147d8f4c3d85fcbbbff08872bb7df6bb6f9e051332e9d2",
       "width": 1920,
       "height": 1080,
-      "bytes": 998880,
+      "bytes": 1000978,
       "variants": [
         {
-          "src": "assets/optimized/before-sign-off/chapters.webp-9b3633efc0acccb5-480.webp",
+          "src": "assets/optimized/before-sign-off/chapters.webp-a51ad9f34d1d15c9-480.webp",
           "width": 480,
           "height": 270,
-          "bytes": 28444
+          "bytes": 28680
         },
         {
-          "src": "assets/optimized/before-sign-off/chapters.webp-9b3633efc0acccb5-960.webp",
+          "src": "assets/optimized/before-sign-off/chapters.webp-a51ad9f34d1d15c9-960.webp",
           "width": 960,
           "height": 540,
-          "bytes": 94736
+          "bytes": 95420
         },
         {
-          "src": "assets/optimized/before-sign-off/chapters.webp-9b3633efc0acccb5-1440.webp",
+          "src": "assets/optimized/before-sign-off/chapters.webp-a51ad9f34d1d15c9-1440.webp",
           "width": 1440,
           "height": 810,
-          "bytes": 176730
+          "bytes": 178254
         },
         {
-          "src": "assets/optimized/before-sign-off/chapters.webp-9b3633efc0acccb5-1920.webp",
+          "src": "assets/optimized/before-sign-off/chapters.webp-a51ad9f34d1d15c9-1920.webp",
           "width": 1920,
           "height": 1080,
-          "bytes": 285702
+          "bytes": 287714
         }
       ]
     },
     "assets/before-sign-off/choice.webp": {
-      "sourceSha256": "747d543a6c88dfe45251427f80d0a4702340423e615a0cd3cb96b0fe00a06d39",
+      "sourceSha256": "5faa95080ee623c83753cfd99d7ac9ae6a7d1e078a0c313854f2b98736103e99",
       "width": 1920,
       "height": 1080,
-      "bytes": 1622148,
+      "bytes": 984758,
       "variants": [
         {
-          "src": "assets/optimized/before-sign-off/choice.webp-747d543a6c88dfe4-480.webp",
+          "src": "assets/optimized/before-sign-off/choice.webp-5faa95080ee623c8-480.webp",
           "width": 480,
           "height": 270,
-          "bytes": 37968
+          "bytes": 31756
         },
         {
-          "src": "assets/optimized/before-sign-off/choice.webp-747d543a6c88dfe4-960.webp",
+          "src": "assets/optimized/before-sign-off/choice.webp-5faa95080ee623c8-960.webp",
           "width": 960,
           "height": 540,
-          "bytes": 95560
+          "bytes": 73890
         },
         {
-          "src": "assets/optimized/before-sign-off/choice.webp-747d543a6c88dfe4-1440.webp",
+          "src": "assets/optimized/before-sign-off/choice.webp-5faa95080ee623c8-1440.webp",
           "width": 1440,
           "height": 810,
-          "bytes": 157474
+          "bytes": 115048
         },
         {
-          "src": "assets/optimized/before-sign-off/choice.webp-747d543a6c88dfe4-1920.webp",
+          "src": "assets/optimized/before-sign-off/choice.webp-5faa95080ee623c8-1920.webp",
           "width": 1920,
           "height": 1080,
-          "bytes": 227508
+          "bytes": 158140
         }
       ]
     },
     "assets/before-sign-off/opening.webp": {
-      "sourceSha256": "5eac89fe15088b7f53acde3b3d9868a778a17183549c8c63f035e861d780a0f0",
+      "sourceSha256": "04a65918c3cc17ffe51e40e6d6289b8b6e0da3f2507ad919e3956579d55b3f15",
       "width": 1920,
       "height": 1080,
-      "bytes": 1413376,
+      "bytes": 1338420,
       "variants": [
         {
-          "src": "assets/optimized/before-sign-off/opening.webp-5eac89fe15088b7f-480.webp",
+          "src": "assets/optimized/before-sign-off/opening.webp-04a65918c3cc17ff-480.webp",
           "width": 480,
           "height": 270,
-          "bytes": 33304
+          "bytes": 32414
         },
         {
-          "src": "assets/optimized/before-sign-off/opening.webp-5eac89fe15088b7f-960.webp",
+          "src": "assets/optimized/before-sign-off/opening.webp-04a65918c3cc17ff-960.webp",
           "width": 960,
           "height": 540,
-          "bytes": 88492
+          "bytes": 76810
         },
         {
-          "src": "assets/optimized/before-sign-off/opening.webp-5eac89fe15088b7f-1440.webp",
+          "src": "assets/optimized/before-sign-off/opening.webp-04a65918c3cc17ff-1440.webp",
           "width": 1440,
           "height": 810,
-          "bytes": 147044
+          "bytes": 123734
         },
         {
-          "src": "assets/optimized/before-sign-off/opening.webp-5eac89fe15088b7f-1920.webp",
+          "src": "assets/optimized/before-sign-off/opening.webp-04a65918c3cc17ff-1920.webp",
           "width": 1920,
           "height": 1080,
-          "bytes": 198852
+          "bytes": 170072
         }
       ]
     },
     "assets/before-sign-off/story-map.webp": {
-      "sourceSha256": "96059801337b395d4627ab970846b6e3088b3b8d19ccc21a05e45a54b01995d7",
+      "sourceSha256": "cc69c435b708f8be740622bf976922cfbc55b09e8b49d2208d938e78ce2223eb",
       "width": 1920,
       "height": 1080,
-      "bytes": 559994,
+      "bytes": 297714,
       "variants": [
         {
-          "src": "assets/optimized/before-sign-off/story-map.webp-96059801337b395d-480.webp",
+          "src": "assets/optimized/before-sign-off/story-map.webp-cc69c435b708f8be-480.webp",
           "width": 480,
           "height": 270,
-          "bytes": 14080
+          "bytes": 11556
         },
         {
-          "src": "assets/optimized/before-sign-off/story-map.webp-96059801337b395d-960.webp",
+          "src": "assets/optimized/before-sign-off/story-map.webp-cc69c435b708f8be-960.webp",
           "width": 960,
           "height": 540,
-          "bytes": 39180
+          "bytes": 31260
         },
         {
-          "src": "assets/optimized/before-sign-off/story-map.webp-96059801337b395d-1440.webp",
+          "src": "assets/optimized/before-sign-off/story-map.webp-cc69c435b708f8be-1440.webp",
           "width": 1440,
           "height": 810,
-          "bytes": 71036
+          "bytes": 53108
         },
         {
-          "src": "assets/optimized/before-sign-off/story-map.webp-96059801337b395d-1920.webp",
+          "src": "assets/optimized/before-sign-off/story-map.webp-cc69c435b708f8be-1920.webp",
           "width": 1920,
           "height": 1080,
-          "bytes": 99746
+          "bytes": 75678
         }
       ]
     },
@@ -6249,6 +6249,642 @@
           "width": 720,
           "height": 1280,
           "bytes": 109366
+        }
+      ]
+    },
+    "assets/before-sign-off/endings.webp": {
+      "sourceSha256": "5aec1ec0cb41fe638efa24ae6c58f23a2bdf3b7142babfad529804b4131b3e3c",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 150612,
+      "variants": [
+        {
+          "src": "assets/optimized/before-sign-off/endings.webp-5aec1ec0cb41fe63-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 7866
+        },
+        {
+          "src": "assets/optimized/before-sign-off/endings.webp-5aec1ec0cb41fe63-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 22468
+        },
+        {
+          "src": "assets/optimized/before-sign-off/endings.webp-5aec1ec0cb41fe63-1440.webp",
+          "width": 1440,
+          "height": 810,
+          "bytes": 38476
+        },
+        {
+          "src": "assets/optimized/before-sign-off/endings.webp-5aec1ec0cb41fe63-1920.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 53712
+        }
+      ]
+    },
+    "assets/before-sign-off/evidence.webp": {
+      "sourceSha256": "ac6a76d96567424b1d42d11762d00fc15de23761e2078267fa50a61a2a41892e",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 852032,
+      "variants": [
+        {
+          "src": "assets/optimized/before-sign-off/evidence.webp-ac6a76d96567424b-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 23636
+        },
+        {
+          "src": "assets/optimized/before-sign-off/evidence.webp-ac6a76d96567424b-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 58958
+        },
+        {
+          "src": "assets/optimized/before-sign-off/evidence.webp-ac6a76d96567424b-1440.webp",
+          "width": 1440,
+          "height": 810,
+          "bytes": 94716
+        },
+        {
+          "src": "assets/optimized/before-sign-off/evidence.webp-ac6a76d96567424b-1920.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 133050
+        }
+      ]
+    },
+    "assets/fading-shadows/cloud-scroll-finish-027.webp": {
+      "sourceSha256": "e59f1f22d5ad9ed28aaa7e4023bb0e83865dc219815f71039757d84d35cebd93",
+      "width": 1366,
+      "height": 768,
+      "bytes": 1269246,
+      "variants": [
+        {
+          "src": "assets/optimized/fading-shadows/cloud-scroll-finish-027.webp-e59f1f22d5ad9ed2-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 44846
+        },
+        {
+          "src": "assets/optimized/fading-shadows/cloud-scroll-finish-027.webp-e59f1f22d5ad9ed2-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 159658
+        },
+        {
+          "src": "assets/optimized/fading-shadows/cloud-scroll-finish-027.webp-e59f1f22d5ad9ed2-1366.webp",
+          "width": 1366,
+          "height": 768,
+          "bytes": 297234
+        }
+      ]
+    },
+    "assets/fading-shadows/roof-step-air-027.webp": {
+      "sourceSha256": "eb165539b4cd2f8e945ac762287915ffd8e60a0cb56f47c14b3d6b39e6e99776",
+      "width": 1366,
+      "height": 768,
+      "bytes": 1257318,
+      "variants": [
+        {
+          "src": "assets/optimized/fading-shadows/roof-step-air-027.webp-eb165539b4cd2f8e-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 43794
+        },
+        {
+          "src": "assets/optimized/fading-shadows/roof-step-air-027.webp-eb165539b4cd2f8e-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 156922
+        },
+        {
+          "src": "assets/optimized/fading-shadows/roof-step-air-027.webp-eb165539b4cd2f8e-1366.webp",
+          "width": 1366,
+          "height": 768,
+          "bytes": 292538
+        }
+      ]
+    },
+    "assets/fading-shadows/roof-step-ready-027.webp": {
+      "sourceSha256": "66d0954057fc2111810fbcd5837473fbd04b60bd930c7068d4ead8003176f36c",
+      "width": 1366,
+      "height": 768,
+      "bytes": 1259630,
+      "variants": [
+        {
+          "src": "assets/optimized/fading-shadows/roof-step-ready-027.webp-66d0954057fc2111-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 43920
+        },
+        {
+          "src": "assets/optimized/fading-shadows/roof-step-ready-027.webp-66d0954057fc2111-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 157564
+        },
+        {
+          "src": "assets/optimized/fading-shadows/roof-step-ready-027.webp-66d0954057fc2111-1366.webp",
+          "width": 1366,
+          "height": 768,
+          "bytes": 293538
+        }
+      ]
+    },
+    "assets/monster-workshop/stage-clear-web.webp": {
+      "sourceSha256": "82174b14fd040db18da2674c40e05262ec530aa070b5e328d4e54800b31093d9",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 939820,
+      "variants": [
+        {
+          "src": "assets/optimized/monster-workshop/stage-clear-web.webp-82174b14fd040db1-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 27364
+        },
+        {
+          "src": "assets/optimized/monster-workshop/stage-clear-web.webp-82174b14fd040db1-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 79150
+        },
+        {
+          "src": "assets/optimized/monster-workshop/stage-clear-web.webp-82174b14fd040db1-1440.webp",
+          "width": 1440,
+          "height": 810,
+          "bytes": 140204
+        },
+        {
+          "src": "assets/optimized/monster-workshop/stage-clear-web.webp-82174b14fd040db1-1920.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 220544
+        }
+      ]
+    },
+    "assets/monster-workshop/stage-double-web.webp": {
+      "sourceSha256": "f500e32b73e9a4ddf6f606cf2cf9aaa4b87ac78b8e014daef97e1e3dc2c662a1",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 912514,
+      "variants": [
+        {
+          "src": "assets/optimized/monster-workshop/stage-double-web.webp-f500e32b73e9a4dd-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 25964
+        },
+        {
+          "src": "assets/optimized/monster-workshop/stage-double-web.webp-f500e32b73e9a4dd-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 75522
+        },
+        {
+          "src": "assets/optimized/monster-workshop/stage-double-web.webp-f500e32b73e9a4dd-1440.webp",
+          "width": 1440,
+          "height": 810,
+          "bytes": 137418
+        },
+        {
+          "src": "assets/optimized/monster-workshop/stage-double-web.webp-f500e32b73e9a4dd-1920.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 222436
+        }
+      ]
+    },
+    "assets/monster-workshop/stage-retry-web.webp": {
+      "sourceSha256": "ea096779c78afc004de09c3d73181caa300a71143d9a989b837d2ac5aab82c2e",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 929008,
+      "variants": [
+        {
+          "src": "assets/optimized/monster-workshop/stage-retry-web.webp-ea096779c78afc00-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 26938
+        },
+        {
+          "src": "assets/optimized/monster-workshop/stage-retry-web.webp-ea096779c78afc00-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 77570
+        },
+        {
+          "src": "assets/optimized/monster-workshop/stage-retry-web.webp-ea096779c78afc00-1440.webp",
+          "width": 1440,
+          "height": 810,
+          "bytes": 137808
+        },
+        {
+          "src": "assets/optimized/monster-workshop/stage-retry-web.webp-ea096779c78afc00-1920.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 216568
+        }
+      ]
+    },
+    "assets/poetry-letters/chapter-home-064.webp": {
+      "sourceSha256": "7ce78e6278ad39489eb78b4c5d5d0846fb20128c8e7b35b87092feb4f712a585",
+      "width": 720,
+      "height": 1280,
+      "bytes": 731836,
+      "variants": [
+        {
+          "src": "assets/optimized/poetry-letters/chapter-home-064.webp-7ce78e6278ad3948-480.webp",
+          "width": 480,
+          "height": 853,
+          "bytes": 97844
+        },
+        {
+          "src": "assets/optimized/poetry-letters/chapter-home-064.webp-7ce78e6278ad3948-720.webp",
+          "width": 720,
+          "height": 1280,
+          "bytes": 186440
+        }
+      ]
+    },
+    "assets/poetry-letters/compact-deck-064.webp": {
+      "sourceSha256": "07af1d7d3e532217b62c750e8f62def116897615bb05e626485a4e279658e2b8",
+      "width": 320,
+      "height": 568,
+      "bytes": 223312,
+      "variants": [
+        {
+          "src": "assets/optimized/poetry-letters/compact-deck-064.webp-07af1d7d3e532217-320.webp",
+          "width": 320,
+          "height": 568,
+          "bytes": 52842
+        }
+      ]
+    },
+    "assets/poetry-letters/correction-064.webp": {
+      "sourceSha256": "8e9e0b4caf61dd3077b21d3033297c808e4b6cc8b6609729a49615893ded9e75",
+      "width": 720,
+      "height": 1280,
+      "bytes": 906246,
+      "variants": [
+        {
+          "src": "assets/optimized/poetry-letters/correction-064.webp-8e9e0b4caf61dd30-480.webp",
+          "width": 480,
+          "height": 853,
+          "bytes": 91944
+        },
+        {
+          "src": "assets/optimized/poetry-letters/correction-064.webp-8e9e0b4caf61dd30-720.webp",
+          "width": 720,
+          "height": 1280,
+          "bytes": 181662
+        }
+      ]
+    },
+    "assets/poetry-letters/cover.webp": {
+      "sourceSha256": "da5f1d96ef6b3f64be7c715ccfd5bb7afb8ab290ee2cc4f2ebcc0c0239d78856",
+      "width": 960,
+      "height": 540,
+      "bytes": 146298,
+      "variants": [
+        {
+          "src": "assets/optimized/poetry-letters/cover.webp-da5f1d96ef6b3f64-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 39286
+        },
+        {
+          "src": "assets/optimized/poetry-letters/cover.webp-da5f1d96ef6b3f64-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 125908
+        }
+      ]
+    },
+    "assets/poetry-letters/directory-064.webp": {
+      "sourceSha256": "ef9a171f180f4164327983dedbdae63541b1ee52e9e890626b4faccaa96fe2a4",
+      "width": 720,
+      "height": 1280,
+      "bytes": 367968,
+      "variants": [
+        {
+          "src": "assets/optimized/poetry-letters/directory-064.webp-ef9a171f180f4164-480.webp",
+          "width": 480,
+          "height": 853,
+          "bytes": 58434
+        },
+        {
+          "src": "assets/optimized/poetry-letters/directory-064.webp-ef9a171f180f4164-720.webp",
+          "width": 720,
+          "height": 1280,
+          "bytes": 105930
+        }
+      ]
+    },
+    "assets/poetry-letters/first-letter-064.webp": {
+      "sourceSha256": "9768a347cd9d1bcf7f3bf51091d153ab735f03dac7f6c3757ae7c77822fdf98f",
+      "width": 720,
+      "height": 1280,
+      "bytes": 582902,
+      "variants": [
+        {
+          "src": "assets/optimized/poetry-letters/first-letter-064.webp-9768a347cd9d1bcf-480.webp",
+          "width": 480,
+          "height": 853,
+          "bytes": 43144
+        },
+        {
+          "src": "assets/optimized/poetry-letters/first-letter-064.webp-9768a347cd9d1bcf-720.webp",
+          "width": 720,
+          "height": 1280,
+          "bytes": 74924
+        }
+      ]
+    },
+    "assets/poetry-letters/hint-064.webp": {
+      "sourceSha256": "a2bf367cc7cf160e938b5af6b4df6e2e580ac66197ff0c6a0751159c5a8cfb64",
+      "width": 720,
+      "height": 1280,
+      "bytes": 896272,
+      "variants": [
+        {
+          "src": "assets/optimized/poetry-letters/hint-064.webp-a2bf367cc7cf160e-480.webp",
+          "width": 480,
+          "height": 853,
+          "bytes": 98656
+        },
+        {
+          "src": "assets/optimized/poetry-letters/hint-064.webp-a2bf367cc7cf160e-720.webp",
+          "width": 720,
+          "height": 1280,
+          "bytes": 184860
+        }
+      ]
+    },
+    "assets/poetry-letters/home-064.webp": {
+      "sourceSha256": "0028882757a9f73d2732241a481a138d4553961540f841ed4722e71960d28c14",
+      "width": 720,
+      "height": 1280,
+      "bytes": 803516,
+      "variants": [
+        {
+          "src": "assets/optimized/poetry-letters/home-064.webp-0028882757a9f73d-480.webp",
+          "width": 480,
+          "height": 853,
+          "bytes": 105340
+        },
+        {
+          "src": "assets/optimized/poetry-letters/home-064.webp-0028882757a9f73d-720.webp",
+          "width": 720,
+          "height": 1280,
+          "bytes": 206544
+        }
+      ]
+    },
+    "assets/poetry-letters/letter-complete-064.webp": {
+      "sourceSha256": "25d8b12fbf1cb889b01da171b1be81f9377a455f6ca976b0d1d417f20d0b4c73",
+      "width": 720,
+      "height": 1280,
+      "bytes": 823854,
+      "variants": [
+        {
+          "src": "assets/optimized/poetry-letters/letter-complete-064.webp-25d8b12fbf1cb889-480.webp",
+          "width": 480,
+          "height": 853,
+          "bytes": 95820
+        },
+        {
+          "src": "assets/optimized/poetry-letters/letter-complete-064.webp-25d8b12fbf1cb889-720.webp",
+          "width": 720,
+          "height": 1280,
+          "bytes": 169038
+        }
+      ]
+    },
+    "assets/poetry-letters/letter-turn-064.webp": {
+      "sourceSha256": "b215a4c285309394b910a4b3407f8cb80301d3a0fe79915709b702c6639ca1c0",
+      "width": 720,
+      "height": 1280,
+      "bytes": 843520,
+      "variants": [
+        {
+          "src": "assets/optimized/poetry-letters/letter-turn-064.webp-b215a4c285309394-480.webp",
+          "width": 480,
+          "height": 853,
+          "bytes": 98472
+        },
+        {
+          "src": "assets/optimized/poetry-letters/letter-turn-064.webp-b215a4c285309394-720.webp",
+          "width": 720,
+          "height": 1280,
+          "bytes": 174542
+        }
+      ]
+    },
+    "assets/poetry-letters/resume-home-064.webp": {
+      "sourceSha256": "b7c9359c0465c0f17180fd3d9d0d7bd1c9586605f678fed3e2bcd91ffa2f83b5",
+      "width": 720,
+      "height": 1280,
+      "bytes": 779240,
+      "variants": [
+        {
+          "src": "assets/optimized/poetry-letters/resume-home-064.webp-b7c9359c0465c0f1-480.webp",
+          "width": 480,
+          "height": 853,
+          "bytes": 104000
+        },
+        {
+          "src": "assets/optimized/poetry-letters/resume-home-064.webp-b7c9359c0465c0f1-720.webp",
+          "width": 720,
+          "height": 1280,
+          "bytes": 204840
+        }
+      ]
+    },
+    "assets/poetry-letters/theme-letter-064.webp": {
+      "sourceSha256": "a0f04ad26f650894d4caf5afb035e287920f97df05007b27bc5c2352c6d8d689",
+      "width": 720,
+      "height": 1280,
+      "bytes": 660536,
+      "variants": [
+        {
+          "src": "assets/optimized/poetry-letters/theme-letter-064.webp-a0f04ad26f650894-480.webp",
+          "width": 480,
+          "height": 853,
+          "bytes": 73512
+        },
+        {
+          "src": "assets/optimized/poetry-letters/theme-letter-064.webp-a0f04ad26f650894-720.webp",
+          "width": 720,
+          "height": 1280,
+          "bytes": 117912
+        }
+      ]
+    },
+    "assets/poetry-letters/theme-shelf-064.webp": {
+      "sourceSha256": "a6beb7fe3b11a63398f475695cc25358dad12573841add8cc54edfdd8bc24251",
+      "width": 720,
+      "height": 1280,
+      "bytes": 598878,
+      "variants": [
+        {
+          "src": "assets/optimized/poetry-letters/theme-shelf-064.webp-a6beb7fe3b11a633-480.webp",
+          "width": 480,
+          "height": 853,
+          "bytes": 83780
+        },
+        {
+          "src": "assets/optimized/poetry-letters/theme-shelf-064.webp-a6beb7fe3b11a633-720.webp",
+          "width": 720,
+          "height": 1280,
+          "bytes": 160000
+        }
+      ]
+    },
+    "assets/taptap/jigmeme/hidden-lesson/hidden-guide.webp": {
+      "sourceSha256": "4d2e1a5e37e03fc0233b6b367f20d8aa4e763aa927596515482a4c1ae8ce58f3",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 845478,
+      "variants": [
+        {
+          "src": "assets/optimized/taptap/jigmeme/hidden-lesson/hidden-guide.webp-4d2e1a5e37e03fc0-480.webp",
+          "width": 480,
+          "height": 853,
+          "bytes": 58274
+        },
+        {
+          "src": "assets/optimized/taptap/jigmeme/hidden-lesson/hidden-guide.webp-4d2e1a5e37e03fc0-960.webp",
+          "width": 960,
+          "height": 1707,
+          "bytes": 156208
+        },
+        {
+          "src": "assets/optimized/taptap/jigmeme/hidden-lesson/hidden-guide.webp-4d2e1a5e37e03fc0-1080.webp",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 187264
+        }
+      ]
+    },
+    "assets/taptap/jigmeme/hidden-lesson/hidden-lesson-replay.webp": {
+      "sourceSha256": "dd77cd4009dcc5ba939d1764b57d7db5ec298cf712483c6830eed6811582636b",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 850850,
+      "variants": [
+        {
+          "src": "assets/optimized/taptap/jigmeme/hidden-lesson/hidden-lesson-replay.webp-dd77cd4009dcc5ba-480.webp",
+          "width": 480,
+          "height": 853,
+          "bytes": 59428
+        },
+        {
+          "src": "assets/optimized/taptap/jigmeme/hidden-lesson/hidden-lesson-replay.webp-dd77cd4009dcc5ba-960.webp",
+          "width": 960,
+          "height": 1707,
+          "bytes": 158280
+        },
+        {
+          "src": "assets/optimized/taptap/jigmeme/hidden-lesson/hidden-lesson-replay.webp-dd77cd4009dcc5ba-1080.webp",
+          "width": 1080,
+          "height": 1920,
+          "bytes": 189244
+        }
+      ]
+    },
+    "assets/token-game/controller-guide-0391.webp": {
+      "sourceSha256": "cdc860d56522334f2c84cc3cd4679129c6b8e0e42ec92a8fa41b06b11e142f83",
+      "width": 1280,
+      "height": 800,
+      "bytes": 235910,
+      "variants": [
+        {
+          "src": "assets/optimized/token-game/controller-guide-0391.webp-cdc860d56522334f-480.webp",
+          "width": 480,
+          "height": 300,
+          "bytes": 22052
+        },
+        {
+          "src": "assets/optimized/token-game/controller-guide-0391.webp-cdc860d56522334f-960.webp",
+          "width": 960,
+          "height": 600,
+          "bytes": 58500
+        },
+        {
+          "src": "assets/optimized/token-game/controller-guide-0391.webp-cdc860d56522334f-1280.webp",
+          "width": 1280,
+          "height": 800,
+          "bytes": 84332
+        }
+      ]
+    },
+    "assets/token-game/room-review-0392.webp": {
+      "sourceSha256": "bb935469e9f4e9cbc8ca24fc9139cd9b1f9427616123e1a68db78de03a95ad1a",
+      "width": 1280,
+      "height": 800,
+      "bytes": 234678,
+      "variants": [
+        {
+          "src": "assets/optimized/token-game/room-review-0392.webp-bb935469e9f4e9cb-480.webp",
+          "width": 480,
+          "height": 300,
+          "bytes": 26362
+        },
+        {
+          "src": "assets/optimized/token-game/room-review-0392.webp-bb935469e9f4e9cb-960.webp",
+          "width": 960,
+          "height": 600,
+          "bytes": 70234
+        },
+        {
+          "src": "assets/optimized/token-game/room-review-0392.webp-bb935469e9f4e9cb-1280.webp",
+          "width": 1280,
+          "height": 800,
+          "bytes": 102344
+        }
+      ]
+    },
+    "assets/zhuyin-jianghu/counter-bridge-04105.webp": {
+      "sourceSha256": "a838087a1433af8184d01fa8010636934aab0cde376037f68a57919dfb9453ef",
+      "width": 720,
+      "height": 1280,
+      "bytes": 1042906,
+      "variants": [
+        {
+          "src": "assets/optimized/zhuyin-jianghu/counter-bridge-04105.webp-a838087a1433af81-480.webp",
+          "width": 480,
+          "height": 853,
+          "bytes": 123700
+        },
+        {
+          "src": "assets/optimized/zhuyin-jianghu/counter-bridge-04105.webp-a838087a1433af81-720.webp",
+          "width": 720,
+          "height": 1280,
+          "bytes": 225582
+        }
+      ]
+    },
+    "assets/zhuyin-jianghu/counter-stele-04105.webp": {
+      "sourceSha256": "5cba3042f7473e8c8d7850c93df1202b4cd2a8bcf05a52f8c8ad4aed9eca3233",
+      "width": 720,
+      "height": 1280,
+      "bytes": 979960,
+      "variants": [
+        {
+          "src": "assets/optimized/zhuyin-jianghu/counter-stele-04105.webp-5cba3042f7473e8c-480.webp",
+          "width": 480,
+          "height": 853,
+          "bytes": 98834
+        },
+        {
+          "src": "assets/optimized/zhuyin-jianghu/counter-stele-04105.webp-5cba3042f7473e8c-720.webp",
+          "width": 720,
+          "height": 1280,
+          "bytes": 189744
         }
       ]
     }

@@ -82,9 +82,9 @@
     "sha256": "d4fb22bf28f3b907d83381f1276b286015e082c12db425f67c571195707c48a3"
   },
   "currentBuild": {
-    "version": "0.32.0",
+    "version": "0.39.2",
     "platform": "Windows",
-    "validation": "导出包无界面验收",
+    "validation": "Windows 导出包无界面验收，旧版原画保留版本标记",
     "artwork": [
       {
         "id": "audio-orders-art",
@@ -124,6 +124,34 @@
         "sourceSha256": "06e288ba5b7364c2dbf6d406fef65333d06fed2aee7adc1143c1c08d9d1e77d3",
         "sha256": "96bbf3551cea248ca0df70881a8fd91a73d96bed9885cf70d40d0b36233e5618",
         "bytes": 1353838
+      }
+    ],
+    "screenshots": [
+      {
+        "id": "room-review-0392",
+        "width": 1280,
+        "height": 800,
+        "alt": "手机中的样板间验收板面和待对照的家具摆放条件",
+        "caption": "0.39.2 同版 Web 导出在本机无界面运行，隔离经营存档。",
+        "source": "room-review-0.39.2.png",
+        "sourceSha256": "f2e08f26e8e5a807196206e7e72141a688a7c5288ae6b8f2d412cced63d3bce6",
+        "sha256": "bb935469e9f4e9cbc8ca24fc9139cd9b1f9427616123e1a68db78de03a95ad1a",
+        "file": "room-review-0392.webp",
+        "version": "0.39.2",
+        "bytes": 234678
+      },
+      {
+        "id": "controller-guide-0391",
+        "width": 1280,
+        "height": 800,
+        "alt": "Xbox Series 手柄示意图用折线连接工作台、菜单和小游戏操作",
+        "caption": "0.39.1 同版 Web 导出在本机无界面运行，手柄按键图。",
+        "source": "controller-guide-0.39.1.png",
+        "sourceSha256": "6bc630f1af6df3f4f61e58f51cec63a8cc4b4142e4cc4e805b79ef08edd6d061",
+        "sha256": "cdc860d56522334f2c84cc3cd4679129c6b8e0e42ec92a8fa41b06b11e142f83",
+        "file": "controller-guide-0391.webp",
+        "version": "0.39.1",
+        "bytes": 235910
       }
     ]
   }

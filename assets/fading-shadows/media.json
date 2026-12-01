@@ -259,6 +259,42 @@
       "caption": "在关卡捡起线索后，战斗界面提示对应的人物传已解锁。",
       "source": "2026-11-28 Windows 0.23.0 实包验收",
       "sha256": "afc72239169880737bd9e208cd65eeef8fabde3053821cc0cf936e1b0e1cf6ec"
+    },
+    {
+      "id": "roof-step-ready-027",
+      "width": 1366,
+      "height": 768,
+      "alt": "影逝之境山门验收场，两名角色在地面的借檐踏方框两侧",
+      "caption": "放下踏板后，两边都能看见地面的借力范围。",
+      "source": "2026-12-01 Windows 0.27.0 实包验收",
+      "sourceSha256": "ba4c2c334653945b09c858bd14191a6cc2f270a24cc88f4bc919c8ce29e742b6",
+      "sha256": "66d0954057fc2111810fbcd5837473fbd04b60bd930c7068d4ead8003176f36c",
+      "file": "roof-step-ready-027.webp",
+      "sourceFile": "roof-step-ready.png"
+    },
+    {
+      "id": "roof-step-air-027",
+      "width": 1366,
+      "height": 768,
+      "alt": "借檐踏生效后侠客跃到空中",
+      "caption": "踩进方框再按跳跃，角色借力抬升。",
+      "source": "2026-12-01 Windows 0.27.0 实包验收",
+      "sourceSha256": "1500998572c9cc38a5d8184be064a05c8de5fcc011697260b20fa1642793158f",
+      "sha256": "eb165539b4cd2f8e945ac762287915ffd8e60a0cb56f47c14b3d6b39e6e99776",
+      "file": "roof-step-air-027.webp",
+      "sourceFile": "roof-step-air.png"
+    },
+    {
+      "id": "cloud-scroll-finish-027",
+      "width": 1366,
+      "height": 768,
+      "alt": "裁云客归云长卷收尾，纸鹤与终斩特效一起展开",
+      "caption": "裁云客「归云长卷」收拢纸鹤并收尾。",
+      "source": "2026-12-01 Windows 0.27.0 实包验收",
+      "sourceSha256": "967b85caac59b252debc2b76b3fd3a0b7085a3df0be0e159a8fe0d886dc25577",
+      "sha256": "e59f1f22d5ad9ed28aaa7e4023bb0e83865dc219815f71039757d84d35cebd93",
+      "file": "cloud-scroll-finish-027.webp",
+      "sourceFile": "finish.png"
     }
   ]
 }

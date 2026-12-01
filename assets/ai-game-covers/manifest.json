@@ -282,14 +282,16 @@
     },
     "poetry-letters": {
       "src": "assets/poetry-letters/cover.webp",
-      "alt": "填字、定点提示和读信的实机流程",
+      "alt": "为你赋诗 0.6.4 实机界面，左侧江南书信首页，中间三行字盘，右侧完成后展开的信件",
       "sources": [
-        "assets/poetry-letters/interface-overview.webp"
+        "assets/poetry-letters/home-064.webp",
+        "assets/poetry-letters/compact-deck-064.webp",
+        "assets/poetry-letters/letter-complete-064.webp"
       ],
       "width": 960,
       "height": 540,
-      "bytes": 98194,
-      "sha256": "d91f31e09888a5c2bb22c95f85032a0ddd69afbb6be484f7ded4931515ea1c30"
+      "bytes": 146298,
+      "sha256": "da5f1d96ef6b3f64be7c715ccfd5bb7afb8ab290ee2cc4f2ebcc0c0239d78856"
     },
     "laurel-arena": {
       "src": "assets/laurel-arena/match-040.webp",
@@ -326,14 +328,14 @@
     },
     "before-sign-off": {
       "src": "assets/before-sign-off/opening.webp",
-      "alt": "停播之前 Windows 实机，末班车驶入雨夜站亭的影片画面",
+      "alt": "停播之前 Windows 实机，雨夜电台的主持人坐在话筒旁核对台本",
       "sources": [
         "assets/before-sign-off/opening.webp"
       ],
       "width": 1920,
       "height": 1080,
-      "bytes": 1413376,
-      "sha256": "5eac89fe15088b7f53acde3b3d9868a778a17183549c8c63f035e861d780a0f0"
+      "bytes": 1338420,
+      "sha256": "04a65918c3cc17ffe51e40e6d6289b8b6e0da3f2507ad919e3956579d55b3f15"
     }
   }
 }
