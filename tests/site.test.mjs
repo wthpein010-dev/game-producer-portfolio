@@ -592,6 +592,15 @@ test('Poetry Letters replaces the older word puzzle in the mobile catalog', asyn
   const former=await page('projects/hub-fill-what/index.html');
   one(former.document,node=>node.tag==='meta'&&node.attrs.content==='0; url=../poetry-letters/','Former project redirect');
   one(former.document,node=>node.tag==='a'&&node.attrs.href==='../poetry-letters/','Redirect fallback');
+  const detail=await page('projects/poetry-letters/index.html');
+  const main=one(detail.document,node=>node.tag==='main','Project details');
+  const figures=nodes(main,node=>node.tag==='figure');
+  assert.deepEqual(figures.map(figure=>{
+    const img=one(figure,node=>node.tag==='img','One full gameplay screenshot');
+    const source=originalSource(img);
+    one(figure,node=>node.tag==='a'&&node.attrs.href===source,'Open the original screenshot');
+    return source.split('/').at(-1);
+  }), ['resume-home-064.webp','correction-064.webp','letter-complete-064.webp','theme-shelf-064.webp']);
 });
 
 test('Before Sign Off presents the Windows trial as a computer project', async () => {

@@ -4,6 +4,8 @@ import jigmemePreview from '../assets/taptap/jigmeme/android-060/media.json' wit
 import tiankengCaseMedia from '../assets/taptap/tiankeng/case-media.json' with {type:'json'};
 import lunarCaseMedia from '../assets/taptap/lunar-freight/case-media.json' with {type:'json'};
 
+const jigmemeKeyShots = ['zh-level-one.webp', 'zh-after-deal.webp', 'zh-artwork.webp', 'zh-album.webp'];
+
 // Public games and Maker case studies, with media provenance retained separately.
 export const taptapGames = [
   daynightFate,
@@ -35,7 +37,7 @@ export const taptapGames = [
     "previewVersion": jigmemePreview.version,
     "captureNote": jigmemePreview.captureNote,
     "linkNote": "前往 TapTap 查看公开发行页。",
-    "shots": jigmemePreview.shots
+    "shots": jigmemePreview.shots.filter(shot => jigmemeKeyShots.includes(shot.src.split('/').at(-1)))
   },
   {
     "slug": "your-child",

@@ -24,18 +24,22 @@ test('拼拼不烧心 keeps its Chinese Android 0.60.0 gallery and labels the in
  assert.equal(manifest.version,'0.60.0');
  assert.equal(manifest.versionCode,64);
  assert.equal(manifest.locale,'zh-CN');
- assert.deepEqual(manifest.shots,game.shots);
+ const publishedNames=['zh-level-one.webp','zh-after-deal.webp','zh-artwork.webp','zh-album.webp'];
+ assert.deepEqual(game.shots.map(shot=>shot.src.split('/').at(-1)),publishedNames);
+ assert.deepEqual(game.shots,manifest.shots.filter(shot=>publishedNames.includes(shot.src.split('/').at(-1))));
  assert.equal(manifest.shots.length,8);
  const covers=JSON.parse(await readFile(new URL('../assets/ai-game-covers/manifest.json',import.meta.url),'utf8'));
  const cover=covers.covers.jigmeme;
  assert.ok(card.includes(cover.src));
  assert.ok(cover.sources.length>=2&&cover.sources.every(src=>manifest.shots.some(shot=>shot.src===src)));
  assert.equal(cover.width*9,cover.height*16);
- assert.equal([...detail.matchAll(/<a[^>]+href="\.\.\/\.\.\/assets\/taptap\/jigmeme\/android-060\//gu)].length,8);
+ assert.equal([...detail.matchAll(/<a[^>]+href="\.\.\/\.\.\/assets\/taptap\/jigmeme\/android-060\//gu)].length,publishedNames.length);
  for(const shot of manifest.shots){
   const bytes=await readFile(new URL('../'+shot.src,import.meta.url));
   assert.equal(bytes.toString('ascii',8,12),'WEBP');
   assert.equal(createHash('sha256').update(bytes).digest('hex'),shot.sha256,shot.src);
+ }
+ for(const shot of game.shots){
   assert.ok(detail.includes(`src="../../${shot.src}" width="${shot.width}" height="${shot.height}"`),shot.src);
   assert.ok(detail.includes(`href="../../${shot.src}"`),shot.src);
  }
@@ -46,11 +50,18 @@ test('拼拼不烧心 keeps its Chinese Android 0.60.0 gallery and labels the in
  for(const shot of exhibit.shots){
   const bytes=await readFile(new URL('../'+shot.src,import.meta.url));
   assert.equal(createHash('sha256').update(bytes).digest('hex'),shot.sha256);
-  const figure=detail.match(/<figure\b[\s\S]*?<\/figure>/gu)?.find(item=>item.includes(`href="../../${shot.src}"`));
-  assert.ok(figure?.includes(`width="${shot.width}" height="${shot.height}"`),shot.src);
-  assert.ok(figure.includes('0.52.45'),shot.src);
   assert.ok(!gallery.includes(shot.src),shot.src);
  }
+ const [map,wall]=exhibit.shots;
+ const figures=detail.match(/<figure\b[\s\S]*?<\/figure>/gu)??[];
+ const mapFigure=figures.find(item=>item.includes(`href="../../${map.src}"`));
+ assert.ok(mapFigure?.includes(`width="${map.width}" height="${map.height}"`),map.src);
+ assert.ok(mapFigure.includes('0.52.45'),map.src);
+ assert.ok(!detail.includes(wall.src));
+ const hiddenLesson=JSON.parse(await readFile(new URL('../assets/taptap/jigmeme/hidden-lesson/media.json',import.meta.url),'utf8'));
+ assert.ok(detail.includes(hiddenLesson.shots[0].src));
+ assert.ok(!detail.includes(hiddenLesson.shots[1].src));
+ assert.equal(figures.filter(item=>item.includes('href="../../assets/taptap/jigmeme/')).length,6);
 });
 test('TapTap catalog matches verified studio entries and current project names',async()=>{
  const published = taptapGames.filter(game=>game.tapUrl);
