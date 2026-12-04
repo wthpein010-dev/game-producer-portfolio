@@ -1,0 +1,38 @@
+.recent-game-visual {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 2fr);
+  gap: clamp(18px, 3vw, 40px);
+  align-items: center;
+  margin-block: 24px 30px;
+}
+
+.recent-game-visual .detail-hero {
+  margin: 0;
+  padding: 0;
+}
+
+.recent-game-visual .detail-hero h1 {
+  font-size: clamp(30px, 3.4vw, 48px);
+}
+
+.recent-game-visual .taptap-hero-shot {
+  grid-area: auto;
+}
+
+.recent-game-visual .taptap-hero-shot[data-shot-format="landscape"] > a {
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.recent-game-visual .taptap-hero-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  .recent-game-visual {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

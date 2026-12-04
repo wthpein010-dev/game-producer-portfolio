@@ -305,15 +305,15 @@
       "sha256": "ecf23e3d9e8db2d2c3b27ab3b3fb65a8c906705592a493e346d4b0b8c4e18d42"
     },
     "monster-workshop": {
-      "src": "assets/monster-workshop/cover.webp",
-      "alt": "横屏观众画面的成品亮相",
+      "src": "assets/monster-workshop/arena-robot.webp",
+      "alt": "机械格斗场全景，数只实机怪物正在交战，地面散落部件与陷阱",
       "sources": [
-        "assets/monster-workshop/reveal.webp"
+        "assets/monster-workshop/arena-robot.webp"
       ],
-      "width": 960,
-      "height": 540,
-      "bytes": 76890,
-      "sha256": "cd514a7417b29afb78da1f6b490e29f5a1ee9d006894ef6248062550dcee2c95"
+      "width": 1920,
+      "height": 1080,
+      "bytes": 179206,
+      "sha256": "dd31594057f222106fd7a635938e7aab460e44e3a5663a688cbb7d270d65b7d9"
     },
     "assembly-workshop": {
       "src": "assets/assembly-workshop/pc-hud-station.webp",

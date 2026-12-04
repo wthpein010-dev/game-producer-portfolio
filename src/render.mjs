@@ -72,7 +72,7 @@ export function renderTokenGamePage() {
   return shell({title:'又没Token了！ · AI 工作室经营',description:'用有限 Token 经营 AI 工作室。接单、排进制作队列，再判断返工、重跑或保留素材哪条路最划算。',body:renderTokenGameBody(),base:'../../',page:'document',stylesheet:tokenGameStyles});
 }
 export function renderRecentGamePage(game) {
-  return shell({title:game.title, description:game.summary,body:renderRecentGameBody(game,e),base:'../../',page:'document'});
+  return shell({title:game.title, description:game.summary,body:renderRecentGameBody(game,e),base:'../../',page:'document',stylesheet:game.stylesheet});
 }
 export function renderIndieCaseStudyPage(project) {
   return shell({title:project.title+' · 玩法与设计',description:project.lead,body:renderIndieCaseStudyBody(project,e),base:'../../',page:'document'});

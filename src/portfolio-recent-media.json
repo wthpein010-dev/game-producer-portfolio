@@ -484,9 +484,9 @@
       "caption": "Web 1.0.1 本机模拟验收。部件装齐后，还要检查指定部位的目标和投票来源。",
       "source": "02-装齐未通关.jpg",
       "sourceSha256": "588a8cf37bb76be1760bd0bc97894decd7867afbafd5baac404966095e128366",
-      "sha256": "ea096779c78afc004de09c3d73181caa300a71143d9a989b837d2ac5aab82c2e",
-      "src": "assets/monster-workshop/stage-retry-web.webp",
-      "bytes": 929008
+      "sha256": "588a8cf37bb76be1760bd0bc97894decd7867afbafd5baac404966095e128366",
+      "src": "assets/monster-workshop/stage-retry-web.jpg",
+      "bytes": 299314
     },
     {
       "id": "stage-double-web",
@@ -508,9 +508,89 @@
       "caption": "Web 1.0.1 本机模拟验收。头部与双臂全部达标后结算通关。",
       "source": "08-三关完成.jpg",
       "sourceSha256": "14cb7fc06fca794c198059294a6f2e66caaad012e82461f542061c47f5b3d967",
-      "sha256": "82174b14fd040db18da2674c40e05262ec530aa070b5e328d4e54800b31093d9",
-      "src": "assets/monster-workshop/stage-clear-web.webp",
-      "bytes": 939820
+      "sha256": "14cb7fc06fca794c198059294a6f2e66caaad012e82461f542061c47f5b3d967",
+      "src": "assets/monster-workshop/stage-clear-web.jpg",
+      "bytes": 304160
+    },
+    {
+      "id": "arena-robot",
+      "src": "assets/monster-workshop/arena-robot.webp",
+      "alt": "机械格斗场全景，数只实机怪物正在交战，地面散落部件与陷阱",
+      "caption": "Web 1.0.1 进行中的实机预演。机械格斗场同时呈现对战、地面部件、陷阱与本场击杀榜。",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 179206,
+      "sha256": "dd31594057f222106fd7a635938e7aab460e44e3a5663a688cbb7d270d65b7d9"
+    },
+    {
+      "id": "arena-dojo",
+      "src": "assets/monster-workshop/arena-dojo.webp",
+      "alt": "天下武道会全景，浅色擂台上分布数对交战怪物与火焰陷阱",
+      "caption": "Web 1.0.1 进行中的实机预演，天下武道会。",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 169664,
+      "sha256": "659f66c7e20645f710bf08570e24112e4466f7f688e2809694baf41263339592"
+    },
+    {
+      "id": "arena-ice",
+      "src": "assets/monster-workshop/arena-ice.webp",
+      "alt": "冰晶峡谷全景，冰蓝擂台上炽翼龙、青铜人马和潮汐鱼人分组交战",
+      "caption": "Web 1.0.1 进行中的实机预演，冰晶峡谷。",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 179682,
+      "sha256": "accaa02cfe4166e1ff46ca5b5aace651067e94e6caf211bb4dbd28fa85235c79"
+    },
+    {
+      "id": "arena-forest",
+      "src": "assets/monster-workshop/arena-forest.webp",
+      "alt": "翡翠林地全景，怪物在绿地上分组比拼，地面可见部件与陷阱",
+      "caption": "Web 1.0.1 进行中的实机预演，翡翠林地。",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 189648,
+      "sha256": "f3310b8ba155e5f991b1e044697e6f6a0308cf876821695f8f4fe8a6dce64cd3"
+    },
+    {
+      "id": "arena-desert",
+      "src": "assets/monster-workshop/arena-desert.webp",
+      "alt": "赤沙遗迹全景，暖色地表上可见交手怪物、地面部件与陷阱",
+      "caption": "Web 1.0.1 进行中的实机预演，赤沙遗迹。",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 177916,
+      "sha256": "518727850c59d6fd3ee4dd1d65fd3c1850db9675d0f3e68fe80399d6d1b17d79"
+    },
+    {
+      "id": "arena-hit-parts",
+      "src": "assets/monster-workshop/arena-hit-parts.webp",
+      "alt": "实机动作验收的七格对照图，展示普通、火焰与冰霜混装臂的命中，以及四族头槌",
+      "caption": "Web 对战动作实录抽帧。上排对照混装青铜臂的普通、火焰与冰霜命中，下排等位置展示不同种族的头槌。",
+      "width": 1520,
+      "height": 585,
+      "bytes": 311736,
+      "sha256": "8f0e8742b1032bb118be410058a2fbea37b7e45773d05238a306a24992696b38"
+    },
+    {
+      "id": "workshop-reveal-hero",
+      "src": "assets/monster-workshop/workshop-reveal-hero.webp",
+      "alt": "横屏观众采集画面，赤龙工单成品立于装配台，选用部件和投票结果保留在右侧",
+      "caption": "工坊 1.1.24 本机演示，横屏观众视角下的赤龙工单成品。",
+      "width": 960,
+      "height": 540,
+      "bytes": 262212,
+      "sha256": "b25d2ba206dc5705ed086aa185b2ec97d9f440c2cc6c8d4613b23ee42d59c487"
+    },
+    {
+      "id": "workshop-vote-landscape",
+      "src": "assets/monster-workshop/workshop-vote-landscape.webp",
+      "alt": "横屏观众采集画面，新一单展示三张头部候选卡和上一单成品摘要",
+      "caption": "工坊 1.1.22 本机演示，新工单右侧列出三种头部候选，下方继续保留上一单成品。",
+      "width": 960,
+      "height": 540,
+      "bytes": 237040,
+      "sha256": "4f340171008057be1dc2085a20c91c512c579072ec09b2a8abe07f75699baaf0"
     }
   ]
 }

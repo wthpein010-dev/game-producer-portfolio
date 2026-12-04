@@ -25,14 +25,16 @@ export const recentGames = [
     ],
   },
   {
-    slug:'monster-workshop', title:'怪物拼装工坊', genre:'直播互动原型 / 部件拼装',
-    summary:'观众投票选出怪物部件，主播按图纸装配和验收。从单部件练到头部与双臂同时达标，观众可以在同屏看结果。',
-    tags:['弹幕投票','三关协作','出画回执'], status:'Web 1.0.1 · 三关本机联调',
+    slug:'monster-workshop', title:'弹幕怪物工厂', genre:'直播互动游戏 / 怪物对战与拼装',
+    summary:'在竞技场召唤怪物，用弹幕投部件和陷阱，看它掉件、换招、复活再战。拼装工坊里，观众一起投票选头部和双臂，主播照图纸装配，再把成品亮给全场。',
+    tags:['弹幕投件','五座竞技场','观众投票'], status:'Web 互动版 · 本机预演',
+    heroShot:'arena-robot',
+    stylesheet:'assets/monster-workshop/portfolio.css',
     sections:[
-      ['弹幕选部件，主播负责最后一装','以「赤龙」的头部投票为例。主播开工后选定部位，观众发「投潮鳞」可把票投给对应头部，截止前能改投。主播可选择有票的部件，也可以用点赞累积的公共补给安装尚未得票的部件。验收时同步亮相，并保留各部位票数和补给标记，刚进场的观众也能看懂成品的来历。',['vote']],
-      ['一条互动进入工坊，怎样确认观众看得到','1.1.26 本机联调用模拟评论、点赞和礼物分别验证。评论改变票面，点赞更新补给，礼物进入队列等待动效。采集窗隐藏时，待处理互动仍可接收。恢复画面后，主播台等采集画面确认呈现再显示「已出画」，测试礼物有单独标识。私密房实际试播仍待完成。',['receipts-1126']],
-      ['装齐不等于通过图纸验收','Web 1.0.1 的第一关要求用观众投票选出的潮鳞装头部，另外两处允许自由搭配。装齐但头部不符时，主播与观众都能看到未达标，主播可重新开票再试。第二关同时检查左臂和右臂，两处都要满足图纸并来自观众投票。',['stage-retry-web']],
-      ['三处都达标，才完成整轮协作','第三关同时验收头部与双臂。当前目标和完成勾选在主播台与观众竖屏同步显示。11 月 29 日的 Web 本机验收使用模拟互动走通三关，评论和点赞支持协作，礼物只用于亮相展示。',['stage-clear-web']],
+      ['召唤入场，部件决定下一招','预演中可用礼物指令召唤赤龙、人马或鱼人。怪物自行游走，靠近对手就打约两秒。装上的部件决定能用拳击、翼拍、甩尾还是踢击，只剩头时还能使出头槌。火系部件命中会溅出火花，冰系部件会打出冰晶，受击角色会后仰。怪物可拾取跟缺失位置相符的掉件接着打。观众也能发弹幕投放部件、火焰或骨刺陷阱。',['arena-hit-parts'],'对战与招式'],
+      ['五座竞技场，保持整屏可读','机械格斗场、天下武道会、冰晶峡谷、翡翠林地和赤沙遗迹各自有不同的轮廓和色彩。怪物名称跟随角色，击杀榜与互动记录放在场地外围，把中间留给移动、受击和掉件。观众刚进入画面，也能先找到自己的怪物，再看这次召唤或投件改变了什么。',['arena-dojo','arena-ice','arena-forest','arena-desert'],'五座场景'],
+      ['拼装工坊，观众决定怪物长什么样','主播开单后依次选头部、左臂和右臂。观众发「投潮鳞」「投赤鳞」「投金甲」选择当前部位，截止前可改投，票数和领先材料即时可见。点赞累积为公用补给，可用于自由搭配的部位。安装时，三种材料分别以水泡、火星、金属闪光提示接合。最后观众在采集画面看到完整成品和各部位的票数。',['workshop-vote-landscape','workshop-reveal-hero'],'投票与亮相'],
+      ['从投对一个部件，到协作完成整张图纸','第一关只指定潮鳞头部，另外两处可以自由搭配。第二关同时指定左右臂，第三关验收头部和双臂。指定部件除了选对材料，还得来自观众投票。没达标时，主播能照着提示重新开票。主播台和观众画面同步显示目标、验收和亮相。三关已用模拟弹幕完成本机联调，礼物触发的亮相效果也在本机预演中核对。',['stage-retry-web','stage-clear-web'],'三关协作'],
     ],
   },
 ];
@@ -43,20 +45,31 @@ export function renderRecentGameEntry(game, {legacyAnchor} = {}) {
 }
 
 export function renderRecentGameBody(game,e) {
-  const figure=id=>{
+  const figure=(id,{featured=false}={})=>{
     const {src,width,height,alt,caption=alt}=media[game.slug].find(image=>image.id===id);
-    return `<figure class="ring-haven-figure" data-shot-format="${width>height?'landscape':'portrait'}"><a href="../../${e(src)}" aria-label="放大${e(alt)}"><img src="../../${e(src)}" width="${width}" height="${height}" alt="${e(alt)}" loading="lazy" decoding="async"></a><figcaption>${e(caption)}</figcaption></figure>`;
+    const figureClass = featured ? ' class="taptap-hero-shot"' : game.heroShot ? '' : ' class="ring-haven-figure"';
+    const linkClass = game.heroShot ? ' class="taptap-image-link"' : '';
+    const loading = featured ? 'eager' : 'lazy';
+    const priority = featured ? ' fetchpriority="high"' : '';
+    return `<figure${figureClass} data-shot-format="${width>height?'landscape':'portrait'}"><a${linkClass} href="../../${e(src)}" aria-label="放大${e(alt)}"><img src="../../${e(src)}" width="${width}" height="${height}" alt="${e(alt)}" loading="${loading}" decoding="async"${priority}></a><figcaption>${e(caption)}</figcaption></figure>`;
   };
   const sections = game.sections.map(([title,description,shots],index)=>{
     const id = index + 1;
     const copy = `<h2 id="case-title-${id}">${e(title)}</h2><p>${e(description)}</p>`;
-    const pictures = shots.map(figure).join('');
-    const content = game.compactGallery ? `${copy}${pictures}` : `${copy}<div class="ring-haven-pair">${pictures}</div>`;
+    const pictures = shots.map(shot=>figure(shot)).join('');
+    const gallery = game.heroShot
+      ? `<div class="taptap-shot-grid" data-shot-count="${shots.length}">${pictures}</div>`
+      : `<div class="ring-haven-pair">${pictures}</div>`;
+    const content = `${copy}${game.compactGallery ? pictures : gallery}`;
     return `<section${game.compactGallery?'':' class="ring-haven-section"'} id="case-${id}" aria-labelledby="case-title-${id}">${content}</section>`;
   }).join('');
+  const sectionLinks = game.sections.map(([, , , label],index)=>label ? `<a href="#case-${index+1}">${e(label)}</a>` : '').join('');
+  const heading = `<header class="detail-hero"><p class="eyebrow">${e(game.genre)}</p><h1>${e(game.title)}<span class="title-dot">.</span></h1><p class="detail-lede">${e(game.summary)}</p><p class="record-source">${e(game.status)}</p></header>`;
+  const hero = game.heroShot ? `<div class="recent-game-visual">${heading}${figure(game.heroShot,{featured:true})}</div>` : heading;
+  const navigation = sectionLinks ? `    <nav class="taptap-section-nav" aria-label="玩法导览">${sectionLinks}</nav>\n` : '';
   return `<main id="main" class="detail-main wrap ring-haven-page">
     <nav class="breadcrumbs" aria-label="面包屑"><a href="../../index.html#${e(game.slug)}" data-return-home>返回个人作品</a><span aria-hidden="true">/</span><span>${e(game.title)}</span></nav>
-    <header class="detail-hero"><p class="eyebrow">${e(game.genre)}</p><h1>${e(game.title)}<span class="title-dot">.</span></h1><p class="detail-lede">${e(game.summary)}</p><p class="record-source">${e(game.status)}</p></header>
-    ${game.compactGallery ? `<div class="ring-haven-section ring-haven-pair">${sections}</div>` : sections}
+    ${hero}
+${navigation}    ${game.compactGallery ? `<div class="ring-haven-section ring-haven-pair">${sections}</div>` : sections}
   </main>`;
 }
