@@ -104,7 +104,7 @@ function site() {
     const ringHaven=await page('projects/ring-haven/index.html');
     const nanjie=await page('projects/nanjie-repair-shop/index.html');
     const coffee=await page('projects/yujiang-coffee/index.html');
-    const moreGames = await Promise.all(['token-game','zhuyin-jianghu','fading-shadows','poetry-letters','laurel-arena','monster-workshop','assembly-workshop','before-sign-off'].map(slug => page(`projects/${slug}/index.html`)));
+    const moreGames = await Promise.all(['token-game','zhuyin-jianghu','fading-shadows','poetry-letters','laurel-arena','monster-workshop','assembly-workshop','before-sign-off','last-bus-town'].map(slug => page(`projects/${slug}/index.html`)));
     const gamePages = [...taptapPages, ...hubGamePages, ringHaven, nanjie, coffee, ...moreGames];
     return { content, home, companies, projects, notes, projectRecords, taptapPages, hubGamePages, gamePages, pages: [home, ...companies, ...projects, ...notes, ...gamePages, collaboration, pocket] };
   })();
@@ -514,7 +514,7 @@ test('AI game cards use one attributable landscape cover and aligned content row
   const cards=nodes(section,n=>hasClass(n,'ai-game-card'));
   const {covers}=JSON.parse(await readFile(join(root,'assets/ai-game-covers/manifest.json'),'utf8'));
   const coversBySource=new Map(Object.values(covers).map(cover=>[cover.src,cover]));
-  assert.equal(cards.length,30);
+  assert.equal(cards.length,31);
   for(const card of cards){
     const children=card.children.filter(child=>typeof child!=='string');
     assert.deepEqual(children.map(n=>n.tag),['header','figure','p','ul','p','footer']);
@@ -562,7 +562,7 @@ test('Fading Shadows links the personal-works card to the verified game design c
 
 test('All AI game details show play and design without standalone role and version panels',async()=>{
   const {home,gamePages,hubGamePages}=await site();
-  assert.equal(gamePages.length,30);
+  assert.equal(gamePages.length,31);
   for(const detail of gamePages){
     const main=one(detail.document,n=>n.tag==='main','Game details');
     assert.ok(nodes(main,n=>n.tag==='h2').length>=2,detail.path);
@@ -618,6 +618,32 @@ test('Before Sign Off presents the Windows trial as a computer project', async (
   }
   assert.match(textOf(detail.document),/序章至第三章/u);
   one(detail.document,node=>node.tag==='a'&&node.attrs.href==='../../index.html#before-sign-off'&&hasClass(node,'button'),'Return to the card');
+});
+
+test('Last Bus Town appears once in mobile works with a promotional cover and sourced play examples', async()=>{
+  const {home,gamePages}=await site();
+  const mobile=one(home.document,node=>node.attrs.id==='mobile-games','Mobile works');
+  const card=one(mobile,node=>node.tag==='article'&&node.attrs.id==='last-bus-town','Last Bus Town card');
+  assert.equal(nodes(home.document,node=>node.attrs.id==='last-bus-town').length,1);
+  one(card,node=>node.tag==='a'&&node.attrs.href==='projects/last-bus-town/','Details link');
+  const detail=gamePages.find(candidate=>candidate.path==='projects/last-bus-town/index.html');
+  const main=one(detail.document,node=>node.tag==='main','Last Bus Town details');
+  one(main,node=>node.tag==='h1'&&textOf(node).includes('小镇末班站'),'Actual project title');
+  const navigation=one(main,node=>node.tag==='nav'&&node.attrs['aria-label']==='玩法导览','Play navigation');
+  assert.equal(nodes(navigation,node=>node.tag==='a').length,4);
+  assert.match(textOf(main),/45 秒.*高亮.*下一班.*27\.0%/u);
+  assert.doesNotMatch(detail.html,/file:\/\/|[A-Z]:[\\/]|已上线|已发行/u);
+  const media=JSON.parse(await readFile(join(root,'src/portfolio-recent-media.json'),'utf8'))['last-bus-town'];
+  assert.equal(nodes(main,node=>node.tag==='figure').length,media.length);
+  for(const shot of media){
+    const src='../../'+shot.src;
+    const figure=one(main,node=>node.tag==='figure'&&nodes(node,child=>child.tag==='img'&&originalSource(child)===src).length===1,shot.id);
+    const img=one(figure,node=>node.tag==='img','Full screenshot');
+    one(figure,node=>node.tag==='a'&&node.attrs.href===src,'Original image link');
+    assert.equal(Number(img.attrs.width),shot.width);
+    assert.equal(Number(img.attrs.height),shot.height);
+    assert.equal(createHash('sha256').update(await readFile(join(root,shot.src))).digest('hex'),shot.sha256);
+  }
 });
 
 test('Assembly Workshop has one browser-game card, a public demo and a visual design detail', async () => {

@@ -336,6 +336,17 @@
       "height": 1080,
       "bytes": 1338420,
       "sha256": "04a65918c3cc17ffe51e40e6d6289b8b6e0da3f2507ad919e3956579d55b3f15"
+    },
+    "last-bus-town": {
+      "src": "assets/last-bus-town/cover.webp",
+      "alt": "《小镇末班站》横版宣传封面，蓝调山镇里一辆班车停在有暖光的候车站",
+      "sources": [
+        "assets/last-bus-town/cover.webp"
+      ],
+      "width": 1440,
+      "height": 810,
+      "bytes": 223836,
+      "sha256": "12ddfc4c10c57ad2e32d1fb97e973a8c5c1db852f6d5b63496ba0362160b03dd"
     }
   }
 }

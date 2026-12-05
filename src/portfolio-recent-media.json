@@ -592,5 +592,85 @@
       "bytes": 237040,
       "sha256": "4f340171008057be1dc2085a20c91c512c579072ec09b2a8abe07f75699baaf0"
     }
+  ],
+  "last-bus-town": [
+    {
+      "id": "cover",
+      "src": "assets/last-bus-town/cover.webp",
+      "alt": "《小镇末班站》横版宣传封面，蓝调山镇里一辆班车停在有暖光的候车站",
+      "caption": "GPT ImageGen 原创宣传主视觉。",
+      "width": 1440,
+      "height": 810,
+      "bytes": 223836,
+      "sha256": "12ddfc4c10c57ad2e32d1fb97e973a8c5c1db852f6d5b63496ba0362160b03dd",
+      "source": "小镇末班站_宣传封面.jpg",
+      "sourceNotes": "GPT ImageGen 原创宣传主视觉，排版加入标题与作品简介",
+      "sourceSha256": "dfa0936144c675774e5cfe67a7db13999c0ebb488025ef2cb293586cf9e11b37"
+    },
+    {
+      "id": "station",
+      "src": "assets/last-bus-town/station.webp",
+      "alt": "山镇站台的安卓实机画面，显示当前线路、下趟班车倒计时与热食、杂货、寄存入口",
+      "caption": "站台常驻班车、旅客与店铺入口，底栏可直接进入补给、站务、线路和扩建。",
+      "width": 720,
+      "height": 1280,
+      "bytes": 851168,
+      "sha256": "b5d7466ad9db67cca4b5855b4926101cb48dcb31f1917c3debf6836684220a62",
+      "source": "安卓实机.png",
+      "sourceNotes": "原工程 Preview Android 实机截图，同作品集第 2 页站台图",
+      "sourceSha256": "97e6ccb7277c2e2e1e3bc7d1d3f8de2e7e0689c0519f8dd5823422aa5a0f07f3"
+    },
+    {
+      "id": "hot-food",
+      "src": "assets/last-bus-town/hot-food.webp",
+      "alt": "热食铺室内和候餐订单，旁边列出食材库存、添食材及食单研发按钮",
+      "caption": "热食铺把库存和候餐单放在同一屏，接单前就能看见缺哪种食材。",
+      "width": 300,
+      "height": 533,
+      "bytes": 176842,
+      "sha256": "a8be8261f73d6ecfe2a097b6f1877658adda37b6c073e1afe82796cfe9d29a93",
+      "source": "小镇末班站_项目作品集.pdf",
+      "sourceNotes": "第 2 页「热食铺」原始嵌入截图 300×533",
+      "sourceSha256": "b054939080da4c43cd777caf0bf359e8c8f85ac4f54131a19b7597ac7ae9240f"
+    },
+    {
+      "id": "restock",
+      "src": "assets/last-bus-town/restock.webp",
+      "alt": "站前补给货架突出显示原订单需要的青菜，右上角可返回热食铺",
+      "caption": "从缺料订单进入货架时，订单需要的食材会高亮。补齐后从右上角返回热食铺。",
+      "width": 300,
+      "height": 533,
+      "bytes": 125374,
+      "sha256": "9640f3445dbb3a9d9699268ee435795f9cf1df4dd43b6ccfe1164f8d9bf918bf",
+      "source": "小镇末班站_项目作品集.pdf",
+      "sourceNotes": "第 2 页「站前补给」原始嵌入截图 300×533",
+      "sourceSha256": "b054939080da4c43cd777caf0bf359e8c8f85ac4f54131a19b7597ac7ae9240f"
+    },
+    {
+      "id": "expansion",
+      "src": "assets/last-bus-town/expansion.webp",
+      "alt": "站前扩建界面显示下一等级站区预览、等级进度与升级费用",
+      "caption": "扩建前可以先看新站区、升级费用和经营变化。",
+      "width": 300,
+      "height": 533,
+      "bytes": 162376,
+      "sha256": "75d509d8cf8c513e20e210561b76dcc2bb98f6957728261b1634675ef6404197",
+      "source": "界面总览.jpg",
+      "sourceNotes": "从 8 屏界面总览提取第二行第二个扩建实机画面，保留完整竖屏",
+      "sourceSha256": "7548f6cf70b4d707a64aed09fb4a416e790cee83fff43be197a431656970f586"
+    },
+    {
+      "id": "finale",
+      "src": "assets/last-bus-town/finale.webp",
+      "alt": "线路与终章面板列出发班、商铺交易、旅客登记等里程碑和当前进度",
+      "caption": "完结手册汇总线路发班、杂货、寄存、旅客登记与研发进度。",
+      "width": 300,
+      "height": 533,
+      "bytes": 121114,
+      "sha256": "3a806715cdf0e9234ed713dcb8b9b6c78ce0c867635f786476a8e95a8d6467b4",
+      "source": "小镇末班站_项目作品集.pdf",
+      "sourceNotes": "第 3 页「线路与终章」原始嵌入截图 300×533",
+      "sourceSha256": "b054939080da4c43cd777caf0bf359e8c8f85ac4f54131a19b7597ac7ae9240f"
+    }
   ]
 }

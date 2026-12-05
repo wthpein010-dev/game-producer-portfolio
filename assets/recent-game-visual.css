@@ -31,6 +31,11 @@
   height: auto;
 }
 
+.recent-game-visual ~ .ring-haven-section figure[data-shot-format="portrait"] {
+  width: min(100%, 380px);
+  margin-inline: auto;
+}
+
 @media (max-width: 760px) {
   .recent-game-visual {
     grid-template-columns: minmax(0, 1fr);

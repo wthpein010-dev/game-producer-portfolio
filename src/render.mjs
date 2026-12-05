@@ -72,7 +72,7 @@ export function renderTokenGamePage() {
   return shell({title:'又没Token了！ · AI 工作室经营',description:'用有限 Token 经营 AI 工作室。接单、排进制作队列，再判断返工、重跑或保留素材哪条路最划算。',body:renderTokenGameBody(),base:'../../',page:'document',stylesheet:tokenGameStyles});
 }
 export function renderRecentGamePage(game) {
-  return shell({title:game.title, description:game.summary,body:renderRecentGameBody(game,e),base:'../../',page:'document',stylesheet:game.stylesheet});
+  return shell({title:game.title, description:game.summary,body:renderRecentGameBody(game,e),base:'../../',page:'document',stylesheet:game.heroShot?'assets/recent-game-visual.css':undefined});
 }
 export function renderIndieCaseStudyPage(project) {
   return shell({title:project.title+' · 玩法与设计',description:project.lead,body:renderIndieCaseStudyBody(project,e),base:'../../',page:'document'});
@@ -146,12 +146,13 @@ export function renderHome(aiHtml='') {
     ...hubGames.map(game => [game.id,renderHubGames([game])]),
     ['ring-haven',renderRingHavenEntry()],
     ['poetry-letters',renderRecentGameEntry(recent('poetry-letters'),{legacyAnchor:'hub-fill-what'})],
+    ['last-bus-town',renderRecentGameEntry(recent('last-bus-town'))],
     ['nanjie-repair-shop',renderNanjieEntry()],
     ['zhuyin-jianghu',renderZhuyinEntry()],
   ]);
   const mobileOrder = [
     'jigmeme','sticker-scenery','ring-haven','after-hours-stall','poetry-letters',
-    'xiang-le-ge-xiang','zhuanglege-sha','nang-keng-pai-pai-xiang','icecream-master','food-car',
+    'xiang-le-ge-xiang','zhuanglege-sha','nang-keng-pai-pai-xiang','icecream-master','food-car','last-bus-town',
     'wangwang-stack','coin-forge','nanjie-repair-shop','repair-day','your-child','my-life',
     'lunar-freight','throne-war','daynight-fate','fengshen-duel','tiankeng','zhuyin-jianghu',
   ].map(slug => mobile.get(slug));

@@ -19,14 +19,14 @@ try{
     assert.equal((await page.goto(base+'index.html#ai-tools',{waitUntil:'networkidle'})).status(),200);
     assert.equal(await page.locator('.hub-tool-feature:visible').count(),3);
     assert.equal(await page.locator('#ai-tools .hub-catalog-item:visible').count(),0);
-    assert.equal(await page.locator('#hub-games .ai-game-card:visible').count(),5);
+    assert.equal(await page.locator('#hub-games .ai-game-card:visible').count(),6);
     assert.equal(await page.locator('#mobile-games .ai-game-card:visible').count(),9);
     if(width===390){
       await page.locator('#work-search-toggle').press('Enter');
       const search=page.locator('#work-search-input');
       assert.equal(await search.evaluate(input=>document.activeElement===input),true);
-      await search.fill('冰激凌大师');
-      assert.ok(await page.locator('#work-icecream-master .ai-game-cover img').isVisible());
+      await search.fill('小镇末班站');
+      assert.ok(await page.locator('#last-bus-town .ai-game-cover img').isVisible());
       assert.equal(await page.locator('#mobile-games > details').getAttribute('open'),'');
       await search.fill('小游戏每日排行');
       assert.ok(await page.locator('#hub-gamepulse-mini-radar .hub-app-banner img').isVisible());
@@ -54,7 +54,7 @@ try{
     for(const row of appRows)for(const sibling of appRows.filter(card=>card[0]===row[0]))assert.deepEqual(sibling,row);
     await page.locator('#mobile-games > details > summary').press('Enter');
     assert.equal(await page.locator('#ai-games .ai-game-card[id^="hub-"]:visible').count(),hubGames.length);
-    assert.equal(await page.locator('#ai-games .ai-game-card:visible').count(),30);
+    assert.equal(await page.locator('#ai-games .ai-game-card:visible').count(),31);
     assert.equal(await page.locator('#ai-pocket').locator('xpath=ancestor::section[@id="ai-tools"]').count(),1);
     assert.equal(await page.locator('.taptap-card[id="work-lunar-freight"]').count(),1);
     assert.equal(await page.locator('.taptap-card[id="work-my-life"]').count(),1);
@@ -87,7 +87,7 @@ try{
   assert.equal(await page.locator('#work-search-toggle').isVisible(),false);
   await page.locator('.hub-catalog > details > summary').press('Enter');
   assert.equal(await page.locator('#ai-tools .hub-catalog-item:visible').count(),hubApps.length);
-  assert.equal(await page.locator('#hub-games .ai-game-card:visible').count(),5);
+  assert.equal(await page.locator('#hub-games .ai-game-card:visible').count(),6);
   await page.locator('#mobile-games > details > summary').press('Enter');
   assert.equal(await page.locator('#ai-games .ai-game-card[id^="hub-"]:visible').count(),hubGames.length);
   assert.ok(await page.evaluate(()=>document.querySelector('#career-cases').getBoundingClientRect().top < document.querySelector('#producer-skills').getBoundingClientRect().top));
