@@ -12,10 +12,11 @@ test('拼拼不烧心 keeps its Chinese Android 0.60.0 gallery and labels the in
  const home=await readFile(new URL('../index.html',import.meta.url),'utf8');
  const detail=await readFile(new URL('../projects/taptap-jigmeme/index.html',import.meta.url),'utf8');
  assert.equal((home.match(/id="work-jigmeme"/gu)||[]).length,1);
- assert.match(home,/href="projects\/taptap-jigmeme\/#android-preview"/u);
+ assert.match(home,/href="projects\/taptap-jigmeme\/"/u);
  const card=home.match(/<article[^>]+id="work-jigmeme"[\s\S]*?<\/article>/u)?.[0]||'';
  const gallery=detail.match(/<section[^>]+id="screenshots"[\s\S]*?<\/section>/u)?.[0]||'';
- assert.match(card,/拼拼不烧心/u);
+ assert.match(card,/拼拼不烧心.*微信小游戏 · 开发预览 0\.02/su);
+ assert.match(detail,/href="\.\.\/\.\.\/index\.html#wechat-works"/u);
  assert.match(gallery,/Android 试玩版 0\.60\.0/u);
  assert.match(gallery,/id="android-preview"/u);
  assert.doesNotMatch(card+detail,/Cozy Pieces|jigmeme\/[^/"\s]+\.jpg|TapTap 制造版 1\.0\.4/u);
@@ -64,7 +65,7 @@ test('拼拼不烧心 keeps its Chinese Android 0.60.0 gallery and labels the in
  const weChat=JSON.parse(await readFile(new URL('../assets/taptap/jigmeme/wechat-002/media.json',import.meta.url),'utf8'));
  assert.equal(weChat.version,'0.02');
  const [artComparison]=weChat.shots;
- assert.match(card,/Android 试玩 0.60.0 · 微信开发预览 0.02/u);
+ assert.match(detail,/Android 试玩 0\.60\.0 · 微信开发预览 0\.02/u);
  assert.ok(!gallery.includes(artComparison.src),artComparison.src);
  const artFigure=figures.find(item=>item.includes(`href="../../${artComparison.src}"`));
  assert.ok(artFigure?.includes(`width="${artComparison.width}" height="${artComparison.height}"`),artComparison.src);

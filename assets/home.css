@@ -626,7 +626,7 @@ body[data-page="home"] {
 [data-page="home"] .work-catalog-toggle[open] > summary span:first-child { display: none; }
 [data-page="home"] .work-catalog-toggle[open] > summary span:last-child { display: inline; }
 
-[data-page="home"] #steam-games > .section-head { margin-bottom: 24px; }
+[data-page="home"] :is(#wechat-works, #steam-games) > .section-head { margin-bottom: 24px; }
 [data-page="home"] .ai-game-works {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

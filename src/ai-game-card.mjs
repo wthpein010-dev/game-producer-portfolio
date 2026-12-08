@@ -9,7 +9,7 @@ const escape = value => String(value).replace(/[&<>"']/g, char =>
 
 export function renderAiGameCard({
   id, coverKey = id, title, description, tags, status, href,
-  detailLabel = '项目详情', secondaryLink, supplement = '', legacyAnchor, taptap = false,
+  detailLabel = '项目详情', tagsLabel = '玩法特点', secondaryLink, supplement = '', legacyAnchor, taptap = false,
 }) {
   const cover = aiGameCovers[coverKey];
   if (!cover) throw new Error('Missing homepage cover for '+coverKey);
@@ -25,7 +25,7 @@ export function renderAiGameCard({
       <a href="${escape(cover.src)}" aria-label="放大《${escape(title)}》封面"><img src="${escape(cover.src)}" width="${cover.width}" height="${cover.height}" loading="lazy" decoding="async" alt="${escape(cover.alt)}"></a>
     </figure>
     <p class="ai-game-description">${escape(description)}</p>
-    <ul class="ai-game-tags" aria-label="玩法特点">${tags.map(tag => `<li>${escape(tag)}</li>`).join('')}</ul>
+    <ul class="ai-game-tags" aria-label="${escape(tagsLabel)}">${tags.map(tag => `<li>${escape(tag)}</li>`).join('')}</ul>
     <p class="ai-game-status">${escape(status)}</p>
     <footer class="ai-game-actions">
       <div><a class="text-link" href="${escape(href)}">${escape(detailLabel)} <span aria-hidden="true">${arrow}</span></a>${link}</div>${supplement}

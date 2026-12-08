@@ -26,7 +26,7 @@ import {renderCrisisGallery} from './hero-design.mjs';
 import {trainUiViews} from './train-design.mjs';
 import {gooseUiViews} from './goose-design.mjs';
 import {renderAiPocketEntry,renderAiPocketBody} from './ai-pocket.mjs';
-import {knowledgePictureBookSummary,renderKnowledgePictureBookBody} from './knowledge-picture-book.mjs';
+import {knowledgePictureBookSummary,renderKnowledgePictureBookBody,renderKnowledgePictureBookEntry} from './knowledge-picture-book.mjs';
 import {renderRingHavenEntry,renderRingHavenBody} from './ring-haven.mjs';
 import {renderTokenGameEntry,renderTokenGameBody} from './token-game.mjs';
 import {recentGames,renderRecentGameEntry,renderRecentGameBody} from './portfolio-recent-games.mjs';
@@ -149,13 +149,12 @@ export function renderHome(aiHtml='') {
     ...taptapGames.map(game => [game.slug,renderTapTapCard(game)]),
     ...hubGames.map(game => [game.id,renderHubGames([game])]),
     ['ring-haven',renderRingHavenEntry()],
-    ['poetry-letters',renderRecentGameEntry(recent('poetry-letters'),{legacyAnchor:'hub-fill-what'})],
     ['last-bus-town',renderRecentGameEntry(recent('last-bus-town'))],
     ['nanjie-repair-shop',renderNanjieEntry()],
     ['zhuyin-jianghu',renderZhuyinEntry()],
   ]);
   const mobileOrder = [
-    'jigmeme','sticker-scenery','ring-haven','after-hours-stall','poetry-letters',
+    'sticker-scenery','ring-haven','after-hours-stall',
     'xiang-le-ge-xiang','zhuanglege-sha','nang-keng-pai-pai-xiang','icecream-master','food-car','last-bus-town',
     'wangwang-stack','coin-forge','nanjie-repair-shop','repair-day','your-child','my-life',
     'lunar-freight','throne-war','daynight-fate','fengshen-duel','tiankeng','zhuyin-jianghu',
@@ -170,6 +169,14 @@ export function renderHome(aiHtml='') {
       <div class="ai-game-grid">${mobileOrder.slice(visibleMobileCount).join('')}</div>
     </details>
   </section>`;
+  const wechatMarkup = `<section id="wechat-works" aria-labelledby="wechat-works-title">
+    <header class="section-head"><h3 id="wechat-works-title">微信小游戏 / 小程序</h3></header>
+    <div class="ai-game-grid">
+      ${renderRecentGameEntry(recent('poetry-letters'),{legacyAnchor:'hub-fill-what'})}
+      ${renderTapTapCard(taptapGames.find(game=>game.slug==='jigmeme'))}
+      ${renderKnowledgePictureBookEntry()}
+    </div>
+  </section>`;
   const steamDemos = `<section class="ai-game-section" aria-labelledby="steam-dev-title">
     <h4 id="steam-dev-title">Steam 发行筹备</h4><div class="ai-game-grid">${renderTokenGameEntry()}${renderFadingShadowsEntry()}${renderRecentGameEntry(recent('luoyu-killing-array'))}</div>
   </section>
@@ -178,7 +185,7 @@ export function renderHome(aiHtml='') {
       <div class="ai-game-grid">${renderYujiangCoffeeEntry()}${renderAssemblyWorkshopEntry()}${renderRecentGameEntry(recent('monster-workshop'))}${renderHubGames(hubGames.filter(game=>game.id==='lighthouse-rescue'))}${renderRecentGameEntry(recent('laurel-arena'))}${renderBeforeSignOffEntry()}${renderRecentGameEntry(recent('night-shift-driver'))}</div>
     </details>
   </section>`;
-  aiHtml=aiHtml.replace('<!-- MOBILE_GAMES -->',mobileMarkup).replace('<!-- STEAM_DEMOS -->',steamDemos);
+  aiHtml=aiHtml.replace('<!-- MOBILE_GAMES -->',mobileMarkup).replace('<!-- WECHAT_WORKS -->',wechatMarkup).replace('<!-- STEAM_DEMOS -->',steamDemos);
   aiHtml=aiHtml.replace('<!-- HUB_TOOLS -->',renderHubTools(renderAiPocketEntry(e)));
   return shell({title:'职业时间轴与项目实践',description:profile.description,stylesheet:tokenGameStyles,body:`<main id="main">
     <div class="home-front wrap">

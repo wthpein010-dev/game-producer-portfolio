@@ -1,22 +1,18 @@
+import {aiGameCovers,renderAiGameCard} from './ai-game-card.mjs';
+
+const slug = 'knowledge-picture-book';
+const title = '知识画本';
+const version = '0.0.2';
 const mediaRoot = 'assets/knowledge-picture-book/';
-const backlink = '../../index.html#hub-knowledge-picture-book';
+const backlink = `../../index.html#${slug}`;
 export const knowledgePictureBookSummary = '把生活里的科学现象画成 12 篇短画本。先用插图观察，再看图解理解原理，还能播放泡泡和露珠的循环演示。';
 
-export const knowledgePictureBookEntry = {
-  id: 'knowledge-picture-book',
-  name: '知识画本',
-  category: '科普阅读',
-  entry: 'projects/knowledge-picture-book/',
-  banner: {
-    src: mediaRoot + 'banner.webp',
-    width: 1200,
-    height: 675,
-    alt: '知识画本，12 篇日常科学图解，右侧为吸管折射的观察插画',
-    description: knowledgePictureBookSummary,
-    sha256: '78bc6b59a7057927a12c262c5bbced880034e4b797b9d7dc8340bfe1291bb17f',
-    source: '吸管折射篇原画 refraction.jpg',
-  },
-};
+export function renderKnowledgePictureBookEntry() {
+  return renderAiGameCard({id:slug,title,description:knowledgePictureBookSummary,
+    tags:['科普阅读','图解原理','循环演示'],tagsLabel:'功能特点',
+    status:`微信小程序 · 开发版 ${version} 已上传`,href:`projects/${slug}/`,
+    detailLabel:'查看应用详情',legacyAnchor:'hub-knowledge-picture-book'});
+}
 
 export const knowledgePictureBookMedia = {
   bookshelf: {
@@ -56,16 +52,16 @@ function screenshot(key,e){
 }
 
 export function renderKnowledgePictureBookBody(e){
-  const {banner}=knowledgePictureBookEntry;
+  const banner=aiGameCovers[slug];
   const bannerPath='../../'+banner.src;
   return `<main id="main" class="detail-main wrap ring-haven-page">
-    <nav class="breadcrumbs" aria-label="面包屑"><a href="${backlink}" data-return-home>返回 AI 应用</a><span aria-hidden="true">/</span><span>知识画本</span></nav>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="${backlink}" data-return-home>返回微信作品</a><span aria-hidden="true">/</span><span>知识画本</span></nav>
     <div class="recent-game-visual">
       <header class="detail-hero">
-        <p class="eyebrow">AI 应用 · 微信小程序</p>
+        <p class="eyebrow">微信小程序 · 科普阅读</p>
         <h1>知识画本<span class="title-dot">.</span></h1>
         <p class="detail-lede">${e(knowledgePictureBookSummary)}</p>
-        <p class="record-source">微信开发版 0.0.2 已上传。</p>
+        <p class="record-source">微信开发版 ${version} 已上传。</p>
       </header>
       <figure class="taptap-hero-shot" data-shot-format="landscape">
         <a class="taptap-image-link" href="${bannerPath}" aria-label="放大知识画本宣传图"><img src="${bannerPath}" width="${banner.width}" height="${banner.height}" alt="${e(banner.alt)}" loading="eager" decoding="async" fetchpriority="high"></a>

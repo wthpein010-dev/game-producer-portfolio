@@ -44,17 +44,17 @@ function playSection(game, base, note) {
 export function renderTapTapCard(game) {
   const edition = hubEditionForGame(game.slug);
   const legacyAnchor = edition ? 'hub-'+edition.id : game === myLifeGame ? 'my-life-showcase' : '';
-  const detail = 'projects/taptap-'+game.slug+'/'+(game.slug === 'jigmeme' ? '#android-preview' : '');
   return renderAiGameCard({
     id: 'work-'+game.slug, coverKey: game.slug, title: game.title,
-    description: game.summary, tags: game.tags, status: game.shortStatus,
-    href: detail, detailLabel: '玩法与设计详情', taptap: true, legacyAnchor,
+    description: game.summary, tags: game.tags, status: game.wechatStatus ?? game.shortStatus,
+    href: `projects/taptap-${game.slug}/`, detailLabel: '玩法与设计详情', taptap: true, legacyAnchor,
     secondaryLink: game.tapUrl ? {href: game.tapUrl, label: game.tapLabel || 'TapTap 游戏页'} : undefined,
   });
 }
 
 export function renderTapTapBody(game) {
   const base='../../';
+  const group = game.wechatStatus ? ['wechat-works','微信小游戏 / 小程序'] : ['mobile-games','手游'];
   const index=taptapGames.indexOf(game);
   const overview=taptapDesignStories[game.slug] ?? {hook:game.summary,gameplay:game.gameplay,stories:game.design};
   const edition=hubEditionForGame(game.slug);
@@ -73,9 +73,9 @@ export function renderTapTapBody(game) {
   const videoLabel=game.video?.title?'玩法实录':'战斗录制';
   sections.push(['play',game.video?videoLabel:game.tapUrl?'游戏入口':'体验状态']);
   return `<main id="main" class="detail-main wrap taptap-detail">
-    <nav class="breadcrumbs" aria-label="面包屑"><a href="${base}index.html#work-${e(game.slug)}" data-return-home>返回个人作品</a><span aria-hidden="true">/</span><a href="${base}index.html#mobile-games">手游</a></nav>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="${base}index.html#work-${e(game.slug)}" data-return-home>返回个人作品</a><span aria-hidden="true">/</span><a href="${base}index.html#${group[0]}">${group[1]}</a></nav>
     <div class="taptap-hero">
-      <header class="detail-hero"><p class="eyebrow">TAPTAP MAKER / 个人 AI 游戏实践</p><h1>${e(game.title)}<span class="title-dot">.</span></h1><p class="taptap-genre">${e(game.genre)}</p><p class="detail-lede">${e(overview.hook)}</p><div class="taptap-hero-actions"><a class="button primary" href="#gameplay">了解核心玩法 <span aria-hidden="true">↓</span></a>${game.video?`<a class="text-link" href="#play">看${videoLabel} <span aria-hidden="true">↓</span></a>`:game.tapUrl?`<a class="text-link" href="${e(game.tapUrl)}">TapTap 游戏页 <span aria-hidden="true">↗</span></a>`:''}</div></header>
+      <header class="detail-hero"><p class="eyebrow">${game.wechatStatus ? '微信小游戏 · 休闲益智' : 'TAPTAP MAKER / 个人 AI 游戏实践'}</p><h1>${e(game.title)}<span class="title-dot">.</span></h1><p class="taptap-genre">${e(game.genre)}</p><p class="detail-lede">${e(overview.hook)}</p><div class="taptap-hero-actions"><a class="button primary" href="#gameplay">了解核心玩法 <span aria-hidden="true">↓</span></a>${game.video?`<a class="text-link" href="#play">看${videoLabel} <span aria-hidden="true">↓</span></a>`:game.tapUrl?`<a class="text-link" href="${e(game.tapUrl)}">TapTap 游戏页 <span aria-hidden="true">↗</span></a>`:''}</div></header>
       ${screenshot(game.shots[0],base,'taptap-hero-shot',true)}
       <div class="taptap-hero-context">${tags(game)}<p class="taptap-hero-status">${e(game.shortStatus)}</p><time class="taptap-updated" datetime="${e(game.updatedAt)}">${game===myLifeGame||game.windowsPreview?'TapTap 展示图收录于':'项目资料更新于'} ${e(game.updatedAt.replaceAll('-','.'))}</time></div>
     </div>

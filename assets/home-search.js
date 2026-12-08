@@ -20,7 +20,7 @@
   });
   const folds = [...section.querySelectorAll('.work-catalog-toggle')];
   const groups = [...section.querySelectorAll([
-    '.ai-game-works', '#mobile-games', '#steam-games', '.indie-games', '.ai-game-section', '.ai-game-grid',
+    '.ai-game-works', '#mobile-games', '#wechat-works', '#steam-games', '.indie-games', '.ai-game-section', '.ai-game-grid',
     '#ai-tools', '.hub-featured-grid', '.hub-catalog', '.work-catalog-toggle',
   ].join(', '))].map(group => ({group, children: [...group.querySelectorAll(cardSelector)]}));
   let savedFolds;

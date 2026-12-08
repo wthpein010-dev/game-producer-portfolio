@@ -404,11 +404,11 @@ test('TapTap works follow the independent games and replace the retired stall pr
   for (const id of ['hub-lunar-freight','hub-icecream']) one(collection, n => n.attrs.id === id, id);
   assert.ok(home.html.indexOf('id="mobile-games"') < home.html.indexOf('id="steam-games"'));
   const cards = nodes(collection, n => n.tag === 'article' && hasClass(n,'taptap-card'));
-  assert.equal(cards.length, 15, 'Thirteen public games and two Maker test projects');
-  assert.equal(cards[0].attrs.id, 'work-jigmeme');
+  assert.equal(cards.length, 14, 'Twelve public games and two Maker test projects');
+  assert.equal(cards[0].attrs.id, 'work-sticker-scenery');
   assert.equal(cards.at(-1).attrs.id, 'work-tiankeng');
   assert.equal(nodes(collection,n=>hasClass(n,'ai-game-card')).at(-1).attrs.id,'zhuyin-jianghu');
-  for (const title of ['昼夜命运：塔罗之城','拼拼不烧心','下班收摊','砸钱搞点事','开饭啦！餐车','冰激凌大师','天坑','月面货运','修好这一天','造景贴纸：贴了不烧心','你的孩子','封神对决','我的一生']) {
+  for (const title of ['昼夜命运：塔罗之城','下班收摊','砸钱搞点事','开饭啦！餐车','冰激凌大师','天坑','月面货运','修好这一天','造景贴纸：贴了不烧心','你的孩子','封神对决','我的一生']) {
     const card = one(collection, n => n.tag === 'article' && textOf(n).includes(title), title);
     assert.ok(nodes(card, n => n.tag === 'img' && n.attrs.alt && Number(n.attrs.width) > 0 && Number(n.attrs.height) > 0).length >= 1);
     assert.ok(nodes(card, n => n.tag === 'a' && /^https:\/\/www\.taptap\.cn\/app\/\d+/u.test(n.attrs.href || '')).length >= 1);
@@ -509,13 +509,13 @@ test('Throne War appears in personal works with reviewed captures and a playable
   }
 });
 
-test('AI game cards use one attributable landscape cover and aligned content rows',async()=>{
+test('Game and WeChat project cards have one attributable landscape cover and aligned content rows',async()=>{
   const {home}=await site();
   const section=one(home.document,n=>n.attrs.id==='ai-games','AI games');
   const cards=nodes(section,n=>hasClass(n,'ai-game-card'));
   const {covers}=JSON.parse(await readFile(join(root,'assets/ai-game-covers/manifest.json'),'utf8'));
   const coversBySource=new Map(Object.values(covers).map(cover=>[cover.src,cover]));
-  assert.equal(cards.length,33);
+  assert.equal(cards.length,34);
   for(const card of cards){
     const children=card.children.filter(child=>typeof child!=='string');
     assert.deepEqual(children.map(n=>n.tag),['header','figure','p','ul','p','footer']);
@@ -582,14 +582,35 @@ test('All AI game details show play and design without standalone role and versi
   }
 });
 
-test('Poetry Letters replaces the older word puzzle in the mobile catalog', async () => {
+test('WeChat works follow mobile and contain exactly the three requested projects', async()=>{
   const {home}=await site();
   const mobile=one(home.document,node=>node.attrs.id==='mobile-games','Mobile projects');
-  const featured=mobile.children.find(node=>typeof node!=='string'&&hasClass(node,'ai-game-grid'));
-  const current=one(featured,node=>node.tag==='article'&&node.attrs.id==='poetry-letters','Featured Poetry Letters card');
+  const wechat=one(home.document,node=>node.attrs.id==='wechat-works','WeChat works');
+  const steam=one(home.document,node=>node.attrs.id==='steam-games','Steam works');
+  assert.equal(wechat.parent,mobile.parent);
+  assert.equal(wechat.parent,steam.parent);
+  const sections=wechat.parent.children.filter(node=>typeof node!=='string'&&node.tag==='section');
+  assert.deepEqual(sections.map(node=>node.attrs.id),['mobile-games','wechat-works','steam-games']);
+  const entries=[
+    ['poetry-letters','projects/poetry-letters/','微信小游戏'],
+    ['work-jigmeme','projects/taptap-jigmeme/','微信小游戏'],
+    ['knowledge-picture-book','projects/knowledge-picture-book/','微信小程序'],
+  ];
+  assert.deepEqual(nodes(wechat,node=>node.tag==='article').map(node=>node.attrs.id),entries.map(([id])=>id));
+  for(const [id,route,type] of entries){
+    const card=one(home.document,node=>node.tag==='article'&&node.attrs.id===id,'One card for '+id);
+    one(wechat,node=>node===card,'Located in WeChat works');
+    one(card,node=>node.tag==='a'&&node.attrs.href===route,'Detail entry');
+    assert.ok(textOf(card).includes(type));
+  }
+});
+
+test('Poetry Letters retains the old link in the WeChat section', async () => {
+  const {home}=await site();
+  const wechat=one(home.document,node=>node.attrs.id==='wechat-works','WeChat works');
+  const current=one(wechat,node=>node.tag==='article'&&node.attrs.id==='poetry-letters','Poetry Letters card');
   one(current,node=>node.attrs.id==='hub-fill-what','Former homepage anchor');
-  assert.equal(nodes(mobile,node=>node.tag==='article'&&node.attrs.id==='poetry-letters').length,1);
-  assert.doesNotMatch(textOf(mobile),/填了个啥/u);
+  assert.doesNotMatch(textOf(wechat),/填了个啥/u);
   const former=await page('projects/hub-fill-what/index.html');
   one(former.document,node=>node.tag==='meta'&&node.attrs.content==='0; url=../poetry-letters/','Former project redirect');
   one(former.document,node=>node.tag==='a'&&node.attrs.href==='../poetry-letters/','Redirect fallback');
@@ -700,13 +721,14 @@ test('Luoyu links to a Steam preparation case with reviewed game and editor visu
   }
 });
 
-test('Knowledge Picture Book links from AI apps to the actual development case', async()=>{
+test('Knowledge Picture Book links from WeChat works to the actual development case', async()=>{
   const {home}=await site();
-  const {knowledgePictureBookEntry}=await import('../src/knowledge-picture-book.mjs');
-  const section=one(home.document,node=>node.tag==='section'&&node.attrs.id==='ai-tools','AI apps');
-  const card=one(section,node=>node.tag==='article'&&node.attrs.id==='hub-knowledge-picture-book','App card');
+  const {aiGameCovers}=await import('../src/ai-game-card.mjs');
+  const section=one(home.document,node=>node.tag==='section'&&node.attrs.id==='wechat-works','WeChat works');
+  const card=one(section,node=>node.tag==='article'&&node.attrs.id==='knowledge-picture-book','App card');
+  one(card,node=>node.attrs.id==='hub-knowledge-picture-book','Former app anchor');
   one(card,node=>node.tag==='a'&&node.attrs.href==='projects/knowledge-picture-book/','App details link');
-  const {banner}=knowledgePictureBookEntry;
+  const banner=aiGameCovers['knowledge-picture-book'];
   assert.equal(banner.width*9,banner.height*16);
   assert.equal(createHash('sha256').update(await readFile(join(root,banner.src))).digest('hex'),banner.sha256);
   const detail=await page('projects/knowledge-picture-book/index.html');
@@ -745,7 +767,7 @@ test('TapTap reading starts with named projects, a complete jump index and an ea
   const desktopCatalog=one(home.document,n=>n.attrs.id==='hub-games','Computer and web games');
   one(desktopCatalog,n=>n.tag==='details'&&'open' in n.attrs,'Computer and web games visible by default');
   const mobileCards=nodes(collection,n=>hasClass(n,'ai-game-card'));
-  assert.equal(mobileCards.filter(card=>hasClass(card,'taptap-card')).length,taptapGames.length);
+  assert.equal(mobileCards.filter(card=>hasClass(card,'taptap-card')).length,taptapGames.filter(game=>!game.wechatStatus).length);
   for(const card of nodes(collection,n=>hasClass(n,'taptap-card'))) {
     const children=card.children.filter(n=>typeof n!=='string');
     assert.equal(children[0].tag,'header','Project name precedes its screenshot in the reading order');
@@ -781,7 +803,7 @@ test('homepage independent games retain original screenshots and confirmed two-p
   const contentBlocks = selected.children.filter(node => typeof node !== 'string');
   assert.equal(contentBlocks[1].tag, 'nav', 'Personal works provides category shortcuts');
   assert.equal(indie.parent?.attrs.id,'steam-games');
-  assert.deepEqual(nodes(contentBlocks[1],node=>node.tag==='a').map(node=>node.attrs.href),['#mobile-games','#steam-games','#ai-tools']);
+  assert.deepEqual(nodes(contentBlocks[1],node=>node.tag==='a').map(node=>node.attrs.href),['#mobile-games','#wechat-works','#steam-games','#ai-tools']);
   assert.match(textOf(indie), /参与《中国式相亲》期间[^。]*闲暇时间[^。]*一位程序员[^。]*两人团队/u);
   assert.doesNotMatch(textOf(indie), /AI 协作|负责美术|独立完成/u);
   const games = nodes(indie, node => node.tag === 'article');

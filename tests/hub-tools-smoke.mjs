@@ -3,7 +3,7 @@ import {once} from 'node:events';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {createSiteServer} from '../scripts/serve.mjs';
-import {portfolioApps,hubGames} from '../src/hub-tools.mjs';
+import {hubApps,hubGames} from '../src/hub-tools.mjs';
 const dependency=process.env.PLAYWRIGHT_MODULE||'playwright';
 const {chromium}=await import(/^[A-Z]:[\\/]/iu.test(dependency)?pathToFileURL(dependency).href:dependency);
 const server=createSiteServer();server.listen(0,'127.0.0.1');await once(server,'listening');
@@ -21,14 +21,24 @@ try{
     assert.equal(await page.locator('#ai-tools .hub-catalog-item:visible').count(),0);
     assert.equal(await page.locator('#hub-games .ai-game-card:visible').count(),7);
     assert.equal(await page.locator('#mobile-games .ai-game-card:visible').count(),9);
+    const wechat=page.locator('#wechat-works');
+    assert.equal(await wechat.locator('.ai-game-card:visible').count(),3);
+    const wechatRows=await wechat.locator('.ai-game-card').evaluateAll(cards=>cards.map(card=>[
+      card,card.querySelector('.ai-game-cover'),card.querySelector('.ai-game-tags'),
+    ].map(element=>element.getBoundingClientRect().top)));
+    for(const row of wechatRows)for(const sibling of wechatRows.filter(card=>card[0]===row[0]))assert.deepEqual(sibling,row);
     if(width===390){
       await page.locator('#work-search-toggle').press('Enter');
       const search=page.locator('#work-search-input');
       assert.equal(await search.evaluate(input=>document.activeElement===input),true);
-      await search.fill('小镇末班站');
-      assert.ok(await page.locator('#last-bus-town .ai-game-cover img').isVisible());
+      await search.fill('南街修物志');
+      assert.ok(await page.locator('#nanjie-repair-shop .ai-game-cover img').isVisible());
       assert.equal(await page.locator('#mobile-games > details').getAttribute('open'),'');
+      await search.fill('知识画本');
+      assert.ok(await wechat.locator('#knowledge-picture-book img').isVisible());
+      assert.equal(await wechat.locator('.ai-game-card:visible').count(),1);
       await search.fill('小游戏每日排行');
+      assert.equal(await wechat.isVisible(),false);
       assert.ok(await page.locator('#hub-gamepulse-mini-radar .hub-app-banner img').isVisible());
       await search.press('Escape');
       assert.equal(await page.locator('#work-search').isVisible(),false);
@@ -37,7 +47,7 @@ try{
       assert.equal(await page.locator('#mobile-games .ai-game-card:visible').count(),9);
     }
     await page.locator('.hub-catalog > details > summary').press('Enter');
-    assert.equal(await page.locator('#ai-tools .hub-catalog-item:visible').count(),portfolioApps.length);
+    assert.equal(await page.locator('#ai-tools .hub-catalog-item:visible').count(),hubApps.length);
     const appCards=page.locator('#hub-more .hub-catalog-item');
     const banners=await appCards.locator('img').evaluateAll(async images=>{
       images.forEach(image=>image.loading='eager');
@@ -46,7 +56,7 @@ try{
         return [image.naturalWidth,image.naturalHeight,Number(image.getAttribute('width')),Number(image.getAttribute('height'))];
       }));
     });
-    assert.equal(banners.length,portfolioApps.length);
+    assert.equal(banners.length,hubApps.length);
     assert.ok(banners.every(([w,h,declaredWidth,declaredHeight])=>w>0&&h>0&&Math.abs(w*9/16-h)<=1&&declaredWidth*9===declaredHeight*16));
     const appRows=await appCards.evaluateAll(cards=>cards.map(card=>[card,...[
       '.hub-app-heading','.hub-app-banner','.hub-app-description','.hub-app-category','.hub-app-links'
@@ -54,7 +64,7 @@ try{
     for(const row of appRows)for(const sibling of appRows.filter(card=>card[0]===row[0]))assert.deepEqual(sibling,row);
     await page.locator('#mobile-games > details > summary').press('Enter');
     assert.equal(await page.locator('#ai-games .ai-game-card[id^="hub-"]:visible').count(),hubGames.length);
-    assert.equal(await page.locator('#ai-games .ai-game-card:visible').count(),33);
+    assert.equal(await page.locator('#ai-games .ai-game-card:visible').count(),34);
     const [signOff, nightShift] = await Promise.all(['before-sign-off','night-shift-driver'].map(id=>page.locator(`#${id}`).boundingBox()));
     assert.ok(signOff && nightShift && nightShift.y > signOff.y);
     assert.ok(Math.abs(nightShift.x - signOff.x) <= 1);
@@ -88,8 +98,9 @@ try{
   const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844},reducedMotion:'reduce'}),page=await context.newPage();
   await page.goto(base+'index.html#ai-tools');
   assert.equal(await page.locator('#work-search-toggle').isVisible(),false);
+  assert.equal(await page.locator('#wechat-works .ai-game-card:visible').count(),3);
   await page.locator('.hub-catalog > details > summary').press('Enter');
-  assert.equal(await page.locator('#ai-tools .hub-catalog-item:visible').count(),portfolioApps.length);
+  assert.equal(await page.locator('#ai-tools .hub-catalog-item:visible').count(),hubApps.length);
   assert.equal(await page.locator('#hub-games .ai-game-card:visible').count(),7);
   await page.locator('#mobile-games > details > summary').press('Enter');
   assert.equal(await page.locator('#ai-games .ai-game-card[id^="hub-"]:visible').count(),hubGames.length);

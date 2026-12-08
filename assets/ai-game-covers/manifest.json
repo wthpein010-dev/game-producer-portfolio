@@ -369,6 +369,17 @@
       "height": 540,
       "bytes": 54986,
       "sha256": "a60017f20d319d8f023c203697f7f990839afa29aa6ab77535b3b464db62f6cc"
+    },
+    "knowledge-picture-book": {
+      "src": "assets/knowledge-picture-book/banner.webp",
+      "alt": "知识画本，12 篇日常科学图解，右侧为吸管折射的观察插画",
+      "sources": [
+        "吸管折射篇原画 refraction.jpg"
+      ],
+      "width": 1200,
+      "height": 675,
+      "bytes": 43724,
+      "sha256": "78bc6b59a7057927a12c262c5bbced880034e4b797b9d7dc8340bfe1291bb17f"
     }
   }
 }

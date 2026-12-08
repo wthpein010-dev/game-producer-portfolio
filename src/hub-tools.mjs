@@ -2,7 +2,6 @@ import { renderAiGameCard } from './ai-game-card.mjs';
 import { readFileSync } from 'node:fs';
 import { caseDetails } from './hub-case-details.mjs';
 import { hubGameSlug, hubGameSummary } from './hub-game-stories.mjs';
-import { knowledgePictureBookEntry } from './knowledge-picture-book.mjs';
 
 const appBanners = JSON.parse(readFileSync(new URL('../assets/hub-app-banners/manifest.json', import.meta.url), 'utf8'));
 const snapshot = JSON.parse(readFileSync(new URL('./hub-catalog.json', import.meta.url), 'utf8'));
@@ -28,7 +27,6 @@ const standaloneProjects = hubProjects.filter(project =>
 );
 export const hubApps = standaloneProjects.filter(project => project.status !== 'game');
 export const hubGames = standaloneProjects.filter(project => project.status === 'game');
-export const portfolioApps = [knowledgePictureBookEntry, ...hubApps];
 
 const byId = new Map(hubProjects.map(project => [project.id, project]));
 export function hubEditionForGame(slug) {
@@ -99,10 +97,8 @@ function renderFeatured(project) {
 }
 
 function renderCatalogCard(project) {
-  const banner = project.banner ?? appBanners[project.id];
+  const banner = appBanners[project.id];
   if (!banner) throw new Error('Missing homepage app banner for '+project.id);
-  const isDetail = project.entry.startsWith('projects/');
-  const primaryLabel = isDetail ? '查看应用详情' : '打开项目';
   const videoLink = project.video ? `<a class="text-link" href="${escape(project.video)}">${escape(project.videoLabel ?? '演示视频')} <span aria-hidden="true">↗</span></a>` : '';
   return `<article class="hub-catalog-item" id="hub-${escape(project.id)}">
     <header class="hub-app-heading"><h5>${escape(project.name)}</h5></header>
@@ -111,7 +107,7 @@ function renderCatalogCard(project) {
     </figure>
     <p class="hub-app-description">${escape(banner.description)}</p>
     <p class="hub-app-category"><span>${escape(project.category)}</span></p>
-    <footer class="hub-app-links"><a class="text-link" href="${escape(project.entry)}">${primaryLabel} <span aria-hidden="true">${isDetail ? '→' : '↗'}</span></a>${videoLink}${renderCaseLink(catalogCaseIds[project.id], project.name)}</footer>
+    <footer class="hub-app-links"><a class="text-link" href="${escape(project.entry)}">打开项目 <span aria-hidden="true">↗</span></a>${videoLink}${renderCaseLink(catalogCaseIds[project.id], project.name)}</footer>
   </article>`;
 }
 
@@ -144,8 +140,8 @@ export function renderHubTools(personalApp = '') {
     <section class="hub-catalog" aria-labelledby="hub-apps-heading">
       <h4 id="hub-apps-heading">更多应用</h4>
       <details class="work-catalog-toggle" id="hub-apps-title">
-        <summary><span>查看全部 ${portfolioApps.length} 个应用</span><span>收起应用列表</span></summary>
-        <div class="hub-catalog-list" id="hub-more">${portfolioApps.map(renderCatalogCard).join('\n')}</div>
+        <summary><span>查看全部 ${hubApps.length} 个应用</span><span>收起应用列表</span></summary>
+        <div class="hub-catalog-list" id="hub-more">${hubApps.map(renderCatalogCard).join('\n')}</div>
         ${Object.entries(catalogCaseIds).map(([id, caseId]) => renderCase(caseId, byId.get(id).name)).join('\n')}
       </details>
     </section>

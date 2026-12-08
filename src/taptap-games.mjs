@@ -33,6 +33,7 @@ export const taptapGames = [
     "tapLabel": "TapTap 试玩入口",
     "updatedAt": "2026-12-07",
     "shortStatus": "Android 试玩 0.60.0 · 微信开发预览 0.02",
+    "wechatStatus": "微信小游戏 · 开发预览 0.02",
     "status": "本页展示 Android 0.60.0 的简体中文试玩画面和微信开发预览 0.02 的画作素材对照。",
     "previewVersion": jigmemePreview.version,
     "captureNote": jigmemePreview.captureNote,
