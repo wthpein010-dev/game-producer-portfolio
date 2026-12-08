@@ -1,0 +1,18 @@
+{
+  "version": "0.02",
+  "platform": "WeChat developer preview",
+  "shots": [
+    {
+      "src": "assets/taptap/jigmeme/wechat-002/baking-art-comparison.webp",
+      "width": 732,
+      "height": 832,
+      "bytes": 203302,
+      "source": "烘焙时光01分辨率对照.jpg",
+      "sourceSha256": "eb414b62728419b9f7ed6c8fc97397c3ca0bdc4120efe1efd0895bd9f644cdb3",
+      "sha256": "48f6d79685456b07c75edc36da9a08b477abcc6883274c6392020e74267ba662",
+      "label": "「烘焙时光」画作清晰度对照",
+      "alt": "微信开发预览版 0.01 和 0.02 的华夫饼、开心果蜜酥画作同尺寸对比",
+      "caption": "微信开发预览 0.02 的素材对照。华夫饼从 512 提高到 672 像素，开心果蜜酥从 208 提高到 432 像素。"
+    }
+  ]
+}

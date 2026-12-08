@@ -32,13 +32,27 @@
     },
     {
       "id": "title",
-      "file": "title.webp",
+      "file": "title-034.webp",
       "width": 1280,
       "height": 719,
-      "alt": "影逝之境夜色群像主界面，右侧菜单在兵器谱和设置之间列出人物传",
-      "caption": "新版主界面可从兵器谱下方打开人物传。",
-      "source": "2026-11-28 Windows 0.23.0 实包验收",
-      "sha256": "239cad13778bbbe7eb32a05817b5358941b132cca441e48521dc2b47df7dea0c"
+      "alt": "影逝之境 0.34.0 主界面，两名侠客站在夜色中，右侧为初入江湖、江湖恩怨、兵器谱与人物传入口",
+      "caption": "从主菜单进入主线或对战，也可在人物传查看已收集的卷页。",
+      "source": "Windows 0.34.0 便携包启动验收",
+      "sha256": "007fde254b12587a735b144ee0a0286cab95bfde2cc386417248076564bc0be9",
+      "sourceFile": "menu.png",
+      "sourceSha256": "cfde4f0b398a5fc59a18c5f8b9b2db067f66c8bac4d399aad4e2563fabb57d65"
+    },
+    {
+      "id": "hit-feedback-034",
+      "file": "hit-feedback-034.webp",
+      "width": 900,
+      "height": 210,
+      "alt": "影逝之境两名侠客近身交手，三帧并排展示普通受击后的姿态变化",
+      "caption": "普通命中后的三个时刻，能看到受击者先后仰、再短促回摆。",
+      "source": "0.34.0 受击反馈开发验收",
+      "sha256": "977a0997bb46e2ecf46cb59a9d617195f44a1b4ffcc11b966e83a32f76c908e4",
+      "sourceFile": "normal-hit-stages.jpg",
+      "sourceSha256": "543c9d2a4067beb38c1a673c2dcacb46029417af6b7fcf16e480b594d12a08a1"
     },
     {
       "id": "melee",

@@ -61,7 +61,17 @@ test('拼拼不烧心 keeps its Chinese Android 0.60.0 gallery and labels the in
  const hiddenLesson=JSON.parse(await readFile(new URL('../assets/taptap/jigmeme/hidden-lesson/media.json',import.meta.url),'utf8'));
  assert.ok(detail.includes(hiddenLesson.shots[0].src));
  assert.ok(!detail.includes(hiddenLesson.shots[1].src));
- assert.equal(figures.filter(item=>item.includes('href="../../assets/taptap/jigmeme/')).length,6);
+ const weChat=JSON.parse(await readFile(new URL('../assets/taptap/jigmeme/wechat-002/media.json',import.meta.url),'utf8'));
+ assert.equal(weChat.version,'0.02');
+ const [artComparison]=weChat.shots;
+ assert.match(card,/Android 试玩 0.60.0 · 微信开发预览 0.02/u);
+ assert.ok(!gallery.includes(artComparison.src),artComparison.src);
+ const artFigure=figures.find(item=>item.includes(`href="../../${artComparison.src}"`));
+ assert.ok(artFigure?.includes(`width="${artComparison.width}" height="${artComparison.height}"`),artComparison.src);
+ assert.ok(artFigure.includes('微信开发预览 0.02 的素材对照'),artComparison.src);
+ const artBytes=await readFile(new URL('../'+artComparison.src,import.meta.url));
+ assert.equal(createHash('sha256').update(artBytes).digest('hex'),artComparison.sha256);
+ assert.equal(figures.filter(item=>item.includes('href="../../assets/taptap/jigmeme/')).length,7);
 });
 test('TapTap catalog matches verified studio entries and current project names',async()=>{
  const published = taptapGames.filter(game=>game.tapUrl);

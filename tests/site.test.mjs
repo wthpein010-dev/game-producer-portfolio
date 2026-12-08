@@ -101,12 +101,13 @@ function site() {
     })))).filter(Boolean);
     const collaboration=await page('skills/ai-collaboration/index.html');
     const pocket=await page('projects/ai-pocket/index.html');
+    const knowledge=await page('projects/knowledge-picture-book/index.html');
     const ringHaven=await page('projects/ring-haven/index.html');
     const nanjie=await page('projects/nanjie-repair-shop/index.html');
     const coffee=await page('projects/yujiang-coffee/index.html');
-    const moreGames = await Promise.all(['token-game','zhuyin-jianghu','fading-shadows','poetry-letters','laurel-arena','monster-workshop','assembly-workshop','before-sign-off','last-bus-town','night-shift-driver'].map(slug => page(`projects/${slug}/index.html`)));
+    const moreGames = await Promise.all(['token-game','zhuyin-jianghu','fading-shadows','poetry-letters','laurel-arena','monster-workshop','assembly-workshop','before-sign-off','last-bus-town','luoyu-killing-array','night-shift-driver'].map(slug => page(`projects/${slug}/index.html`)));
     const gamePages = [...taptapPages, ...hubGamePages, ringHaven, nanjie, coffee, ...moreGames];
-    return { content, home, companies, projects, notes, projectRecords, taptapPages, hubGamePages, gamePages, pages: [home, ...companies, ...projects, ...notes, ...gamePages, collaboration, pocket] };
+    return { content, home, companies, projects, notes, projectRecords, taptapPages, hubGamePages, gamePages, pages: [home, ...companies, ...projects, ...notes, ...gamePages, collaboration, pocket, knowledge] };
   })();
   return sitePromise;
 }
@@ -514,7 +515,7 @@ test('AI game cards use one attributable landscape cover and aligned content row
   const cards=nodes(section,n=>hasClass(n,'ai-game-card'));
   const {covers}=JSON.parse(await readFile(join(root,'assets/ai-game-covers/manifest.json'),'utf8'));
   const coversBySource=new Map(Object.values(covers).map(cover=>[cover.src,cover]));
-  assert.equal(cards.length,32);
+  assert.equal(cards.length,33);
   for(const card of cards){
     const children=card.children.filter(child=>typeof child!=='string');
     assert.deepEqual(children.map(n=>n.tag),['header','figure','p','ul','p','footer']);
@@ -562,7 +563,7 @@ test('Fading Shadows links the personal-works card to the verified game design c
 
 test('All AI game details show play and design without standalone role and version panels',async()=>{
   const {home,gamePages,hubGamePages}=await site();
-  assert.equal(gamePages.length,32);
+  assert.equal(gamePages.length,33);
   for(const detail of gamePages){
     const main=one(detail.document,n=>n.tag==='main','Game details');
     assert.ok(nodes(main,n=>n.tag==='h2').length>=2,detail.path);
@@ -600,7 +601,8 @@ test('Poetry Letters replaces the older word puzzle in the mobile catalog', asyn
     const source=originalSource(img);
     one(figure,node=>node.tag==='a'&&node.attrs.href===source,'Open the original screenshot');
     return source.split('/').at(-1);
-  }), ['resume-home-064.webp','correction-064.webp','letter-complete-064.webp','theme-shelf-064.webp']);
+  }), ['resume-home-076.webp','correction-076.webp','letter-complete-076.webp','lantern-076.webp']);
+  assert.match(textOf(main),/开发版 0\.7\.6 已上传.*纵横灯谜.*1,100 关/u);
 });
 
 test('Before Sign Off presents the Windows trial as a computer project', async () => {
@@ -675,6 +677,43 @@ test('Last Bus Town appears once in mobile works with a promotional cover and so
     assert.equal(Number(img.attrs.height),shot.height);
     assert.equal(createHash('sha256').update(await readFile(join(root,shot.src))).digest('hex'),shot.sha256);
   }
+});
+
+test('Luoyu links to a Steam preparation case with reviewed game and editor visuals', async()=>{
+  const {home,gamePages}=await site();
+  const steam=one(home.document,node=>node.tag==='section'&&node.attrs['aria-labelledby']==='steam-dev-title','Steam preparation');
+  const card=one(steam,node=>node.tag==='article'&&node.attrs.id==='luoyu-killing-array','Luoyu card');
+  one(card,node=>node.tag==='a'&&node.attrs.href==='projects/luoyu-killing-array/','Luoyu detail link');
+  const detail=gamePages.find(candidate=>candidate.path==='projects/luoyu-killing-array/index.html');
+  const main=one(detail.document,node=>node.tag==='main','Luoyu details');
+  one(main,node=>node.tag==='h1'&&textOf(node).includes('落狱杀阵'),'Verified title');
+  one(main,node=>node.tag==='a'&&node.attrs.href==='https://wthpein010-dev.github.io/luoyu-level-editor/','Public editor');
+  assert.match(textOf(main),/Steam 发行筹备/u);
+  assert.doesNotMatch(detail.html,/file:\/\/|[A-Z]:[\\/]|feishu\.cn|已上线|已发行/u);
+  const media=JSON.parse(await readFile(join(root,'src/portfolio-recent-media.json'),'utf8'))['luoyu-killing-array'];
+  assert.equal(nodes(main,node=>node.tag==='figure').length,media.length);
+  for(const shot of media){
+    const src='../../'+shot.src;
+    const figure=one(main,node=>node.tag==='figure'&&nodes(node,child=>child.tag==='img'&&originalSource(child)===src).length===1,shot.id);
+    one(figure,node=>node.tag==='a'&&node.attrs.href===src,'Full-size image link');
+    assert.equal(createHash('sha256').update(await readFile(join(root,shot.src))).digest('hex'),shot.sha256);
+  }
+});
+
+test('Knowledge Picture Book links from AI apps to the actual development case', async()=>{
+  const {home}=await site();
+  const {knowledgePictureBookEntry}=await import('../src/knowledge-picture-book.mjs');
+  const section=one(home.document,node=>node.tag==='section'&&node.attrs.id==='ai-tools','AI apps');
+  const card=one(section,node=>node.tag==='article'&&node.attrs.id==='hub-knowledge-picture-book','App card');
+  one(card,node=>node.tag==='a'&&node.attrs.href==='projects/knowledge-picture-book/','App details link');
+  const {banner}=knowledgePictureBookEntry;
+  assert.equal(banner.width*9,banner.height*16);
+  assert.equal(createHash('sha256').update(await readFile(join(root,banner.src))).digest('hex'),banner.sha256);
+  const detail=await page('projects/knowledge-picture-book/index.html');
+  one(detail.document,node=>node.tag==='h1'&&textOf(node).includes('知识画本'),'App title');
+  assert.match(textOf(detail.document),/0\.0\.2/u);
+  assert.ok(nodes(detail.document,node=>node.tag==='figure').length>=3);
+  assert.doesNotMatch(detail.html,/file:\/\/|[A-Z]:[\\/]|已上线|已发布/u);
 });
 
 test('Assembly Workshop has one browser-game card, a public demo and a visual design detail', async () => {

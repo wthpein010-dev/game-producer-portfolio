@@ -358,6 +358,17 @@
         "assets/night-shift-driver/hero.webp"
       ],
       "bytes": 358534
+    },
+    "luoyu-killing-array": {
+      "src": "assets/luoyu-killing-array/hero.webp",
+      "alt": "落狱杀阵游戏主菜单，暴雨中远处守卫森严的监区入口位于海面上方",
+      "sources": [
+        "assets/luoyu-killing-array/hero.webp"
+      ],
+      "width": 960,
+      "height": 540,
+      "bytes": 54986,
+      "sha256": "a60017f20d319d8f023c203697f7f990839afa29aa6ab77535b3b464db62f6cc"
     }
   }
 }

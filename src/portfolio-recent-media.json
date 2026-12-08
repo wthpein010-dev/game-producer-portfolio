@@ -326,6 +326,54 @@
       "source": "06-theme-shelf.png",
       "sourceSha256": "4c39bcae23b83f16d1283345db0a478f251713e9456937bea608dba04c25c935",
       "sha256": "a6beb7fe3b11a63398f475695cc25358dad12573841add8cc54edfdd8bc24251"
+    },
+    {
+      "id": "resume-home-076",
+      "src": "assets/poetry-letters/resume-home-076.webp",
+      "width": 650,
+      "height": 1408,
+      "bytes": 747630,
+      "source": "22-resume-home.png",
+      "sourceSha256": "a71a4aa0b1fd5561ae5a62ee2cb8400cfb7152a465739cafc6b8477e292d7674",
+      "sha256": "f83ee6768cb158d12249b2d7d7bdadf29884ae2cf753ec3dc9ca744271a16a15",
+      "alt": "《为你赋诗》首页展示当前章节信笺与继续故事按钮",
+      "caption": "Unity 0.7.6 本地运行画面。首页按读信进度显示当前章节，可从「继续故事」打开来信。"
+    },
+    {
+      "id": "correction-076",
+      "src": "assets/poetry-letters/correction-076.webp",
+      "width": 650,
+      "height": 1408,
+      "bytes": 982744,
+      "source": "15-letter-correction.png",
+      "sourceSha256": "f4238eb7eb6baae0a93e12e78296d9f8b77b6a96a4cc7106fee5ba8ae1407771",
+      "sha256": "306e0cbbb2d507e3226d7b4cc54ff1f6030bce74f2defe232bbca903781583e3",
+      "alt": "来信当前段落可以继续填写，正确字和错字分别显示为绿、红",
+      "caption": "Unity 0.7.6 本地运行画面。正文里的未锁定字可以点回字盘，再选其他字填入。"
+    },
+    {
+      "id": "letter-complete-076",
+      "src": "assets/poetry-letters/letter-complete-076.webp",
+      "width": 650,
+      "height": 1408,
+      "bytes": 932318,
+      "source": "article-complete.png",
+      "sourceSha256": "2640ea7f2c33fb310193f028016190775dd1549cd5c94d0c92176ed31b304a54",
+      "sha256": "73d53dc1ee2c49f335b9206c05768e8750161f0f573e694d5a8c4f091dbe99a6",
+      "alt": "读完《半把伞》后可看完整来信，下一封按钮显示体力消耗",
+      "caption": "Unity 0.7.6 本地运行画面。完成后收起字盘、保留全文，打开下一封前显示体力消耗。"
+    },
+    {
+      "id": "lantern-076",
+      "src": "assets/poetry-letters/lantern-076.webp",
+      "width": 650,
+      "height": 1408,
+      "bytes": 600412,
+      "source": "crossword-board.png",
+      "sourceSha256": "f6a8d5cecf91526f6c2cfdf20a1825c5d848ee3a9c21c0862940665bf81e7daa",
+      "sha256": "a35e468333875fa63b5baa8b626ccd4c78ac240eaaac9c922abe386d3170e244",
+      "alt": "纵横灯谜界面展示当前谜面、横竖相接的汉字棋盘和候选字盘",
+      "caption": "Unity 0.7.6 本地运行画面。一条词填对后，交叉字会给相连的另一条词提供线索。"
     }
   ],
   "laurel-arena": [
@@ -671,6 +719,80 @@
       "source": "小镇末班站_项目作品集.pdf",
       "sourceNotes": "第 3 页「线路与终章」原始嵌入截图 300×533",
       "sourceSha256": "b054939080da4c43cd777caf0bf359e8c8f85ac4f54131a19b7597ac7ae9240f"
+    }
+  ],
+  "luoyu-killing-array": [
+    {
+      "id": "hero",
+      "src": "assets/luoyu-killing-array/hero.webp",
+      "alt": "落狱杀阵游戏主菜单，暴雨中远处守卫森严的监区入口位于海面上方",
+      "caption": "开发版实机 · 从海边监区入口展开。",
+      "width": 960,
+      "height": 540,
+      "bytes": 54986,
+      "sha256": "a60017f20d319d8f023c203697f7f990839afa29aa6ab77535b3b464db62f6cc",
+      "source": "落狱杀阵复盘（下）｜视频会议.mp4",
+      "sourceNotes": "59:25，保留录屏中的游戏画面，去除外围会议界面"
+    },
+    {
+      "id": "profile",
+      "src": "assets/luoyu-killing-array/profile.webp",
+      "alt": "囚犯角色创建画面，画面右侧显示入狱档案和可选初始特性",
+      "caption": "开发版实机 · 入狱档案把角色造型与初始特性放在同一界面。",
+      "width": 1084,
+      "height": 608,
+      "bytes": 38702,
+      "sha256": "e157b37f89b82c2055bafb1a3c6167204734e77a20479b1b1de2666345d02260",
+      "source": "落狱杀阵复盘（上）｜实机试玩.mp4",
+      "sourceNotes": "00:18，保留录屏中的游戏画面"
+    },
+    {
+      "id": "level",
+      "src": "assets/luoyu-killing-array/level.webp",
+      "alt": "第三人称角色站在工业监区的岩浆区域边缘，前方有高低不同的平台",
+      "caption": "开发版实机 · 部分机关房通过不同标高的平台组织行进路径。",
+      "width": 1020,
+      "height": 570,
+      "bytes": 37182,
+      "sha256": "595e063b8b615f7abff7411d516208a35355b8a120a69b1727aa604d069788a5",
+      "source": "落狱杀阵复盘（下）｜视频会议.mp4",
+      "sourceNotes": "07:55，保留录屏中的游戏画面，去除外围会议界面"
+    },
+    {
+      "id": "boss",
+      "src": "assets/luoyu-killing-array/boss.webp",
+      "alt": "反重力机械蛇头目房间，机械节点位于玩家所在高台的前方",
+      "caption": "开发版实机 · 反重力机械蛇把节点目标分散在多段机械躯体上。",
+      "width": 1364,
+      "height": 756,
+      "bytes": 39914,
+      "sha256": "c2f55c61df4334c5ae85de99da886354c4c1a9ea5325c85a01d15ad4c90b3785",
+      "source": "落狱杀阵复盘（下）｜视频会议.mp4",
+      "sourceNotes": "48:13，保留录屏中的游戏画面，去除外围会议界面"
+    },
+    {
+      "id": "opening",
+      "src": "assets/luoyu-killing-array/opening.webp",
+      "alt": "过场样片中的监管者背对镜头，面前八块屏幕显示不同监区",
+      "caption": "开场过场样片 · 监管者背后的机位与八路监控。",
+      "width": 1440,
+      "height": 810,
+      "bytes": 105886,
+      "sha256": "d45170fe8941e2132cd10c25bb2309b0f798ad9e1c193e606b8d666da59516dc",
+      "source": "落狱杀阵｜开场过场 v18 清晰度与布景修订版.mp4",
+      "sourceNotes": "v18 样片开场 00:02 抽帧"
+    },
+    {
+      "id": "editor",
+      "src": "assets/luoyu-killing-array/editor.webp",
+      "alt": "三维白模编辑器中的熔炉监区示例，标出高低平台、区域和机关节点",
+      "caption": "关卡编辑器演示 · 熔炉监区的三维白模、标高与机关节点。",
+      "width": 960,
+      "height": 650,
+      "bytes": 36144,
+      "sha256": "e2b2e87ee99dcc63f6f61487a877372df96f1e6d06dad3811e9697ddd08dcd2e",
+      "source": "v2-perspective.png",
+      "sourceNotes": "公开关卡编辑器示例的三维视图验收截图"
     }
   ]
 }

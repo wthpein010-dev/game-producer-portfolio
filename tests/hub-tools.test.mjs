@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 
 test('Hub snapshot partitions into visible apps, games, merged editions and entries outside the resume',async()=>{
-  const {hubProjects,featuredHubIds,hubApps,hubGames,hubGameEditions,excludedHubIds,renderHubTools,renderHubGames}=await import('../src/hub-tools.mjs');
+  const {hubProjects,featuredHubIds,hubApps,hubGames,hubGameEditions,excludedHubIds,portfolioApps,renderHubTools,renderHubGames}=await import('../src/hub-tools.mjs');
   assert.equal(hubProjects.length,35);
   assert.deepEqual(featuredHubIds,['gamespec-relay','planmap','codex-multi-thread-workbench']);
   assert.equal(hubApps.length,18);
@@ -15,7 +15,8 @@ test('Hub snapshot partitions into visible apps, games, merged editions and entr
   assert.deepEqual(partition.sort(),hubProjects.map(project=>project.id).sort());
   const apps=renderHubTools(),games=renderHubGames();
   assert.equal((apps.match(/class="hub-tool-feature"/gu)||[]).length,3);
-  assert.equal((apps.match(/class="hub-catalog-item"/gu)||[]).length,18);
+  assert.equal((apps.match(/class="hub-catalog-item"/gu)||[]).length,portfolioApps.length);
+  assert.equal(portfolioApps.length,19);
   assert.equal((games.match(/class="ai-game-card"/gu)||[]).length,4);
   for(const id of excludedHubIds.filter(id=>id!=='hub'))assert.ok(!apps.includes('id="hub-'+id+'"')&&!games.includes('id="hub-'+id+'"'),id);
 });

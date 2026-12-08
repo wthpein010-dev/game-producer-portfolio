@@ -26,6 +26,7 @@ import {renderCrisisGallery} from './hero-design.mjs';
 import {trainUiViews} from './train-design.mjs';
 import {gooseUiViews} from './goose-design.mjs';
 import {renderAiPocketEntry,renderAiPocketBody} from './ai-pocket.mjs';
+import {knowledgePictureBookSummary,renderKnowledgePictureBookBody} from './knowledge-picture-book.mjs';
 import {renderRingHavenEntry,renderRingHavenBody} from './ring-haven.mjs';
 import {renderTokenGameEntry,renderTokenGameBody} from './token-game.mjs';
 import {recentGames,renderRecentGameEntry,renderRecentGameBody} from './portfolio-recent-games.mjs';
@@ -64,6 +65,9 @@ export function renderCollaborationPage() {
 }
 export function renderAiPocketPage() {
   return shell({title:'AI 随身舱 · AI 工具工作台',description:'从办公整理、电商图片、写作到视频生成，按任务选择工具，组织输入并检查产物。',body:renderAiPocketBody(e),base:'../../',page:'document'});
+}
+export function renderKnowledgePictureBookPage() {
+  return shell({title:'知识画本 · 日常科学图解',description:knowledgePictureBookSummary,body:renderKnowledgePictureBookBody(e),base:'../../',page:'document',stylesheet:'assets/recent-game-visual.css'});
 }
 export function renderRingHavenPage() {
   return shell({title:'环环小憩 · 圆环解谜',description:'转动圆环，对准开口，逐个解开连接。挑战炸弹关、奖励关和每日谜题，为海狸解锁新装。',body:renderRingHavenBody(e),base:'../../',page:'document'});
@@ -167,7 +171,7 @@ export function renderHome(aiHtml='') {
     </details>
   </section>`;
   const steamDemos = `<section class="ai-game-section" aria-labelledby="steam-dev-title">
-    <h4 id="steam-dev-title">Steam 发行筹备</h4><div class="ai-game-grid">${renderTokenGameEntry()}${renderFadingShadowsEntry()}</div>
+    <h4 id="steam-dev-title">Steam 发行筹备</h4><div class="ai-game-grid">${renderTokenGameEntry()}${renderFadingShadowsEntry()}${renderRecentGameEntry(recent('luoyu-killing-array'))}</div>
   </section>
   <section class="ai-game-section" id="hub-games" aria-labelledby="hub-games-title">
     <details class="work-catalog-toggle" open><summary id="hub-games-title">其他电脑与网页作品</summary>

@@ -7,24 +7,24 @@ const media = {...recentMedia, 'night-shift-driver':nightShiftMedia.images};
 export const recentGames = [
   {
     slug:'poetry-letters', title:'为你赋诗', genre:'竖屏文字解谜 / 书信叙事',
-    summary:'为来信补上缺失的字，跟着校园、青春、中年和晚年四幕读完两位主角的一生。可以从停下的段落接着读，也可以翻开十个独立主题。',
-    tags:['书信填字','断点续读','1,100 封信'], status:'微信小游戏 · 体验版 0.6.4', compactGallery:true,
+    summary:'为来信补上缺失的字，跟着四幕书信读完两位主角的一生。随时回到停下的段落，也可换一封主题来信，或去解横竖相接的灯谜。',
+    tags:['书信填字','断点续读','纵横灯谜'], status:'微信小游戏 · 开发版 0.7.6 已上传', compactGallery:true,
     sections:[
-      ['打开来信，从停下的地方继续','首页的章节信笺可打开下一封来信。普通关途中退出后，再点「继续主线」会恢复当前段落、已填的字和提示结果，体力只在首次进入时消耗。',['resume-home-064']],
-      ['按上下文填字，发现错字可撤回','信纸聚焦当前段落，并保留相邻段落的字迹。填对的字留在原位，标出错字的字格可点回候选盘。卡住时可以把提示用在指定空格。候选字较多时，字盘分三行，当前题面仍完整显示。',['correction-064']],
-      ['解开这一封，再把全文读完','答完后收起字盘、展开全文，读完再点「下一封」。如果填完最后一字时中断，回来仍可读完这封信，通关奖励只结算一次。',['letter-complete-064']],
-      ['跟着四幕主线读，也能换一个主题','四幕主线共一百封信，每幕配乐独立，目录支持查看进度和回读。前十封填空由六个逐步增至十二个，用同段上下文排除歧义。另有十个独立主题，每个主题一百封信。',['theme-shelf-064']],
+      ['打开来信，从停下的地方继续','首页用章节信笺交代当前读到哪一幕。普通关途中退出后，再点「继续故事」会恢复当前段落、已填的字和提示结果，体力只在首次进入时消耗。',['resume-home-076']],
+      ['按上下文填字，发现错字可撤回','信纸聚焦当前段落，并保留相邻段落的字迹。未锁定的字可点回字盘再填，选中字块会在原位缩小淡出，旁边的字不移动。卡住时可对指定空格使用提示。',['correction-076']],
+      ['解开这一封，再把全文读完','答完后收起字盘、展开全文。下一封需要耗体力时，结算页先显示余额，进入后给出扣除反馈。如果在填完最后一个字时中断，回来仍可读完这封信，通关奖励只结算一次。',['letter-complete-076']],
+      ['书信之外，交叉字也能给下一题线索','四幕主线共一百封信，另有十个各一百封的独立主题。纵横灯谜有二十关，填对横向词后能从交叉字推断竖向谜面，进度单独保存。制作端先写整封信，再在编辑器选词挖空、查重，并用内嵌游戏预览试玩，原有 1,100 关已跑过回归。',['lantern-076']],
     ],
   },
   {
     slug:'laurel-arena', title:'沙与桂冠', genre:'竞技模拟 / 对局观战',
-    summary:'从六位角斗士的赛前情报做出三场预测，再跟着场上动作、比分与回放验证自己的判断。',
-    tags:['六人阵容','赛前预测','赛后回放'], status:'Unity · Windows 试玩版 0.4.0',
+    summary:'八位角斗士轮换出场。读赛前情报，预测三场胜负，再从比分走势跳回关键一分，看场上动作怎样改变结果。',
+    tags:['八人轮换','赛前预测','逐分回放'], status:'Unity · Windows 试玩版 0.4.4',
     sections:[
-      ['先读懂选手，再预测三场胜负','每轮三场覆盖六位不同的选手，新一轮避开上轮对阵。赛前情报提示选手偏向主动推进、稳定防守或等待先手。肖像方便快速辨认，3D 展台让玩家先看到各自的待机和招牌动作，再决定押哪一侧。',['showcase-040']],
+      ['先读懂选手，再预测三场胜负','从八位选手里安排六人，每轮三场，上一轮轮空的两人优先上场，并避开上一轮对阵。选手图鉴把肖像、学派和招牌动作放在一起，切到 3D 展台即可查看动作。赛前再对照双方情报，判断谁会主动推进、谁会等对手先出招。',['showcase-040']],
       ['同一场近身交锋，比分从 2:2 到 2:3','右方选手先踏步贴近，进攻动作在盾缘发生可见接触，比分随之更新。看回放时，先看双方怎么接近，再看接触时刻。把动作与比分放在同一屏，是为了让观众有依据回看这一分。',['shield-score-040']],
       ['控场得分与近身交手分开呈现','本场较早还有一次未发生武器接触的控场得分。观战反馈用「控场得分」与「交手得分」区分两种来源。终场比分为 3:4，可在比分走势上找转折，从关键一分入口回看，或自行拖动全场回放。',['control-score-040','result-040']],
-      ['一场结束后，还要看整轮的预测','赛中固定呈现双方比分和状态，赛后将三场结果与预测合看。玩家可以用比分走势和关键回放检查之前的判断，再回去看下一轮的不同对阵。',['replay-040']],
+      ['用上一分和下一分找得分前的动作','赛后把三场结果和预测放在一起。回放时间轴以红绿刻度标出得分时刻，可以跳到上一分或下一分之前，再看双方如何接近、挡住攻击或抢到位置。拖动时画面停在选中的时间，松开后恢复播放或暂停。',['replay-040']],
     ],
   },
   {
@@ -52,6 +52,20 @@ export const recentGames = [
     ],
   },
   {
+    slug:'luoyu-killing-array', title:'落狱杀阵', genre:'第三人称动作闯关 / 工业监区',
+    summary:'建立一份囚犯档案，逐层深入工业监区。在近身战斗、机关房和立体跳台之间找出路线，从奖励支路搜集装备，回休息区补给，再迎战每层的头目。',
+    tags:['立体关卡','机关解谜','头目机制'], status:'Steam 发行筹备 · 开发实机展示',
+    heroShot:'hero',
+    secondaryLink:{href:'https://wthpein010-dev.github.io/luoyu-level-editor/',label:'体验关卡编辑器'},
+    sections:[
+      ['从囚犯档案开始，带着战利品走到下一层','入监时可选择外观和初始特性，有的降低敌人察觉距离，有的提高材料搜刮收益。进房后读清目标，在近战、远程与闪避之间取舍。主路之外有可探索的装备支路，经过休息区还能补给和强化，再继续向下。',['profile'],'档案与探索'],
+      ['监区不只有直路，机关也会改变走法','房间在战斗、跳台、机关与休整之间交替。高低层和可移动平台决定能从哪里经过，一眼看见的宝箱也可能要绕一条奖励支路。试玩复盘重点看玩家能否读懂地图层级、识别安全落点，以及失败后要重走多远。',['level'],'机关与立体关卡'],
+      ['把房间里学到的规则用在头目战','不同楼层的头目会考察不同能力。重盾看守考验防护识别，高台冲撞考验站位与闪避，下层机械蛇把节点互动和弱点暴露接进同一场战斗。开发演示也展示了组队终端，目前协作部分处于验证阶段。',['boss'],'头目与协作'],
+      ['监控室开场，让观众先看到监区的另一面','开场从监管者背后的视角进入，八路监控依次断讯，灯光和音效转向右侧走廊。用 AI 辅助生成监控室镜头，再合成各屏演出、环境光和声音，做成约 10 秒的开场过场样片。',['opening'],'监控室开场'],
+      ['先在白模里走一遍，再把关卡交给程序','把录屏里的高低差、门和机关关系转成可编辑白模。俯视定主路与支路，三维视图检查标高和落点，信号演练核对双开关何时开门。编辑器能定位越界、悬空和失效连接，再导出 JSON 和 Schema，给后续实现与验收对齐用。',['editor'],'关卡白模与交付'],
+    ],
+  },
+  {
     slug:'night-shift-driver', title:'我就开个夜班车！', genre:'都市互动剧 / 剧情选择与赛车',
     summary:'你是港城的夜班拖车司机。午夜前，要么跑出足够的奖金赎回家里的旧拖车，要么另想办法保住明晚的生计。接单、借车、出赛，每一个答应下来的承诺都会影响下一趟车。',
     tags:['剧情分支','三车道赛车','线路回跳'], status:'Unity · 可玩剧情原型',
@@ -67,7 +81,7 @@ export const recentGames = [
 
 export function renderRecentGameEntry(game, {legacyAnchor} = {}) {
   return renderAiGameCard({id:game.slug,title:game.title,description:game.summary,
-    tags:game.tags,status:game.status,href:`projects/${game.slug}/`,legacyAnchor});
+    tags:game.tags,status:game.status,href:`projects/${game.slug}/`,secondaryLink:game.secondaryLink,legacyAnchor});
 }
 
 export function renderRecentGameBody(game,e) {
@@ -90,7 +104,10 @@ export function renderRecentGameBody(game,e) {
     return `<section${game.compactGallery?'':' class="ring-haven-section"'} id="case-${id}" aria-labelledby="case-title-${id}">${content}</section>`;
   }).join('');
   const sectionLinks = game.sections.map(([, , , label],index)=>label ? `<a href="#case-${index+1}">${e(label)}</a>` : '').join('');
-  const heading = `<header class="detail-hero"><p class="eyebrow">${e(game.genre)}</p><h1>${e(game.title)}<span class="title-dot">.</span></h1><p class="detail-lede">${e(game.summary)}</p><p class="record-source">${e(game.status)}</p></header>`;
+  const relatedLink = game.secondaryLink
+    ? `<p class="taptap-hero-actions"><a class="text-link" href="${e(game.secondaryLink.href)}">${e(game.secondaryLink.label)} <span aria-hidden="true">↗</span></a></p>`
+    : '';
+  const heading = `<header class="detail-hero"><p class="eyebrow">${e(game.genre)}</p><h1>${e(game.title)}<span class="title-dot">.</span></h1><p class="detail-lede">${e(game.summary)}</p><p class="record-source">${e(game.status)}</p>${relatedLink}</header>`;
   const hero = game.heroShot ? `<div class="recent-game-visual">${heading}${figure(game.heroShot,{featured:true})}</div>` : heading;
   const navigation = sectionLinks ? `    <nav class="taptap-section-nav" aria-label="玩法导览">${sectionLinks}</nav>\n` : '';
   return `<main id="main" class="detail-main wrap ring-haven-page">

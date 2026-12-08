@@ -3,7 +3,7 @@ import {once} from 'node:events';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {createSiteServer} from '../scripts/serve.mjs';
-import {hubApps,hubGames} from '../src/hub-tools.mjs';
+import {portfolioApps,hubGames} from '../src/hub-tools.mjs';
 const dependency=process.env.PLAYWRIGHT_MODULE||'playwright';
 const {chromium}=await import(/^[A-Z]:[\\/]/iu.test(dependency)?pathToFileURL(dependency).href:dependency);
 const server=createSiteServer();server.listen(0,'127.0.0.1');await once(server,'listening');
@@ -37,7 +37,7 @@ try{
       assert.equal(await page.locator('#mobile-games .ai-game-card:visible').count(),9);
     }
     await page.locator('.hub-catalog > details > summary').press('Enter');
-    assert.equal(await page.locator('#ai-tools .hub-catalog-item:visible').count(),hubApps.length);
+    assert.equal(await page.locator('#ai-tools .hub-catalog-item:visible').count(),portfolioApps.length);
     const appCards=page.locator('#hub-more .hub-catalog-item');
     const banners=await appCards.locator('img').evaluateAll(async images=>{
       images.forEach(image=>image.loading='eager');
@@ -46,7 +46,7 @@ try{
         return [image.naturalWidth,image.naturalHeight,Number(image.getAttribute('width')),Number(image.getAttribute('height'))];
       }));
     });
-    assert.equal(banners.length,hubApps.length);
+    assert.equal(banners.length,portfolioApps.length);
     assert.ok(banners.every(([w,h,declaredWidth,declaredHeight])=>w>0&&h>0&&Math.abs(w*9/16-h)<=1&&declaredWidth*9===declaredHeight*16));
     const appRows=await appCards.evaluateAll(cards=>cards.map(card=>[card,...[
       '.hub-app-heading','.hub-app-banner','.hub-app-description','.hub-app-category','.hub-app-links'
@@ -54,7 +54,7 @@ try{
     for(const row of appRows)for(const sibling of appRows.filter(card=>card[0]===row[0]))assert.deepEqual(sibling,row);
     await page.locator('#mobile-games > details > summary').press('Enter');
     assert.equal(await page.locator('#ai-games .ai-game-card[id^="hub-"]:visible').count(),hubGames.length);
-    assert.equal(await page.locator('#ai-games .ai-game-card:visible').count(),32);
+    assert.equal(await page.locator('#ai-games .ai-game-card:visible').count(),33);
     const [signOff, nightShift] = await Promise.all(['before-sign-off','night-shift-driver'].map(id=>page.locator(`#${id}`).boundingBox()));
     assert.ok(signOff && nightShift && nightShift.y > signOff.y);
     assert.ok(Math.abs(nightShift.x - signOff.x) <= 1);
@@ -89,7 +89,7 @@ try{
   await page.goto(base+'index.html#ai-tools');
   assert.equal(await page.locator('#work-search-toggle').isVisible(),false);
   await page.locator('.hub-catalog > details > summary').press('Enter');
-  assert.equal(await page.locator('#ai-tools .hub-catalog-item:visible').count(),hubApps.length);
+  assert.equal(await page.locator('#ai-tools .hub-catalog-item:visible').count(),portfolioApps.length);
   assert.equal(await page.locator('#hub-games .ai-game-card:visible').count(),7);
   await page.locator('#mobile-games > details > summary').press('Enter');
   assert.equal(await page.locator('#ai-games .ai-game-card[id^="hub-"]:visible').count(),hubGames.length);

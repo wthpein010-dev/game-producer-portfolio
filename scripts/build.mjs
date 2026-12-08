@@ -9,7 +9,7 @@ import {sheepNotes,renderSheepNoteDiagram} from '../src/sheep-notes.mjs';
 import {renderIdiomSummary,renderTownSummary,renderBetaSummary,renderZuoyaoSummary} from '../src/render.mjs';
 import {taptapGames} from '../src/taptap-games.mjs';
 import {renderTapTapDetail} from '../src/render.mjs';
-import {renderCollaborationPage,renderAiPocketPage,renderRingHavenPage,renderTokenGamePage,renderNanjiePage,renderZhuyinPage} from '../src/render.mjs';
+import {renderCollaborationPage,renderAiPocketPage,renderKnowledgePictureBookPage,renderRingHavenPage,renderTokenGamePage,renderNanjiePage,renderZhuyinPage} from '../src/render.mjs';
 import {renderYujiangCoffeePage,renderFadingShadowsPage,renderHubGameDetail} from '../src/render.mjs';
 import {hubGames} from '../src/hub-tools.mjs';
 import {hubGameSlug} from '../src/hub-game-stories.mjs';
@@ -47,6 +47,9 @@ export async function build() {
   const pocketDir=path.join(siteRoot,'projects','ai-pocket');
   await mkdir(pocketDir,{recursive:true});
   await writeFile(path.join(pocketDir,'index.html'),renderAiPocketPage());
+  const knowledgeDir=path.join(siteRoot,'projects','knowledge-picture-book');
+  await mkdir(knowledgeDir,{recursive:true});
+  await writeFile(path.join(knowledgeDir,'index.html'),renderKnowledgePictureBookPage());
   const ringDir=path.join(siteRoot,'projects','ring-haven');
   await mkdir(ringDir,{recursive:true});
   await writeFile(path.join(ringDir,'index.html'),renderRingHavenPage());
