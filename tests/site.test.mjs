@@ -104,7 +104,7 @@ function site() {
     const ringHaven=await page('projects/ring-haven/index.html');
     const nanjie=await page('projects/nanjie-repair-shop/index.html');
     const coffee=await page('projects/yujiang-coffee/index.html');
-    const moreGames = await Promise.all(['token-game','zhuyin-jianghu','fading-shadows','poetry-letters','laurel-arena','monster-workshop','assembly-workshop','before-sign-off','last-bus-town'].map(slug => page(`projects/${slug}/index.html`)));
+    const moreGames = await Promise.all(['token-game','zhuyin-jianghu','fading-shadows','poetry-letters','laurel-arena','monster-workshop','assembly-workshop','before-sign-off','last-bus-town','night-shift-driver'].map(slug => page(`projects/${slug}/index.html`)));
     const gamePages = [...taptapPages, ...hubGamePages, ringHaven, nanjie, coffee, ...moreGames];
     return { content, home, companies, projects, notes, projectRecords, taptapPages, hubGamePages, gamePages, pages: [home, ...companies, ...projects, ...notes, ...gamePages, collaboration, pocket] };
   })();
@@ -514,7 +514,7 @@ test('AI game cards use one attributable landscape cover and aligned content row
   const cards=nodes(section,n=>hasClass(n,'ai-game-card'));
   const {covers}=JSON.parse(await readFile(join(root,'assets/ai-game-covers/manifest.json'),'utf8'));
   const coversBySource=new Map(Object.values(covers).map(cover=>[cover.src,cover]));
-  assert.equal(cards.length,31);
+  assert.equal(cards.length,32);
   for(const card of cards){
     const children=card.children.filter(child=>typeof child!=='string');
     assert.deepEqual(children.map(n=>n.tag),['header','figure','p','ul','p','footer']);
@@ -562,7 +562,7 @@ test('Fading Shadows links the personal-works card to the verified game design c
 
 test('All AI game details show play and design without standalone role and version panels',async()=>{
   const {home,gamePages,hubGamePages}=await site();
-  assert.equal(gamePages.length,31);
+  assert.equal(gamePages.length,32);
   for(const detail of gamePages){
     const main=one(detail.document,n=>n.tag==='main','Game details');
     assert.ok(nodes(main,n=>n.tag==='h2').length>=2,detail.path);
@@ -607,17 +607,48 @@ test('Before Sign Off presents the Windows trial as a computer project', async (
   const {home,gamePages}=await site();
   const catalog=one(home.document,node=>node.attrs.id==='hub-games','Computer and web works');
   const card=one(catalog,node=>node.attrs.id==='before-sign-off','Before Sign Off card');
-  assert.match(textOf(card), /Windows 0\.5\.26 本地试玩/u);
+  assert.match(textOf(card), /Windows 0\.7\.3 本地试玩/u);
   one(card,node=>node.tag==='a'&&node.attrs.href==='projects/before-sign-off/','Story case link');
+  one(card,node=>node.tag==='img'&&originalSource(node)==='assets/before-sign-off/menu.webp','New menu cover');
   const detail=gamePages.find(page=>page.path==='projects/before-sign-off/index.html');
+  const scenes=nodes(detail.document,node=>node.tag==='figure');
+  assert.ok(scenes.length>=12);
+  const choice=one(detail.document,node=>node.tag==='article'&&node.attrs.id==='choice','Interactive choice');
+  one(choice,node=>node.tag==='img'&&originalSource(node)==='../../assets/before-sign-off/choice-hold.webp','Held choice feedback');
+  one(detail.document,node=>node.tag==='a'&&node.attrs.href==='../night-shift-driver/','Next interactive story');
   for (const id of ['opening','choice','evidence','story-map','chapters','endings']) {
     const part=one(detail.document,node=>node.tag==='article'&&node.attrs.id===id,'Interactive story case');
     const original='../../assets/before-sign-off/'+id+'.webp';
     one(part,node=>node.tag==='a'&&node.attrs.href===original,'Public full image');
     one(part,node=>node.tag==='img'&&originalSource(node)===original&&node.attrs.srcset,'Responsive preview');
   }
-  assert.match(textOf(detail.document),/序章至第三章/u);
+  assert.match(textOf(detail.document),/序章、第一至第四章和终章，共六章/u);
   one(detail.document,node=>node.tag==='a'&&node.attrs.href==='../../index.html#before-sign-off'&&hasClass(node,'button'),'Return to the card');
+});
+
+test('Night Shift Driver follows Before Sign Off and distinguishes the playable prototype from film production art', async()=>{
+  const {home,gamePages}=await site();
+  const catalog=one(home.document,node=>node.attrs.id==='hub-games','Computer and web works');
+  const cards=nodes(catalog,node=>hasClass(node,'ai-game-card'));
+  const signOffIndex=cards.findIndex(card=>card.attrs.id==='before-sign-off');
+  assert.ok(signOffIndex>=0);
+  const card=cards[signOffIndex+1];
+  assert.equal(card.attrs.id,'night-shift-driver');
+  one(card,node=>node.tag==='a'&&node.attrs.href==='projects/night-shift-driver/','Interactive story link');
+  const detail=gamePages.find(candidate=>candidate.path==='projects/night-shift-driver/index.html');
+  const main=one(detail.document,node=>node.tag==='main','Night Shift Driver details');
+  const media=JSON.parse(await readFile(join(root,'assets/night-shift-driver/media.json'),'utf8')).images;
+  const figures=nodes(main,node=>node.tag==='figure');
+  assert.equal(figures.length,media.length);
+  for(const shot of media){
+    const figure=one(main,node=>node.tag==='figure'&&nodes(node,link=>link.tag==='a'&&link.attrs.href===`../../${shot.src}`).length,'Original image');
+    const image=one(figure,node=>node.tag==='img'&&originalSource(node)===`../../${shot.src}`,'Responsive image');
+    assert.ok(image.attrs.srcset);
+    assert.equal(textOf(one(figure,node=>node.tag==='figcaption','Source caption')).trim(),shot.caption);
+    assert.equal(createHash('sha256').update(await readFile(join(root,shot.src))).digest('hex'),shot.sha256);
+  }
+  assert.match(textOf(main),/我就开个夜班车！.*Unity · 可玩剧情原型.*8,000 元/u);
+  assert.match(textOf(main),/Unity 早期驾驶实机.*原创制片构图.*剧本 3\.0 分支设计图/u);
 });
 
 test('Last Bus Town appears once in mobile works with a promotional cover and sourced play examples', async()=>{

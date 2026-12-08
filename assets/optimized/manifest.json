@@ -5465,130 +5465,130 @@
       ]
     },
     "assets/before-sign-off/chapters.webp": {
-      "sourceSha256": "a51ad9f34d1d15c999147d8f4c3d85fcbbbff08872bb7df6bb6f9e051332e9d2",
+      "sourceSha256": "c9f81e8e7dd2a09fe951a1b8a434ab20d177bbfa8fd51143df266a2c28b2bf50",
       "width": 1920,
       "height": 1080,
-      "bytes": 1000978,
+      "bytes": 289564,
       "variants": [
         {
-          "src": "assets/optimized/before-sign-off/chapters.webp-a51ad9f34d1d15c9-480.webp",
+          "src": "assets/optimized/before-sign-off/chapters.webp-c9f81e8e7dd2a09f-480.webp",
           "width": 480,
           "height": 270,
-          "bytes": 28680
+          "bytes": 29136
         },
         {
-          "src": "assets/optimized/before-sign-off/chapters.webp-a51ad9f34d1d15c9-960.webp",
+          "src": "assets/optimized/before-sign-off/chapters.webp-c9f81e8e7dd2a09f-960.webp",
           "width": 960,
           "height": 540,
-          "bytes": 95420
+          "bytes": 95268
         },
         {
-          "src": "assets/optimized/before-sign-off/chapters.webp-a51ad9f34d1d15c9-1440.webp",
+          "src": "assets/optimized/before-sign-off/chapters.webp-c9f81e8e7dd2a09f-1440.webp",
           "width": 1440,
           "height": 810,
-          "bytes": 178254
+          "bytes": 177592
         },
         {
-          "src": "assets/optimized/before-sign-off/chapters.webp-a51ad9f34d1d15c9-1920.webp",
+          "src": "assets/optimized/before-sign-off/chapters.webp-c9f81e8e7dd2a09f-1920.webp",
           "width": 1920,
           "height": 1080,
-          "bytes": 287714
+          "bytes": 285770
         }
       ]
     },
     "assets/before-sign-off/choice.webp": {
-      "sourceSha256": "5faa95080ee623c83753cfd99d7ac9ae6a7d1e078a0c313854f2b98736103e99",
+      "sourceSha256": "d27b060544cd07d4c0df4eb353444e9d7fcf40c78e7e72b784f00de6ba0fd683",
       "width": 1920,
       "height": 1080,
-      "bytes": 984758,
+      "bytes": 218934,
       "variants": [
         {
-          "src": "assets/optimized/before-sign-off/choice.webp-5faa95080ee623c8-480.webp",
+          "src": "assets/optimized/before-sign-off/choice.webp-d27b060544cd07d4-480.webp",
           "width": 480,
           "height": 270,
-          "bytes": 31756
+          "bytes": 28294
         },
         {
-          "src": "assets/optimized/before-sign-off/choice.webp-5faa95080ee623c8-960.webp",
+          "src": "assets/optimized/before-sign-off/choice.webp-d27b060544cd07d4-960.webp",
           "width": 960,
           "height": 540,
-          "bytes": 73890
+          "bytes": 81812
         },
         {
-          "src": "assets/optimized/before-sign-off/choice.webp-5faa95080ee623c8-1440.webp",
+          "src": "assets/optimized/before-sign-off/choice.webp-d27b060544cd07d4-1440.webp",
           "width": 1440,
           "height": 810,
-          "bytes": 115048
+          "bytes": 145602
         },
         {
-          "src": "assets/optimized/before-sign-off/choice.webp-5faa95080ee623c8-1920.webp",
+          "src": "assets/optimized/before-sign-off/choice.webp-d27b060544cd07d4-1920.webp",
           "width": 1920,
           "height": 1080,
-          "bytes": 158140
+          "bytes": 208864
         }
       ]
     },
     "assets/before-sign-off/opening.webp": {
-      "sourceSha256": "04a65918c3cc17ffe51e40e6d6289b8b6e0da3f2507ad919e3956579d55b3f15",
+      "sourceSha256": "8631d2072ddb221dfa5b496ab467795c5aa3daf301754a6fd658a9bd82c8cb81",
       "width": 1920,
       "height": 1080,
-      "bytes": 1338420,
+      "bytes": 207864,
       "variants": [
         {
-          "src": "assets/optimized/before-sign-off/opening.webp-04a65918c3cc17ff-480.webp",
+          "src": "assets/optimized/before-sign-off/opening.webp-8631d2072ddb221d-480.webp",
           "width": 480,
           "height": 270,
-          "bytes": 32414
+          "bytes": 32274
         },
         {
-          "src": "assets/optimized/before-sign-off/opening.webp-04a65918c3cc17ff-960.webp",
+          "src": "assets/optimized/before-sign-off/opening.webp-8631d2072ddb221d-960.webp",
           "width": 960,
           "height": 540,
-          "bytes": 76810
+          "bytes": 76888
         },
         {
-          "src": "assets/optimized/before-sign-off/opening.webp-04a65918c3cc17ff-1440.webp",
+          "src": "assets/optimized/before-sign-off/opening.webp-8631d2072ddb221d-1440.webp",
           "width": 1440,
           "height": 810,
-          "bytes": 123734
+          "bytes": 123838
         },
         {
-          "src": "assets/optimized/before-sign-off/opening.webp-04a65918c3cc17ff-1920.webp",
+          "src": "assets/optimized/before-sign-off/opening.webp-8631d2072ddb221d-1920.webp",
           "width": 1920,
           "height": 1080,
-          "bytes": 170072
+          "bytes": 183618
         }
       ]
     },
     "assets/before-sign-off/story-map.webp": {
-      "sourceSha256": "cc69c435b708f8be740622bf976922cfbc55b09e8b49d2208d938e78ce2223eb",
+      "sourceSha256": "4e038e31427a9ec48d8900fc58b5dcc1a5a54868a4c20423ccac717d0f3b5dfd",
       "width": 1920,
       "height": 1080,
-      "bytes": 297714,
+      "bytes": 109872,
       "variants": [
         {
-          "src": "assets/optimized/before-sign-off/story-map.webp-cc69c435b708f8be-480.webp",
+          "src": "assets/optimized/before-sign-off/story-map.webp-4e038e31427a9ec4-480.webp",
           "width": 480,
           "height": 270,
-          "bytes": 11556
+          "bytes": 12640
         },
         {
-          "src": "assets/optimized/before-sign-off/story-map.webp-cc69c435b708f8be-960.webp",
+          "src": "assets/optimized/before-sign-off/story-map.webp-4e038e31427a9ec4-960.webp",
           "width": 960,
           "height": 540,
-          "bytes": 31260
+          "bytes": 35766
         },
         {
-          "src": "assets/optimized/before-sign-off/story-map.webp-cc69c435b708f8be-1440.webp",
+          "src": "assets/optimized/before-sign-off/story-map.webp-4e038e31427a9ec4-1440.webp",
           "width": 1440,
           "height": 810,
-          "bytes": 53108
+          "bytes": 61156
         },
         {
-          "src": "assets/optimized/before-sign-off/story-map.webp-cc69c435b708f8be-1920.webp",
+          "src": "assets/optimized/before-sign-off/story-map.webp-4e038e31427a9ec4-1920.webp",
           "width": 1920,
           "height": 1080,
-          "bytes": 75678
+          "bytes": 93042
         }
       ]
     },
@@ -6253,66 +6253,66 @@
       ]
     },
     "assets/before-sign-off/endings.webp": {
-      "sourceSha256": "5aec1ec0cb41fe638efa24ae6c58f23a2bdf3b7142babfad529804b4131b3e3c",
+      "sourceSha256": "1091157a231edd34de9f94ff2feaf23f1f20772e31bcc7b3cd3f571f4e48f21b",
       "width": 1920,
       "height": 1080,
-      "bytes": 150612,
+      "bytes": 65230,
       "variants": [
         {
-          "src": "assets/optimized/before-sign-off/endings.webp-5aec1ec0cb41fe63-480.webp",
+          "src": "assets/optimized/before-sign-off/endings.webp-1091157a231edd34-480.webp",
           "width": 480,
           "height": 270,
-          "bytes": 7866
+          "bytes": 8060
         },
         {
-          "src": "assets/optimized/before-sign-off/endings.webp-5aec1ec0cb41fe63-960.webp",
+          "src": "assets/optimized/before-sign-off/endings.webp-1091157a231edd34-960.webp",
           "width": 960,
           "height": 540,
-          "bytes": 22468
+          "bytes": 23200
         },
         {
-          "src": "assets/optimized/before-sign-off/endings.webp-5aec1ec0cb41fe63-1440.webp",
+          "src": "assets/optimized/before-sign-off/endings.webp-1091157a231edd34-1440.webp",
           "width": 1440,
           "height": 810,
-          "bytes": 38476
+          "bytes": 39974
         },
         {
-          "src": "assets/optimized/before-sign-off/endings.webp-5aec1ec0cb41fe63-1920.webp",
+          "src": "assets/optimized/before-sign-off/endings.webp-1091157a231edd34-1920.webp",
           "width": 1920,
           "height": 1080,
-          "bytes": 53712
+          "bytes": 55992
         }
       ]
     },
     "assets/before-sign-off/evidence.webp": {
-      "sourceSha256": "ac6a76d96567424b1d42d11762d00fc15de23761e2078267fa50a61a2a41892e",
+      "sourceSha256": "5cba0f84c3f1173cad5dda15fb6dd9ef078e681dbadf423090980a121ced5b7c",
       "width": 1920,
       "height": 1080,
-      "bytes": 852032,
+      "bytes": 169274,
       "variants": [
         {
-          "src": "assets/optimized/before-sign-off/evidence.webp-ac6a76d96567424b-480.webp",
+          "src": "assets/optimized/before-sign-off/evidence.webp-5cba0f84c3f1173c-480.webp",
           "width": 480,
           "height": 270,
-          "bytes": 23636
+          "bytes": 21608
         },
         {
-          "src": "assets/optimized/before-sign-off/evidence.webp-ac6a76d96567424b-960.webp",
+          "src": "assets/optimized/before-sign-off/evidence.webp-5cba0f84c3f1173c-960.webp",
           "width": 960,
           "height": 540,
-          "bytes": 58958
+          "bytes": 54570
         },
         {
-          "src": "assets/optimized/before-sign-off/evidence.webp-ac6a76d96567424b-1440.webp",
+          "src": "assets/optimized/before-sign-off/evidence.webp-5cba0f84c3f1173c-1440.webp",
           "width": 1440,
           "height": 810,
-          "bytes": 94716
+          "bytes": 89576
         },
         {
-          "src": "assets/optimized/before-sign-off/evidence.webp-ac6a76d96567424b-1920.webp",
+          "src": "assets/optimized/before-sign-off/evidence.webp-5cba0f84c3f1173c-1920.webp",
           "width": 1920,
           "height": 1080,
-          "bytes": 133050
+          "bytes": 137378
         }
       ]
     },
@@ -6885,6 +6885,382 @@
           "width": 720,
           "height": 1280,
           "bytes": 189744
+        }
+      ]
+    },
+    "assets/before-sign-off/choice-hold.webp": {
+      "sourceSha256": "864e5a331356ebb6c5b437a0f67d2f8104d52e79a978543ad11b10cddfba69d5",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 290466,
+      "variants": [
+        {
+          "src": "assets/optimized/before-sign-off/choice-hold.webp-864e5a331356ebb6-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 28504
+        },
+        {
+          "src": "assets/optimized/before-sign-off/choice-hold.webp-864e5a331356ebb6-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 85274
+        },
+        {
+          "src": "assets/optimized/before-sign-off/choice-hold.webp-864e5a331356ebb6-1440.webp",
+          "width": 1440,
+          "height": 810,
+          "bytes": 152836
+        },
+        {
+          "src": "assets/optimized/before-sign-off/choice-hold.webp-864e5a331356ebb6-1920.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 244392
+        }
+      ]
+    },
+    "assets/before-sign-off/ending-clear.webp": {
+      "sourceSha256": "34e9af01dd101ae31c065fc356c19152566e1b51868dc2d68e487f86d5da05c4",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 166772,
+      "variants": [
+        {
+          "src": "assets/optimized/before-sign-off/ending-clear.webp-34e9af01dd101ae3-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 24430
+        },
+        {
+          "src": "assets/optimized/before-sign-off/ending-clear.webp-34e9af01dd101ae3-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 57760
+        },
+        {
+          "src": "assets/optimized/before-sign-off/ending-clear.webp-34e9af01dd101ae3-1440.webp",
+          "width": 1440,
+          "height": 810,
+          "bytes": 92316
+        },
+        {
+          "src": "assets/optimized/before-sign-off/ending-clear.webp-34e9af01dd101ae3-1920.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 144558
+        }
+      ]
+    },
+    "assets/before-sign-off/evidence-documents.webp": {
+      "sourceSha256": "e9c79ef2dd2606728f3829a8b214f800c51513bf565059faf3084f2f9959b615",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 179270,
+      "variants": [
+        {
+          "src": "assets/optimized/before-sign-off/evidence-documents.webp-e9c79ef2dd260672-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 19098
+        },
+        {
+          "src": "assets/optimized/before-sign-off/evidence-documents.webp-e9c79ef2dd260672-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 51112
+        },
+        {
+          "src": "assets/optimized/before-sign-off/evidence-documents.webp-e9c79ef2dd260672-1440.webp",
+          "width": 1440,
+          "height": 810,
+          "bytes": 88556
+        },
+        {
+          "src": "assets/optimized/before-sign-off/evidence-documents.webp-e9c79ef2dd260672-1920.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 137342
+        }
+      ]
+    },
+    "assets/before-sign-off/harbor.webp": {
+      "sourceSha256": "e0ce36e3db488c25107216953c46b6c2fbf579ed48d0014608637bc5a00b5b96",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 168926,
+      "variants": [
+        {
+          "src": "assets/optimized/before-sign-off/harbor.webp-e0ce36e3db488c25-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 25444
+        },
+        {
+          "src": "assets/optimized/before-sign-off/harbor.webp-e0ce36e3db488c25-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 58652
+        },
+        {
+          "src": "assets/optimized/before-sign-off/harbor.webp-e0ce36e3db488c25-1440.webp",
+          "width": 1440,
+          "height": 810,
+          "bytes": 94838
+        },
+        {
+          "src": "assets/optimized/before-sign-off/harbor.webp-e0ce36e3db488c25-1920.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 139836
+        }
+      ]
+    },
+    "assets/before-sign-off/menu.webp": {
+      "sourceSha256": "88cf62d3236cf5daf1ce2a775f652eda606017e35e1dfb7ed5d1429761a0a8d2",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 224560,
+      "variants": [
+        {
+          "src": "assets/optimized/before-sign-off/menu.webp-88cf62d3236cf5da-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 30530
+        },
+        {
+          "src": "assets/optimized/before-sign-off/menu.webp-88cf62d3236cf5da-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 89516
+        },
+        {
+          "src": "assets/optimized/before-sign-off/menu.webp-88cf62d3236cf5da-1440.webp",
+          "width": 1440,
+          "height": 810,
+          "bytes": 158126
+        },
+        {
+          "src": "assets/optimized/before-sign-off/menu.webp-88cf62d3236cf5da-1920.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 217600
+        }
+      ]
+    },
+    "assets/before-sign-off/replay.webp": {
+      "sourceSha256": "2b779b39e51757749ab4240fd9766be6b5745421b1454d64edd2d476e0489f1d",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 164066,
+      "variants": [
+        {
+          "src": "assets/optimized/before-sign-off/replay.webp-2b779b39e5175774-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 25602
+        },
+        {
+          "src": "assets/optimized/before-sign-off/replay.webp-2b779b39e5175774-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 60624
+        },
+        {
+          "src": "assets/optimized/before-sign-off/replay.webp-2b779b39e5175774-1440.webp",
+          "width": 1440,
+          "height": 810,
+          "bytes": 95868
+        },
+        {
+          "src": "assets/optimized/before-sign-off/replay.webp-2b779b39e5175774-1920.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 143044
+        }
+      ]
+    },
+    "assets/night-shift-driver/choice.webp": {
+      "sourceSha256": "92e2c777c222a7060a44e59178788c0b25fe8e5ca1fee07c36c5670b53d5fd4e",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 176398,
+      "variants": [
+        {
+          "src": "assets/optimized/night-shift-driver/choice.webp-92e2c777c222a706-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 24578
+        },
+        {
+          "src": "assets/optimized/night-shift-driver/choice.webp-92e2c777c222a706-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 74696
+        },
+        {
+          "src": "assets/optimized/night-shift-driver/choice.webp-92e2c777c222a706-1440.webp",
+          "width": 1440,
+          "height": 810,
+          "bytes": 135376
+        }
+      ]
+    },
+    "assets/night-shift-driver/hero.webp": {
+      "sourceSha256": "be4ac94ce4c88daad60637b7e356c0d99b740accf6a38b01947b8bebd65e90f5",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 358534,
+      "variants": [
+        {
+          "src": "assets/optimized/night-shift-driver/hero.webp-be4ac94ce4c88daa-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 49984
+        },
+        {
+          "src": "assets/optimized/night-shift-driver/hero.webp-be4ac94ce4c88daa-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 162640
+        },
+        {
+          "src": "assets/optimized/night-shift-driver/hero.webp-be4ac94ce4c88daa-1440.webp",
+          "width": 1440,
+          "height": 810,
+          "bytes": 284264
+        }
+      ]
+    },
+    "assets/night-shift-driver/night-street.webp": {
+      "sourceSha256": "3d1883cbc0cd08c71a7d4274272c80d3a98235e82ced6ed186e261cee08d6cde",
+      "width": 1672,
+      "height": 941,
+      "bytes": 297404,
+      "variants": [
+        {
+          "src": "assets/optimized/night-shift-driver/night-street.webp-3d1883cbc0cd08c7-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 48684
+        },
+        {
+          "src": "assets/optimized/night-shift-driver/night-street.webp-3d1883cbc0cd08c7-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 162734
+        }
+      ]
+    },
+    "assets/night-shift-driver/race-reference.webp": {
+      "sourceSha256": "8266b48866822db6b20fc584eae7ba041f4c67da0f8e66ef3e85ef7671ead716",
+      "width": 1672,
+      "height": 941,
+      "bytes": 144492,
+      "variants": [
+        {
+          "src": "assets/optimized/night-shift-driver/race-reference.webp-8266b48866822db6-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 28778
+        },
+        {
+          "src": "assets/optimized/night-shift-driver/race-reference.webp-8266b48866822db6-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 83614
+        }
+      ]
+    },
+    "assets/night-shift-driver/race.webp": {
+      "sourceSha256": "21288310c2d2673541de037d5b7bc719eb0d5aa5ac8ebb95843948dbcbcfa11c",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 157064,
+      "variants": [
+        {
+          "src": "assets/optimized/night-shift-driver/race.webp-21288310c2d26735-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 18924
+        },
+        {
+          "src": "assets/optimized/night-shift-driver/race.webp-21288310c2d26735-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 70272
+        },
+        {
+          "src": "assets/optimized/night-shift-driver/race.webp-21288310c2d26735-1440.webp",
+          "width": 1440,
+          "height": 810,
+          "bytes": 128042
+        }
+      ]
+    },
+    "assets/night-shift-driver/route-map.webp": {
+      "sourceSha256": "5d41f97babad48420063ae18c4888c1d015a6d50d06471eb73f9e4daffc795a0",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 156266,
+      "variants": [
+        {
+          "src": "assets/optimized/night-shift-driver/route-map.webp-5d41f97babad4842-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 22646
+        },
+        {
+          "src": "assets/optimized/night-shift-driver/route-map.webp-5d41f97babad4842-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 67174
+        },
+        {
+          "src": "assets/optimized/night-shift-driver/route-map.webp-5d41f97babad4842-1440.webp",
+          "width": 1440,
+          "height": 810,
+          "bytes": 122318
+        }
+      ]
+    },
+    "assets/night-shift-driver/scene-reference.webp": {
+      "sourceSha256": "d35f3d57211767e882d260d0ad668c2d2f68b5f8bbdd61fa19b672e6b76ae70a",
+      "width": 1672,
+      "height": 941,
+      "bytes": 220900,
+      "variants": [
+        {
+          "src": "assets/optimized/night-shift-driver/scene-reference.webp-d35f3d57211767e8-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 43056
+        },
+        {
+          "src": "assets/optimized/night-shift-driver/scene-reference.webp-d35f3d57211767e8-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 132560
+        }
+      ]
+    },
+    "assets/night-shift-driver/season-map.webp": {
+      "sourceSha256": "47dc49aad9dbc7cca56532402b81c3f72de5bcf2af70ff53ae7753ec06415e26",
+      "width": 1800,
+      "height": 1120,
+      "bytes": 64562,
+      "variants": [
+        {
+          "src": "assets/optimized/night-shift-driver/season-map.webp-47dc49aad9dbc7cc-480.webp",
+          "width": 480,
+          "height": 299,
+          "bytes": 18116
+        },
+        {
+          "src": "assets/optimized/night-shift-driver/season-map.webp-47dc49aad9dbc7cc-960.webp",
+          "width": 960,
+          "height": 597,
+          "bytes": 50700
         }
       ]
     }

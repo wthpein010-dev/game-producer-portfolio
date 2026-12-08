@@ -1,0 +1,84 @@
+{
+  "images": [
+    {
+      "id": "hero",
+      "src": "assets/night-shift-driver/hero.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Unity 主菜单左侧显示游戏名和入口，右侧是暮色桥脚街、拖车与拖载的超跑",
+      "caption": "Unity 实机主菜单。周野倚在桥脚街的旧拖车旁，港城晚霞和车身贴膜定下整季的视觉基调。",
+      "source": "Unity改名主菜单.png",
+      "sha256": "be4ac94ce4c88daad60637b7e356c0d99b740accf6a38b01947b8bebd65e90f5"
+    },
+    {
+      "id": "choice",
+      "src": "assets/night-shift-driver/choice.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Unity 早期排练界面左侧显示拍卖更正剧本文字，右侧显示继续入口、现金和关系状态",
+      "caption": "Unity 早期实机排练。左侧演读当前片段，右侧承载继续操作和现金、欠款与好感信息。",
+      "source": "Unity实测-排练HUD.png",
+      "sha256": "92e2c777c222a7060a44e59178788c0b25fe8e5ca1fee07c36c5670b53d5fd4e"
+    },
+    {
+      "id": "route-map",
+      "src": "assets/night-shift-driver/route-map.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Unity 早期章节线路界面，上方可切换五章，图中标出已走、当前、未达和结局节点",
+      "caption": "Unity 早期实机线路。按章查看已走、当前与未到达的节点，已经解锁的检查点可用于回跳。",
+      "source": "Unity实测-章节线路.png",
+      "sha256": "5d41f97babad48420063ae18c4888c1d015a6d50d06471eb73f9e4daffc795a0"
+    },
+    {
+      "id": "race",
+      "src": "assets/night-shift-driver/race.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Unity 早期驾驶关卡显示三条车道、通过门数、剩余时间，以及换道和刹车按钮",
+      "caption": "Unity 早期驾驶实机。按时换道或刹车通过判定门，比赛结果回到剧情结算。",
+      "source": "Unity实测-赛车.png",
+      "sha256": "21288310c2d2673541de037d5b7bc719eb0d5aa5ac8ebb95843948dbcbcfa11c"
+    },
+    {
+      "id": "night-street",
+      "src": "assets/night-shift-driver/night-street.webp",
+      "width": 1672,
+      "height": 941,
+      "alt": "雨后的桥脚街路边亮着暖灯，两个人在排档外对话，湿路延伸到桥下",
+      "caption": "原创制片构图。暖色店灯与湿冷街道形成反差，用于第三章桥脚街夜景。",
+      "source": "NS-H3-C02-FRAMING-v01.png",
+      "sha256": "3d1883cbc0cd08c71a7d4274272c80d3a98235e82ced6ed186e261cee08d6cde"
+    },
+    {
+      "id": "scene-reference",
+      "src": "assets/night-shift-driver/scene-reference.webp",
+      "width": 1672,
+      "height": 941,
+      "alt": "午夜拍卖现场，周野站在旧拖车旁，低头查看手里的纸张",
+      "caption": "原创制片参考静帧。《午夜落槌》开场在旧拖车旁交代拍卖和交割。",
+      "source": "NS-H3-Z01-V1-START-v02.png",
+      "sha256": "d35f3d57211767e882d260d0ad668c2d2f68b5f8bbdd61fa19b672e6b76ae70a"
+    },
+    {
+      "id": "race-reference",
+      "src": "assets/night-shift-driver/race-reference.webp",
+      "width": 1672,
+      "height": 941,
+      "alt": "原创驾驶镜头构图，从方向盘后看向封闭夜赛道上的两辆赛车",
+      "caption": "原创制片构图。用驾驶员视角表现发车前的等待，供第二章公开排位的镜头制作。",
+      "source": "NS-H3-B03-G-FRAMING-v02.png",
+      "sha256": "8266b48866822db6b20fc584eae7ba041f4c67da0f8e66ef3e85ef7671ead716"
+    },
+    {
+      "id": "season-map",
+      "src": "assets/night-shift-driver/season-map.webp",
+      "width": 1800,
+      "height": 1120,
+      "alt": "全季分支总览设计图，依次展示序章、四章、各章凭据和事业结局分类",
+      "caption": "剧本 3.0 分支设计图。五章各自留下可回查的凭据，与主线选择共同影响终章签字。",
+      "source": "07-全季分支总览.png",
+      "sha256": "47dc49aad9dbc7cca56532402b81c3f72de5bcf2af70ff53ae7753ec06415e26"
+    }
+  ]
+}

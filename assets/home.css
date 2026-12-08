@@ -723,6 +723,8 @@ body[data-page="home"] {
   gap: 0 var(--home-gap);
 }
 
+[data-page="home"] #hub-games #night-shift-driver { grid-column: -2 / -1; }
+
 [data-page="home"] #selected .ai-game-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

@@ -327,15 +327,15 @@
       "sha256": "88c6e06f5ff327c787ae22097df1d8b9b0567d33c8fe467050c8c31fc573bd26"
     },
     "before-sign-off": {
-      "src": "assets/before-sign-off/opening.webp",
-      "alt": "停播之前 Windows 实机，雨夜电台的主持人坐在话筒旁核对台本",
+      "src": "assets/before-sign-off/menu.webp",
+      "alt": "停播之前 Windows 实机主菜单，雨夜主持人坐在播音台旁，左侧显示游戏标题",
       "sources": [
-        "assets/before-sign-off/opening.webp"
+        "assets/before-sign-off/menu.webp"
       ],
       "width": 1920,
       "height": 1080,
-      "bytes": 1338420,
-      "sha256": "04a65918c3cc17ffe51e40e6d6289b8b6e0da3f2507ad919e3956579d55b3f15"
+      "bytes": 224560,
+      "sha256": "88cf62d3236cf5daf1ce2a775f652eda606017e35e1dfb7ed5d1429761a0a8d2"
     },
     "last-bus-town": {
       "src": "assets/last-bus-town/cover.webp",
@@ -347,6 +347,17 @@
       "height": 810,
       "bytes": 223836,
       "sha256": "12ddfc4c10c57ad2e32d1fb97e973a8c5c1db852f6d5b63496ba0362160b03dd"
+    },
+    "night-shift-driver": {
+      "src": "assets/night-shift-driver/hero.webp",
+      "alt": "Unity 主菜单左侧显示游戏名和入口，右侧是暮色桥脚街、拖车与拖载的超跑",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "be4ac94ce4c88daad60637b7e356c0d99b740accf6a38b01947b8bebd65e90f5",
+      "sources": [
+        "assets/night-shift-driver/hero.webp"
+      ],
+      "bytes": 358534
     }
   }
 }

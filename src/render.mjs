@@ -78,7 +78,7 @@ export function renderIndieCaseStudyPage(project) {
   return shell({title:project.title+' · 玩法与设计',description:project.lead,body:renderIndieCaseStudyBody(project,e),base:'../../',page:'document'});
 }
 export function renderBeforeSignOffPage() {
-  return shell({title:'停播之前 · 悬疑互动电影',description:beforeSignOffSummary,body:renderBeforeSignOffBody(),base:'../../',page:'document'});
+  return shell({title:'停播之前 · 悬疑互动电影',description:beforeSignOffSummary,body:renderBeforeSignOffBody(),base:'../../',page:'document',stylesheet:'assets/recent-game-visual.css'});
 }
 export function renderAssemblyWorkshopPage() {
   return shell({title:'装配工坊 · 3D 岗位训练',description:assemblySummary,body:renderAssemblyWorkshopBody(),base:'../../',page:'document'});
@@ -171,7 +171,7 @@ export function renderHome(aiHtml='') {
   </section>
   <section class="ai-game-section" id="hub-games" aria-labelledby="hub-games-title">
     <details class="work-catalog-toggle" open><summary id="hub-games-title">其他电脑与网页作品</summary>
-      <div class="ai-game-grid">${renderYujiangCoffeeEntry()}${renderAssemblyWorkshopEntry()}${renderRecentGameEntry(recent('monster-workshop'))}${renderHubGames(hubGames.filter(game=>game.id==='lighthouse-rescue'))}${renderRecentGameEntry(recent('laurel-arena'))}${renderBeforeSignOffEntry()}</div>
+      <div class="ai-game-grid">${renderYujiangCoffeeEntry()}${renderAssemblyWorkshopEntry()}${renderRecentGameEntry(recent('monster-workshop'))}${renderHubGames(hubGames.filter(game=>game.id==='lighthouse-rescue'))}${renderRecentGameEntry(recent('laurel-arena'))}${renderBeforeSignOffEntry()}${renderRecentGameEntry(recent('night-shift-driver'))}</div>
     </details>
   </section>`;
   aiHtml=aiHtml.replace('<!-- MOBILE_GAMES -->',mobileMarkup).replace('<!-- STEAM_DEMOS -->',steamDemos);

@@ -1,43 +1,68 @@
-import {renderAiGameCard} from './ai-game-card.mjs';
+import {aiGameCovers,renderAiGameCard} from './ai-game-card.mjs';
 
 const slug = 'before-sign-off';
 const title = '停播之前';
-const version = '0.5.26';
+const version = '0.7.3';
 const status = `Unity · Windows ${version} 本地试玩`;
-export const beforeSignOffSummary = '雨夜的电台里，接听来电、核对线索，在播出的影片中做出选择。沿线路图回到关键节点，看看另一种决定会改变什么。';
+export const beforeSignOffSummary = '雨夜电台里，接听来电、核对证据，再决定把哪段录音播出去。沿线路图重返关键选择，看同一夜如何走向不同结局。';
 
 const scenes = [
   {
-    id: 'opening', title: '让雨夜开场先建立悬疑',
-    description: '雨窗、台灯、话筒和播音员的动作交代故事发生在一间值夜的电台。对白用底部单行字幕，长句在原配音时段内分页，留出画面给人物反应和关键道具。',
-    alt: '电台主持人在雨窗和话筒旁核对台本，画面底部显示正文字幕',
+    id: 'opening', nav: '故事开场', title: '从凌晨的电台走到雨中的码头',
+    description: '开场把雨窗、话筒和台本留在同一个镜头里，先交代主持人值夜的处境。跟着来电线索，故事从室内转向码头，人物在门边停下等待玩家决定调查方向。对白用单行字幕，长句在原配音时段内分页，画面留给人物反应和道具。',
+    shots: [
+      {id:'opening', label:'电台开场', alt:'主持人坐在雨窗、台灯与话筒旁，底部显示对白字幕', caption:'台灯和雨窗先交代夜间电台的空间，台词接着把注意力引向来电。'},
+      {id:'harbor', label:'码头镜头与调查选项', alt:'人物在雨中的码头门边回头，画面下方有两个调查选项', caption:'切到雨港后，人物留在同一场景里等待玩家选择先查哪里。'},
+    ],
   },
   {
-    id: 'choice', title: '让抉择继续留在影片里',
-    description: '第二章把「先比对名单」和「先去点灯」放进同一段雨夜演出。玩家读选项时，影片播放该抉择专属的循环。确认后保留这段画面，等分支首帧就绪再接回正片。',
-    alt: '第二章的雨夜水边和旧灯特写，画面下方叠加两个剧情选项',
+    id: 'choice', nav: '影片内选择', title: '在画面里完成一次长按抉择',
+    description: '播报前，监控台仍在播放带环境动效的等待循环，四个选项在底部依次淡入。焦点停在哪一项，下方就显示它的说明。长按时显示进度环，确认后当前选项亮起，其余淡下，分支首帧准备好再接回正片。',
+    shots: [
+      {id:'choice-hold', label:'长按确认中', alt:'序章监控台仍在播放，底部选项旁显示长按进度环', caption:'按住选项时可以从进度环判断还要等多久。'},
+      {id:'choice', label:'选项已确认', alt:'序章监控台画面中，已确认的选项亮起，其余三个淡下', caption:'用暖色和亮度变化交代选择结果，再播放相应分支。'},
+    ],
   },
   {
-    id: 'evidence', title: '让证据改变下一步行动',
-    description: '第二章用候班簿和照明记录交代遗漏的靠岸信息。玩家先核对记录，再沿影片里的选择采取行动，取证和分支都由同一段叙事承接。',
-    alt: '第二章对照两份摊开的记录，画面底部给出核对证据的选项',
+    id: 'evidence', nav: '线索与查证', title: '看懂镜头里的线索，才能推进调查',
+    description: '第二章用候班簿和照明记录交代遗漏的靠岸信息，在取证场景下方直接给出查证选项。第三章把写有「清场完毕」的抄条和未签字的现场确认栏放在一起，让玩家从镜头里判断口头回复与纸面记录是否一致。',
+    shots: [
+      {id:'evidence', label:'第二章 · 候班簿查证', alt:'手翻开候班记录，影片下方叠加查证题选项', caption:'查证问题直接叠在道具镜头上，作答时仍可以看着线索。'},
+      {id:'evidence-documents', label:'第三章 · 抄条与确认栏', alt:'手指着空白的现场确认栏，旁边抄条写有清场完毕', caption:'用同框特写把两份记录的矛盾交给玩家发现。'},
+    ],
   },
   {
-    id: 'story-map', title: '通过线路图回看关键节点',
-    description: '新版线路图用缩略图展示选择，用连线串起中间正片。章节通关、分支结局和断讯结局各有不同标记。玩家可以回到已经到达的选择循环，直接从那一刻重试。',
-    alt: '第三章线路图显示可回溯的选择、正片之间的连线及不同类型的结局',
+    id: 'story-map', nav: '分支回看', title: '沿线路图回到关键抉择',
+    description: '线路图用缩略图标出抉择节点，用连线交代走过的正片和已解锁的结果。图里区分章节通关、分支结局和断讯结局。选中走过的节点，可以直接回到当时的等待画面再做一次选择。',
+    shots: [
+      {id:'story-map', label:'线路图', alt:'第一章线路图显示可回溯的选择、正片之间的连线与分支结局', caption:'查看当前节点和已经走过的分支。'},
+      {id:'replay', label:'回到原抉择', alt:'从档案重进后，雨夜的空椅、台灯和选择按钮重新出现', caption:'从线路图重进后，影片从对应的选择循环继续。'},
+    ],
   },
   {
-    id: 'chapters', title: '用章节目录承接继续游玩',
-    description: '章节目录把当前进度和后续入口放在同一屏。Windows 本地试玩已覆盖序章至第三章，玩家通过上一章的结局打开下一章。',
-    alt: '章节目录展示序章至终章的章节入口，灰阶表示当前存档尚未解锁',
+    id: 'chapters', nav: '章节进度', title: '从章节目录接着看',
+    description: '章节目录把当前进度和后续入口放在同一屏。Windows 本地试玩包含序章、第一至第四章和终章，共六章。玩家通过上一章的结局打开下一章。',
+    shots: [
+      {id:'chapters', label:'六章目录', alt:'章节目录展示序章至终章的章节入口，灰阶表示当前存档尚未解锁', caption:'用画面与灰阶状态对应剧情进度和解锁条件。'},
+    ],
   },
   {
-    id: 'endings', title: '把经历过的结局收回档案',
-    description: '片尾卡在正片播完后淡入，将结果留在场景情绪中。看过的结局可在结局册回查，再结合线路图寻找漏掉的选择。',
-    alt: '结局册显示已经收录的分支及其简短说明',
+    id: 'endings', nav: '结局档案', title: '将当前的结果留在片尾，再收进结局册',
+    description: '结局卡在正片播完后淡入，场景和人物仍留在画面里。结局册记录已经解锁的结果，和线路图一起帮助玩家找回漏掉的选择。',
+    shots: [
+      {id:'ending-clear', label:'片尾结局卡', alt:'人物还留在雨夜值班室的镜头中，底部淡入章节结局卡', caption:'片尾卡接在场景演出后，给玩家看清这次选择的结果。'},
+      {id:'endings', label:'结局册', alt:'结局册显示已收录的分支名称，未收录条目使用占位状态', caption:'查已走过的结局，再决定是否回线路图探索其他路线。'},
+    ],
   },
 ];
+
+function renderShot({id,label,alt,caption}) {
+  const src = `../../assets/${slug}/${id}.webp`;
+  return `<figure data-shot-format="landscape">
+    <a class="taptap-image-link" href="${src}" aria-label="放大${label}原图"><img src="${src}" width="1920" height="1080" loading="lazy" decoding="async" alt="${alt}"></a>
+    <figcaption><strong>${label}</strong>${caption}</figcaption>
+  </figure>`;
+}
 
 export function renderBeforeSignOffEntry() {
   return renderAiGameCard({id:slug,title,description:beforeSignOffSummary,
@@ -45,31 +70,31 @@ export function renderBeforeSignOffEntry() {
 }
 
 export function renderBeforeSignOffBody() {
+  const cover = aiGameCovers[slug];
+  const coverSrc = '../../' + cover.src;
   return `<main id="main" class="detail-main wrap">
     <nav class="breadcrumbs" aria-label="面包屑"><a href="../../index.html#${slug}" data-return-home>返回个人作品</a><span aria-hidden="true">/</span><span>${title}</span></nav>
-    <header class="detail-hero">
-      <p class="eyebrow">互动电影 · 悬疑叙事</p>
-      <h1>${title}<span class="title-dot">.</span></h1>
-      <p class="detail-lede">${beforeSignOffSummary}</p>
-      <p class="record-source">${status}</p>
-    </header>
-    <nav class="taptap-section-nav" aria-label="本页内容">${scenes.map(scene=>`<a href="#${scene.id}">${scene.title}</a>`).join('')}</nav>
-    <div class="game-design-stories">
-      ${scenes.map(scene=>{
-        const src=`../../assets/${slug}/${scene.id}.webp`;
-        return `<article id="${scene.id}" aria-labelledby="${scene.id}-title">
-          <div class="game-design-copy"><h2 id="${scene.id}-title">${scene.title}</h2><p>${scene.description}</p></div>
-          <figure class="project-reference-image">
-            <a href="${src}" aria-label="查看${scene.title}原图"><img src="${src}" width="1920" height="1080" loading="lazy" decoding="async" alt="${scene.alt}"></a>
-            <figcaption>Windows ${version} 本地试玩实机</figcaption>
-          </figure>
-        </article>`;
-      }).join('')}
+    <div class="recent-game-visual">
+      <header class="detail-hero">
+        <p class="eyebrow">互动电影 · 悬疑叙事</p>
+        <h1>${title}<span class="title-dot">.</span></h1>
+        <p class="detail-lede">${beforeSignOffSummary}</p>
+        <p class="record-source">${status}</p>
+      </header>
+      <figure class="taptap-hero-shot" data-shot-format="landscape">
+        <a class="taptap-image-link" href="${coverSrc}" aria-label="放大实机主菜单原图"><img src="${coverSrc}" width="${cover.width}" height="${cover.height}" loading="eager" decoding="async" fetchpriority="high" alt="${cover.alt}"></a>
+        <figcaption>Windows ${version} 主菜单。下方截图均来自同一版本的实际演出与交互。</figcaption>
+      </figure>
     </div>
+    <nav class="taptap-section-nav" aria-label="本页内容">${scenes.map(scene=>`<a href="#${scene.id}">${scene.nav}</a>`).join('')}</nav>
+    ${scenes.map(scene=>`<article id="${scene.id}" class="ring-haven-section" aria-labelledby="${scene.id}-title">
+      <div class="game-design-copy"><h2 id="${scene.id}-title">${scene.title}</h2><p>${scene.description}</p></div>
+      <div class="taptap-shot-grid" data-shot-count="${scene.shots.length}">${scene.shots.map(renderShot).join('')}</div>
+    </article>`).join('')}
     <section class="ring-haven-section" aria-labelledby="film-edit-title">
       <h2 id="film-edit-title">把生成镜头接进同一场戏</h2>
-      <p>生成素材用于补人物反应、手部动作和转场景别。剪辑时对照前后姿态、光线与原台词时码，再用 Windows 包检查正片和选择等待的衔接。${version} 版保留 53 条全高清正片，并在实包中校验了 13 个可循环的抉择节点。</p>
+      <p>生成素材用于补人物反应、手部动作和转场景别。剪辑时对照前后姿态、光线与台词时码，把 80 段正片、20 段选项等待循环和主界面统一到 1440p。播报前的等待镜头沿用原场景重渲，保留原配音与字幕时码。Windows 实包已校验 20 个选择循环和 12 个结局。</p>
     </section>
-    <nav class="detail-footer" aria-label="继续浏览"><a class="button primary" href="../../index.html#${slug}">返回个人作品</a></nav>
+    <nav class="detail-footer" aria-label="继续浏览"><a class="button primary" href="../../index.html#${slug}">返回个人作品</a><a class="text-link" href="../night-shift-driver/">下一部互动剧 · 我就开个夜班车！ <span aria-hidden="true">→</span></a></nav>
   </main>`;
 }

@@ -12,6 +12,7 @@ function imageSizes(nodes,entry) {
     const landscape=nodes.some(node=>node.attrs['data-shot-format']==='landscape');
     return `(max-width: 620px) calc(100vw - 85px), ${landscape?'366px':'240px'}`;
   }
+  if(hasClass(nodes,'recent-game-visual')&&hasClass(nodes,'taptap-hero-shot'))return '(max-width: 760px) min(470px, calc(100vw - 70px)), min(60vw, 764px)';
   if(hasClass(nodes,'taptap-hero-shot'))return '(max-width: 620px) calc(100vw - 109px), 400px';
   if(hasClass(nodes,'taptap-shot-grid')) {
     if(entry.width>entry.height&&nodes.some(node=>node.attrs['data-shot-count']==='1'))return '(max-width: 620px) calc(100vw - 85px), (max-width: 940px) calc(100vw - 97px), 854px';
