@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="吴天昊的游戏开发 Skill 积累，收录玩法设计、试玩、界面、引擎及美术资产的学习笔记。"><link rel="icon" href="../../assets/app-mark.svg" type="image/svg+xml"><title>Skill 积累 · 吴天昊</title>
+<style>
+:root{color-scheme:light;--paper:#e9f0f6;--surface:#f8fbfe;--surface-soft:#dbe7ef;--ink:#153b45;--muted:#4b6570;--line:#b8cbd5;--plum:#174b55;--plum-soft:#ddecee;--accent:#c04926;--accent-soft:#ffdfbf;--accent-ink:#803c16;--radius:14px;--page-gutter:clamp(18px,4vw,64px);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.7}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-underline-offset:4px}
+figure,p,h1,h2,h3,h4,dl,dd{margin:0}
+h1,h2,h3,h4{line-height:1.35}
+[hidden]{display:none!important}
+:where(button,a,input):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1200px,calc(100% - 2 * var(--page-gutter)));margin-inline:auto}
+.demo-header{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:12px;border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:700}
+.brand span{color:var(--accent-soft);background:var(--plum);width:38px;height:38px;border-radius:8px;display:grid;place-items:center;font-size:22px}
+.demo-header .brand{text-decoration:none}
+.skill-library{padding-block:35px 45px;scroll-margin-top:22px}
+.skill-library h1{font-size:clamp(31px,4.2vw,49px);letter-spacing:.015em}
+.intro{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.intro p{margin-top:5px;color:var(--muted)}
+.scope{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.scope button{padding:5px 12px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:13px}
+.scope button[aria-pressed="true"]{background:var(--plum-soft);border-color:#6a939c;font-weight:700}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px 18px;flex-wrap:wrap;margin-bottom:15px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filter{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;min-height:42px;padding:7px 13px;background:var(--surface);font-size:14px}
+.filter[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:white;font-weight:700}
+.filter:hover:not([aria-pressed="true"]){background:var(--plum-soft)}
+.filter span{font-size:12px}
+.search{display:flex;align-items:center;gap:6px;min-width:min(280px,100%);flex:0 1 310px}
+.search input{width:100%;min-width:0;min-height:42px;border:1px solid var(--line);border-radius:8px;padding:7px 12px;background:var(--surface);font-size:14px}
+.search button{min-height:42px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:var(--surface);white-space:nowrap}
+.source-library{font-size:14px;color:var(--plum);text-decoration:none;font-weight:650}
+.source-library:hover{text-decoration:underline}
+.match-count{flex:1;color:var(--muted);font-size:13px;text-align:right;white-space:nowrap}
+.skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:16px}
+.skill-card{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:8px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 17px;position:relative;overflow:hidden}
+.skill-card:hover,.skill-card:focus-visible{border-color:#618791;background:#fcfdff}
+.skill-card:is(:hover,:focus-visible) strong{color:var(--accent)}
+.skill-card[aria-expanded="true"]{background:#eff7f8;border-color:#6a939c;box-shadow:inset 0 3px var(--plum)}
+.card-meta,.card-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px 9px}
+.card-meta{font-size:12px;color:var(--muted)}
+.card-meta code{font-size:12px;color:var(--plum);font-weight:650;overflow-wrap:anywhere}
+.skill-card strong{font-size:21px;line-height:1.35}
+.card-summary{font-size:14px;color:var(--muted);margin-bottom:8px}
+.card-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:9px;font-size:13px;color:var(--plum);font-weight:650}
+.card-foot small{font-size:12px;color:var(--muted);font-weight:400}
+.note{grid-column:1/-1;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:19px 21px;overflow:hidden}
+.note-body{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);align-items:start;gap:21px}
+.note-body.no-media{grid-template-columns:minmax(0,1fr)}
+.note h2{font-size:clamp(21px,2.5vw,30px);margin-bottom:8px}
+.subtitle{color:var(--muted);font-size:13px;margin-bottom:8px;overflow-wrap:anywhere}
+.note-definition{display:grid;gap:10px}
+.note-definition div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:5px 9px}
+.note-definition dt{font-weight:700;font-size:13px}
+.note-definition dd{font-size:14px;color:var(--muted)}
+.note-definition ol{margin:0;padding-left:1.32em}
+.note-definition li+li{margin-top:4px}
+.project-example{border-top:1px solid var(--line);padding-top:8px}
+.project-example strong{font-size:13px;color:var(--ink)}
+.note-figure{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#e9f0f6}
+.note-figure img{display:block;width:100%;height:auto;max-height:220px;object-fit:contain}
+.note-figure figcaption{background:var(--surface);padding:7px 10px;color:var(--muted);font-size:12px}
+.actions{display:flex;gap:10px 19px;flex-wrap:wrap;margin-top:12px}
+.actions a,.actions button{font-size:14px;font-weight:650;color:var(--plum);text-decoration:none}
+.actions button{border:0;background:transparent;padding:0}
+.actions :is(a,button):hover{text-decoration:underline}
+.coverage{margin-top:15px;color:var(--muted);font-size:12px}
+.empty{color:var(--muted);padding:24px 0}
+@media(prefers-reduced-motion:no-preference){
+  .skill-card,.filter{transition:background-color .16s,border-color .16s,transform .16s}
+  .skill-card:hover{transform:translateY(-2px)}
+  .filter:active{transform:translateY(1px)}
+  .note-body{animation:reveal .17s ease-out}
+  @keyframes reveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(max-width:860px){.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.note-body{grid-template-columns:minmax(0,1fr)}.match-count{text-align:left}.search{flex-basis:275px}}
+@media(max-width:570px){.skill-library{padding-block:24px 35px}.skill-grid{grid-template-columns:minmax(0,1fr)}.toolbar{gap:9px}.search{min-width:100%;flex-basis:100%}.note{padding:13px}.note-definition div{grid-template-columns:60px minmax(0,1fr)}.skill-card{padding:13px 14px}.filter{min-height:41px;padding:6px 9px;font-size:13px}}
+</style>
+</head>
+<body>
+<header class="demo-header wrap"><a class="brand" href="../../index.html#skill-library"><span aria-hidden="true">↗</span>吴天昊</a><a class="source-library" href="../../index.html#skill-library">返回简历</a></header>
+<main>
+<section class="skill-library wrap" id="skill-library" aria-labelledby="skill-library-title">
+  <header class="intro">
+    <div>
+      <h1 id="skill-library-title">Skill 积累</h1>
+      <p>从 SkillForge 游戏开发目录整理方法、步骤和检查点。</p>
+    </div>
+    <a class="source-library" href="https://skills.yangsir.net/domains/game-dev">SkillForge 原目录 ↗</a>
+  </header>
+  <div class="scope" role="group" aria-label="收录范围">
+    <button type="button" data-scope="curated" aria-pressed="false">重点笔记 <span></span></button>
+    <button type="button" data-scope="all" aria-pressed="true">全部条目 <span></span></button>
+  </div>
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="Skill 分类">
+      <button class="filter" type="button" data-group="all" aria-pressed="true">全部</button>
+      <button class="filter" type="button" data-group="ui" aria-pressed="false">界面与 Web</button>
+      <button class="filter" type="button" data-group="docs" aria-pressed="false">策划与文档</button>
+      <button class="filter" type="button" data-group="art" aria-pressed="false">美术与资产</button>
+      <button class="filter" type="button" data-group="engine" aria-pressed="false">引擎与工具</button>
+      <button class="filter" type="button" data-group="net" aria-pressed="false">联机与社区</button>
+      <button class="filter" type="button" data-group="platform" aria-pressed="false">平台与模组</button>
+    </div>
+    <div class="search" role="search"><input id="skill-search" type="search" aria-label="搜索 Skill、方法或项目" placeholder="搜索 Skill、方法或项目"><button id="skill-clear" type="button" hidden>清空</button></div>
+    <p id="skill-count" class="match-count" role="status"></p>
+  </div>
+
+  <div class="skill-grid"></div>
+  <p class="empty" id="skill-empty" hidden>没有找到相关记录。试试 Skill 名或项目名。</p>
+  <section id="skill-note" class="note" aria-labelledby="note-title" hidden></section>
+  <p class="coverage">2026-12-09 核对 · 原站显示 129 条，目录与分页合计找到 128 个条目。127 条详情可读，BMAD 条目返回 404。</p>
+</section>
+</main>
+<script src="skillforge-records.js"></script>
+<script src="skillforge-directory.js"></script>
+<script>
+const portfolio = '../../';
+const skillForge = 'https://skills.yangsir.net/skill/';
+for (const existing of Object.values(existingRecords)) {
+  const entry = directoryRecords[existing.source];
+  directoryRecords[existing.source] = {
+    ...entry, ...existing, category: entry.category, id: entry.id, author: entry.author
+  };
+}
+const records = directoryRecords;
+const escapeHtml = value => String(value).replace(/[&<>"']/g, character =>
+  ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[character]));
+const grid = document.querySelector('.skill-grid');
+grid.innerHTML = Object.entries(records).map(([key, item]) =>
+  '<button class="skill-card" type="button" data-key="' + key + '" aria-controls="skill-note" aria-expanded="false">'
+  + '<span class="card-meta"><code>' + escapeHtml(item.id) + '</code><span>@' + escapeHtml(item.author) + '</span></span>'
+  + '<strong>' + escapeHtml(item.title) + '</strong><span class="card-summary">' + escapeHtml(item.summary) + '</span>'
+  + '<span class="card-foot"><small>' + (item.steps ? '实操笔记' : item.readable ? '详情速览' : '详情暂缺')
+  + '</small><span class="open-label">查看 ↓</span></span></button>'
+).join('');
+const cards = [...grid.querySelectorAll('.skill-card')];
+const cardByKey = new Map(cards.map(card => [card.dataset.key, card]));
+const filters = [...document.querySelectorAll('.filter')];
+const scopes = [...document.querySelectorAll('[data-scope]')];
+const note = document.querySelector('#skill-note');
+grid.append(note);
+const status = document.querySelector('#skill-count');
+const empty = document.querySelector('#skill-empty');
+const search = document.querySelector('#skill-search');
+const clear = document.querySelector('#skill-clear');
+const norm = value => value.normalize('NFKC').toLowerCase();
+const searchIndex = Object.fromEntries(Object.entries(records).map(([key, item]) =>
+  [key, norm([key, item.id, item.author, item.title, item.summary, item.context,
+    ...(item.steps ?? []), ...item.topics, item.check, item.project, item.example].join(' '))]
+));
+const counts = {all: cards.length, curated: Object.values(records).filter(item => item.steps).length};
+for (const button of scopes) button.querySelector('span').textContent = counts[button.dataset.scope];
+
+let scope = 'all';
+let group = 'all';
+let active = null;
+let visibleCards = [];
+
+function placeNote() {
+  if (!active) return;
+  const activeIndex = visibleCards.indexOf(cardByKey.get(active));
+  const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+  const rowEnd = Math.min((Math.floor(activeIndex / columns) + 1) * columns, visibleCards.length) - 1;
+  if (note.previousElementSibling !== visibleCards[rowEnd]) visibleCards[rowEnd].after(note);
+}
+
+function show(key, navigate = false) {
+  if (active) {
+    const previous = cardByKey.get(active);
+    previous.setAttribute('aria-expanded', 'false');
+    previous.querySelector('.open-label').textContent = '查看 ↓';
+  }
+  active = key;
+  note.hidden = !key;
+  if (!key) {
+    note.replaceChildren();
+    return;
+  }
+
+  const item = records[key];
+  const selected = cardByKey.get(key);
+  selected.setAttribute('aria-expanded', 'true');
+  selected.querySelector('.open-label').textContent = '收起 ↑';
+  const link = item.path ? portfolio + item.path : '';
+  const project = item.project
+    ? '<div class="project-example"><dt>项目对照</dt><dd><strong>' + escapeHtml(item.project)
+      + '</strong> ' + escapeHtml(item.example) + '</dd></div>'
+    : '';
+  const picture = item.image
+    ? '<figure class="note-figure"><a href="' + escapeHtml(link) + '"><img src="media/' + escapeHtml(item.image)
+      + '" alt="' + escapeHtml(item.alt) + '" width="' + item.width + '" height="' + item.height
+      + '"></a><figcaption>' + escapeHtml(item.caption) + '</figcaption></figure>'
+    : '';
+  let body;
+  if (item.steps) {
+    const checklist = item.steps.map(step => '<li>' + escapeHtml(step) + '</li>').join('');
+    body = '<div><dt>何时使用</dt><dd>' + escapeHtml(item.context)
+      + '</dd></div><div><dt>操作要点</dt><dd><ol>' + checklist
+      + '</ol></dd></div><div><dt>验收检查</dt><dd>' + escapeHtml(item.check) + '</dd></div>' + project;
+  } else {
+    body = '<div><dt>' + (item.readable ? '内容提要' : '目录简介') + '</dt><dd>' + escapeHtml(item.summary) + '</dd></div>';
+    if (item.topics.length) {
+      body += '<div><dt>原文小节</dt><dd>' + item.topics.map(escapeHtml).join(' · ') + '</dd></div>';
+    }
+    if (!item.readable) body += '<div><dt>来源状态</dt><dd>原站详情返回 404。</dd></div>';
+  }
+
+  note.innerHTML = '<div class="note-body' + (picture ? '' : ' no-media') + '"><div><p class="subtitle">'
+    + escapeHtml(item.id) + ' · @' + escapeHtml(item.author) + '</p><h2 id="note-title" tabindex="-1">'
+    + escapeHtml(item.title) + '</h2><dl class="note-definition">' + body + '</dl>'
+    + '<div class="actions"><a href="' + skillForge + key + '">'
+    + (item.readable ? 'SkillForge 原文 ↗' : '原站地址（404） ↗') + '</a>'
+    + (link ? '<a href="' + escapeHtml(link) + '">查看关联项目 ↗</a>' : '')
+    + '<button type="button" class="back-to-card">返回卡片 ↑</button></div></div>' + picture + '</div>';
+  placeNote();
+  if (navigate) note.querySelector('h2').focus();
+}
+
+function refresh() {
+  const needle = norm(search.value.trim());
+  for (const button of scopes) button.setAttribute('aria-pressed', String(button.dataset.scope === scope));
+  for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.group === group));
+
+  visibleCards = cards.filter(card => {
+    const key = card.dataset.key;
+    const item = records[key];
+    return (scope === 'all' || item.steps)
+      && (group === 'all' || item.category === group)
+      && searchIndex[key].includes(needle);
+  });
+  const visible = new Set(visibleCards);
+  for (const card of cards) card.hidden = !visible.has(card);
+  status.textContent = visibleCards.length + ' 条记录';
+  empty.hidden = visibleCards.length > 0;
+  clear.hidden = !search.value;
+  if (active && !visible.has(cardByKey.get(active))) show(null);
+  else placeNote();
+}
+
+for (const filter of filters) filter.addEventListener('click', () => {
+  if (group === filter.dataset.group) return;
+  group = filter.dataset.group;
+  refresh();
+});
+for (const button of scopes) button.addEventListener('click', () => {
+  if (scope === button.dataset.scope) return;
+  scope = button.dataset.scope;
+  refresh();
+});
+for (const card of cards) card.addEventListener('click', () => {
+  const key = card.dataset.key;
+  show(active === key ? null : key, active !== key);
+});
+note.addEventListener('click', event => {
+  if (!event.target.closest('.back-to-card')) return;
+  cardByKey.get(active)?.focus();
+});
+function onSearch() {
+  if (search.value.trim()) scope = 'all';
+  refresh();
+}
+search.addEventListener('input', event => { if (!event.isComposing) onSearch(); });
+search.addEventListener('compositionend', onSearch);
+clear.addEventListener('click', () => { search.value = ''; onSearch(); search.focus(); });
+window.addEventListener('resize', placeNote);
+refresh();
+</script>
+</body>
+</html>
