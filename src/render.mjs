@@ -204,10 +204,6 @@ export function renderHome(aiHtml='') {
       <header class="section-head"><h2 id="skills-title">项目技能</h2></header>
       <div class="skill-tree">${skills.map(s=>`<article class="skill-card"><h3>${e(s.title)}</h3><p>${e(s.text)}</p><details class="skill-evidence"><summary>查看项目依据 <span>${s.links.length} 项</span></summary><ul>${s.links.map(([t,h])=>`<li><a href="${h}">${e(t)} ↗</a></li>`).join('')}</ul></details></article>`).join('')}</div>
     </section>
-    <section class="skills-section wrap section" id="skill-library" aria-labelledby="skill-library-title">
-      <header class="section-head"><h2 id="skill-library-title">Skill 积累</h2><p>整理游戏开发中的玩法设计、试玩验证、界面和美术制作方法。</p></header>
-      <a class="text-link" href="skills/library/">进入 Skill 积累 <span aria-hidden="true">↗</span></a>
-    </section>
     <div class="home-practice wrap">${renderCollaborationEntry()}</div>
     ${aiHtml}</main>`});
 }
