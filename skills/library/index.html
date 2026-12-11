@@ -56,6 +56,12 @@ h1,h2,h3,h4{line-height:1.35}
 .note-body.no-media{grid-template-columns:minmax(0,1fr)}
 .note h2{font-size:clamp(21px,2.5vw,30px);margin-bottom:8px}
 .subtitle{color:var(--muted);font-size:13px;margin-bottom:8px;overflow-wrap:anywhere}
+.note-summary{margin-bottom:12px}
+.source-credit,.original-credit{color:var(--muted);font-size:12px;margin-top:10px;overflow-wrap:anywhere}
+.original-guide{margin-top:15px;border-top:1px solid var(--line);padding-top:10px}
+.original-guide summary{cursor:pointer;font-size:14px;font-weight:700}
+.original-guide pre{max-height:65vh;overflow:auto;background:var(--paper);padding:12px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.6}
+.original-guide .actions{margin-top:5px}
 .note-definition{display:grid;gap:10px}
 .note-definition div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:5px 9px}
 .note-definition dt{font-weight:700;font-size:13px}
@@ -91,9 +97,9 @@ h1,h2,h3,h4{line-height:1.35}
   <header class="intro">
     <div>
       <h1 id="skill-library-title">Skill 积累</h1>
-      <p>从 SkillForge 游戏开发目录整理方法、步骤和检查点。</p>
+      <p>点击卡片阅读操作步骤和验收要点，也可以下载 Markdown 笔记。</p>
     </div>
-    <a class="source-library" href="https://skills.yangsir.net/domains/game-dev">SkillForge 原目录 ↗</a>
+    <span class="source-credit">目录来源 · SkillForge</span>
   </header>
   <div class="scope" role="group" aria-label="收录范围">
     <button type="button" data-scope="curated" aria-pressed="false">重点笔记 <span></span></button>
@@ -116,14 +122,14 @@ h1,h2,h3,h4{line-height:1.35}
   <div class="skill-grid"></div>
   <p class="empty" id="skill-empty" hidden>没有找到相关记录。试试 Skill 名或项目名。</p>
   <section id="skill-note" class="note" aria-labelledby="note-title" hidden></section>
-  <p class="coverage">2026-12-09 核对 · 原站显示 129 条，目录与分页合计找到 128 个条目。127 条详情可读，BMAD 条目返回 404。</p>
+  <p class="coverage">整理日期 2026-12-11 · 中文笔记附原条目和作者。有明确转载许可的条目同时提供上游 Markdown 和许可。</p>
 </section>
 </main>
 <script src="skillforge-records.js"></script>
 <script src="skillforge-directory.js"></script>
+<script src="skillforge-details.js"></script>
 <script>
 const portfolio = '../../';
-const skillForge = 'https://skills.yangsir.net/skill/';
 for (const existing of Object.values(existingRecords)) {
   const entry = directoryRecords[existing.source];
   directoryRecords[existing.source] = {
@@ -131,6 +137,10 @@ for (const existing of Object.values(existingRecords)) {
   };
 }
 const records = directoryRecords;
+for (const [key, item] of Object.entries(records)) {
+  item.featured = Boolean(item.steps);
+  Object.assign(item, guideDetails[key]);
+}
 const escapeHtml = value => String(value).replace(/[&<>"']/g, character =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[character]));
 const grid = document.querySelector('.skill-grid');
@@ -138,8 +148,8 @@ grid.innerHTML = Object.entries(records).map(([key, item]) =>
   '<button class="skill-card" type="button" data-key="' + key + '" aria-controls="skill-note" aria-expanded="false">'
   + '<span class="card-meta"><code>' + escapeHtml(item.id) + '</code><span>@' + escapeHtml(item.author) + '</span></span>'
   + '<strong>' + escapeHtml(item.title) + '</strong><span class="card-summary">' + escapeHtml(item.summary) + '</span>'
-  + '<span class="card-foot"><small>' + (item.steps ? '实操笔记' : item.readable ? '详情速览' : '详情暂缺')
-  + '</small><span class="open-label">查看 ↓</span></span></button>'
+  + '<span class="card-foot"><small>' + (item.original ? '笔记与原始 Markdown' : '中文笔记')
+  + '</small><span class="open-label">查看详情 ↓</span></span></button>'
 ).join('');
 const cards = [...grid.querySelectorAll('.skill-card')];
 const cardByKey = new Map(cards.map(card => [card.dataset.key, card]));
@@ -156,7 +166,7 @@ const searchIndex = Object.fromEntries(Object.entries(records).map(([key, item])
   [key, norm([key, item.id, item.author, item.title, item.summary, item.context,
     ...(item.steps ?? []), ...item.topics, item.check, item.project, item.example].join(' '))]
 ));
-const counts = {all: cards.length, curated: Object.values(records).filter(item => item.steps).length};
+const counts = {all: cards.length, curated: Object.values(records).filter(item => item.featured).length};
 for (const button of scopes) button.querySelector('span').textContent = counts[button.dataset.scope];
 
 let scope = 'all';
@@ -176,7 +186,7 @@ function show(key, navigate = false) {
   if (active) {
     const previous = cardByKey.get(active);
     previous.setAttribute('aria-expanded', 'false');
-    previous.querySelector('.open-label').textContent = '查看 ↓';
+    previous.querySelector('.open-label').textContent = '查看详情 ↓';
   }
   active = key;
   note.hidden = !key;
@@ -199,27 +209,29 @@ function show(key, navigate = false) {
       + '" alt="' + escapeHtml(item.alt) + '" width="' + item.width + '" height="' + item.height
       + '"></a><figcaption>' + escapeHtml(item.caption) + '</figcaption></figure>'
     : '';
-  let body;
-  if (item.steps) {
-    const checklist = item.steps.map(step => '<li>' + escapeHtml(step) + '</li>').join('');
-    body = '<div><dt>何时使用</dt><dd>' + escapeHtml(item.context)
-      + '</dd></div><div><dt>操作要点</dt><dd><ol>' + checklist
-      + '</ol></dd></div><div><dt>验收检查</dt><dd>' + escapeHtml(item.check) + '</dd></div>' + project;
-  } else {
-    body = '<div><dt>' + (item.readable ? '内容提要' : '目录简介') + '</dt><dd>' + escapeHtml(item.summary) + '</dd></div>';
-    if (item.topics.length) {
-      body += '<div><dt>原文小节</dt><dd>' + item.topics.map(escapeHtml).join(' · ') + '</dd></div>';
-    }
-    if (!item.readable) body += '<div><dt>来源状态</dt><dd>原站详情返回 404。</dd></div>';
-  }
+  const checklist = item.steps.map(step => '<li>' + escapeHtml(step) + '</li>').join('');
+  const body = '<div><dt>何时使用</dt><dd>' + escapeHtml(item.context)
+    + '</dd></div><div><dt>操作要点</dt><dd><ol>' + checklist
+    + '</ol></dd></div><div><dt>验收检查</dt><dd>' + escapeHtml(item.check) + '</dd></div>' + project;
+  const original = item.original;
+  const originalSection = original
+    ? '<details class="original-guide" data-document="original/' + escapeHtml(original.path) + '">'
+      + '<summary>阅读上游 Markdown</summary><p class="original-credit">'
+      + escapeHtml(original.repository + ' · ' + original.sourcePath + ' · ' + original.license)
+      + '</p><pre aria-label="上游 Markdown 正文" tabindex="0">正在读取 Markdown…</pre>'
+      + '<div class="actions"><a download href="original/' + escapeHtml(original.path) + '">下载上游 Markdown</a>'
+      + '<a download href="original/' + escapeHtml(original.licensePath) + '">下载许可</a></div></details>'
+    : '';
 
   note.innerHTML = '<div class="note-body' + (picture ? '' : ' no-media') + '"><div><p class="subtitle">'
     + escapeHtml(item.id) + ' · @' + escapeHtml(item.author) + '</p><h2 id="note-title" tabindex="-1">'
-    + escapeHtml(item.title) + '</h2><dl class="note-definition">' + body + '</dl>'
-    + '<div class="actions"><a href="' + skillForge + key + '">'
-    + (item.readable ? 'SkillForge 原文 ↗' : '原站地址（404） ↗') + '</a>'
+    + escapeHtml(item.title) + '</h2><p class="note-summary">' + escapeHtml(item.summary)
+    + '</p><dl class="note-definition">' + body + '</dl><p class="source-credit">'
+    + escapeHtml(item.basis || '依据 SkillForge 收录指南整理 · ' + key)
+    + '</p><div class="actions"><a download href="notes/' + key + '.md">下载中文 Markdown</a>'
     + (link ? '<a href="' + escapeHtml(link) + '">查看关联项目 ↗</a>' : '')
-    + '<button type="button" class="back-to-card">返回卡片 ↑</button></div></div>' + picture + '</div>';
+    + '<button type="button" class="back-to-card">返回卡片 ↑</button></div>'
+    + originalSection + '</div>' + picture + '</div>';
   placeNote();
   if (navigate) note.querySelector('h2').focus();
 }
@@ -232,7 +244,7 @@ function refresh() {
   visibleCards = cards.filter(card => {
     const key = card.dataset.key;
     const item = records[key];
-    return (scope === 'all' || item.steps)
+    return (scope === 'all' || item.featured)
       && (group === 'all' || item.category === group)
       && searchIndex[key].includes(needle);
   });
@@ -263,6 +275,20 @@ note.addEventListener('click', event => {
   if (!event.target.closest('.back-to-card')) return;
   cardByKey.get(active)?.focus();
 });
+note.addEventListener('toggle', async event => {
+  const detail = event.target;
+  if (!detail.matches('.original-guide') || !detail.open || detail.dataset.loaded) return;
+  const reader = detail.querySelector('pre');
+  try {
+    detail.dataset.loaded = 'true';
+    const response = await fetch(detail.dataset.document);
+    if (!response.ok) throw new Error('Markdown request failed');
+    reader.textContent = await response.text();
+  } catch {
+    delete detail.dataset.loaded;
+    reader.textContent = '暂时无法读取，仍可通过下方链接下载 Markdown。';
+  }
+}, true);
 function onSearch() {
   if (search.value.trim()) scope = 'all';
   refresh();
