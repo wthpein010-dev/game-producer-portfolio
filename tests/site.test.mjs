@@ -880,7 +880,7 @@ test('shared styles and scripts use content versions so cached assets cannot mix
   const {pages}=await site();
   const names=['legacy.css','site.css','app.js','reading.js'];
   const hash=createHash('sha256');
-  for(const name of names)hash.update(await readFile(join(root,'assets',name)));
+  for(const name of names)hash.update((await readFile(join(root,'assets',name),'utf8')).replace(/\r\n/g,'\n'));
   const expected=hash.digest('hex').slice(0,12);
   for(const current of pages)for(const name of names) {
     const asset=one(current.document,n=>['link','script'].includes(n.tag)&&new URL(n.attrs.href||n.attrs.src||'','https://site.invalid/').pathname.endsWith('/assets/'+name),name);

@@ -40,22 +40,24 @@ import {renderYujiangCoffeeEntry,renderYujiangCoffeeBody} from './yujiang-coffee
 import {renderFadingShadowsEntry,renderFadingShadowsBody,fadingShadowsSummary} from './fading-shadows.mjs';
 import {renderHubGameBody,hubGameSummary} from './hub-game-stories.mjs';
 export const escapeHtml = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const sharedAssetVersion = ['legacy.css','site.css','app.js','reading.js']
-  .reduce((hash,name)=>hash.update(readFileSync(new URL('../assets/'+name,import.meta.url))),createHash('sha256'))
-  .digest('hex').slice(0,12);
+// Hash the LF form Git serves, even when a Windows editor has saved CRLF.
+function assetVersion(files) {
+  const hash = createHash('sha256');
+  for (const file of files) {
+    hash.update(readFileSync(new URL('../'+file,import.meta.url),'utf8').replace(/\r\n/g,'\n'));
+  }
+  return hash.digest('hex').slice(0,12);
+}
+const sharedAssetVersion = assetVersion(['assets/legacy.css','assets/site.css','assets/app.js','assets/reading.js']);
 export function renderIdiomSummary() {
   return shell({title:'成语小秀才 · 设计资料摘要',description:'成语小秀才的成长循环、填字规则、每日挑战与界面交互资料。',base:'../../../',page:'document',attrs:'data-company="haoteng"',body:`<main id="main" class="detail-main wrap"><nav class="breadcrumbs" aria-label="面包屑"><a href="../">返回成语小秀才项目</a><span aria-hidden="true">/</span><a href="../../../experience/haoteng/">豪腾嘉科经历</a></nav><header class="detail-hero"><p class="eyebrow">PROJECT JOURNAL / 设计资料摘要</p><h1>成语小秀才<span class="title-dot">.</span></h1><p class="detail-lede">从项目文档与界面资源阅读系统规则、玩法判定和交互路径。</p></header>${renderIdiomDesign(escapeHtml,'../../../')}</main>`});
 }
 const e = escapeHtml;
 const tokenGameStyles = 'assets/token-game/portfolio.css';
-const finderVersion = ['site-finder.js','site-finder.css']
-  .reduce((hash,name)=>hash.update(readFileSync(new URL('../assets/'+name,import.meta.url))),createHash('sha256'))
-  .digest('hex').slice(0,12);
+const finderVersion = assetVersion(['assets/site-finder.js','assets/site-finder.css']);
 const homeStyles = 'assets/home.css';
 const homeScripts = ['assets/home-motion.js','assets/home-search.js','assets/portfolio-media.js'];
-const homeAssetVersion = [homeStyles,'assets/portfolio-media.css',...homeScripts]
-  .reduce((hash,name)=>hash.update(readFileSync(new URL('../'+name,import.meta.url))),createHash('sha256'))
-  .digest('hex').slice(0,12);
+const homeAssetVersion = assetVersion([homeStyles,'assets/portfolio-media.css',...homeScripts]);
 export function renderZuoyaoSummary() {
   return shell({title:'作妖计 · 设计资料摘要',description:'署名魔罩、魔宠成长与阵容交互设计资料。',base:'../../../',page:'document',attrs:'data-company="muyou"',body:`<main id="main" class="detail-main wrap"><nav class="breadcrumbs" aria-label="面包屑"><a href="../">返回作妖计项目</a><span aria-hidden="true">/</span><a href="../../../experience/muyou/">牧游科技经历</a></nav><header class="detail-hero"><p class="eyebrow">AUTHORED DESIGN / 策划资料摘要</p><h1>作妖计<span class="title-dot">.</span></h1><p class="detail-lede">成长规则、战斗作用与界面交付。</p></header>${renderZuoyaoDesign(e,'../../../')}</main>`});
 }
