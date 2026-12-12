@@ -87,7 +87,7 @@ const companyCovers = {
 };
 
 export function shareTags(title, description, body, escape, page, attrs = '') {
-  const root = (process.env.PORTFOLIO_PUBLIC_URL || 'https://wthpein.cn/').replace(/\/?$/,'/');
+  const root = (process.env.PORTFOLIO_PUBLIC_URL || 'https://wthpein010-dev.github.io/game-producer-portfolio/').replace(/\/?$/,'/');
   const cover = [...body.matchAll(/<img\b[^>]*?\bsrc="(?:\.\.\/)*(assets\/[^"]+\.(?:webp|png|jpe?g))"/gi)]
     .find(m=>!/(?:qrcode|qr-code|wechat-code|avatar|icon)/i.test(m[1]))?.[1];
   const company = attrs.match(/data-company="([^"]+)"/)?.[1];

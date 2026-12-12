@@ -13,7 +13,14 @@ test('Token game links from Personal Projects and returns to the same entry', as
   assert.match(section, /href="projects\/token-game\/"/u);
   const entry = /<article[^>]+id="token-game"[\s\S]*?<\/article>/u.exec(home)?.[0];
   assert.ok(entry);
-  assert.match(entry, /src="assets\/token-game\/main-menu\.webp" width="1600" height="900"/u);
+  const cover = entry.match(/<img\b[^>]*>/u)?.[0];
+  assert.ok(cover);
+  assert.match(cover, /width="1600" height="900"/u);
+  assert.match(cover, /data-original-src="assets\/token-game\/main-menu\.webp"/u);
+  assert.match(cover, /srcset="[^"]*assets\/token-game\/main-menu\.webp 1600w"/u);
+  const preview = cover.match(/\ssrc="([^"]+)"/u)?.[1];
+  assert.match(preview, /^assets\/portfolio-media\/token-[a-f0-9]+-\d+\.webp$/u);
+  assert.ok((await read(preview)).length < (await read('assets/token-game/main-menu.webp')).length);
   assert.match(entry, /href="assets\/token-game\/main-menu\.webp"/u);
   assert.match(detail, /src="\.\.\/\.\.\/assets\/token-game\/workbench\.webp"/u);
   assert.match(detail, /href="\.\.\/\.\.\/index\.html#token-game"/u);

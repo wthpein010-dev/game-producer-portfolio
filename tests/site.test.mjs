@@ -1523,7 +1523,7 @@ test('share cards use real portfolio files and the employer covers are distinct'
   for (const doc of pages) {
     const link = cover(doc);
     assert.ok(link,doc.path);
-    assert.equal(new URL(link).origin,new URL(process.env.PORTFOLIO_PUBLIC_URL || 'https://wthpein.cn/').origin,doc.path);
+    assert.equal(new URL(link).origin,new URL(process.env.PORTFOLIO_PUBLIC_URL || 'https://wthpein010-dev.github.io/game-producer-portfolio/').origin,doc.path);
     const path = decodeURIComponent(new URL(link).pathname);
     assert.ok(path.includes('/assets/'),doc.path);
     assert.ok((await stat(join(root,path.slice(path.indexOf('/assets/')+1)))).size > 0,doc.path);
