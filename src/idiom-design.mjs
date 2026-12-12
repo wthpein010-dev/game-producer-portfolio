@@ -33,7 +33,7 @@ export function renderIdiomCompanyEntry() {
 export function renderIdiomDesign(e,base='../../') {
   return `<section class="idiom-design" id="idiom-design" aria-labelledby="idiom-design-title">
     <div class="section-head"><div><p class="eyebrow">DESIGN EVIDENCE / 项目资料</p><h2 id="idiom-design-title">成语项目设计资料<span class="title-dot">.</span></h2></div><p>系统规则、玩法状态与界面流程。</p></div>
-    <p class="idiom-boundary">任职与项目参与依据本人已确认履历。以下为项目文档摘要和界面参考，文档元数据不能单独证明具体作者；不将全部方案归为个人独立完成。美术执行由团队相应岗位承担。方案图不代表所有功能最终上线，图中的示例排名、奖励与时间不作为经营成果。</p>
+    <p class="idiom-boundary">历史方案图不代表全部功能最终上线，美术执行由团队相应岗位承担。</p>
     <nav class="idiom-jumps" aria-label="设计资料分类"><a href="#idiom-systems">系统策划</a><a href="#idiom-gameplay">玩法设计</a><a href="#idiom-interaction">UI/UE 交互</a><a href="#idiom-assets">界面资源</a><a href="#idiom-events">玩法与活动</a></nav>
     <section class="idiom-chapter" id="idiom-systems" aria-labelledby="idiom-systems-title"><p class="eyebrow">SYSTEM DESIGN</p><h2 id="idiom-systems-title">系统策划</h2><p class="idiom-chapter-lead">不只列出功能，还要说明进度如何记录、状态如何转换，以及失败或中断后怎样继续。</p>
       ${evidence({id:'idiom-growth',title:'答题与成长循环',file:'growth-flow.png',problem:'如何让短关卡的完成形成可感知的成长，并保持入口、体力和进度逻辑一致？',decisions:['将关卡区分为已完成、未完成和未解锁；已经解锁的未完成关卡保留填字状态，再次进入不重复扣除解锁消耗。','通关后判断成长事件，在返回入口显示红点；回到主界面后点亮升级按钮，并显示距离下一次成长的目标。','多个成长事件按顺序处理；升级动画被切换界面或退出打断时，下次直接展示升级后的资源。'],output:'《养成玩法系统设计》包含关卡状态、进入条件、成长事件顺序、红点规则，以及界面和动画需求。示意图是方案参考，不是实际成绩报告。'},e,base)}
@@ -48,6 +48,6 @@ export function renderIdiomDesign(e,base='../../') {
     </section>
     <section class="idiom-chapter" id="idiom-assets" aria-labelledby="idiom-assets-title"><p class="eyebrow">INTERFACE REFERENCES</p><h2 id="idiom-assets-title">界面与美术资源</h2><p class="idiom-chapter-lead">主界面承载成长目标和功能入口，释义界面组织标题、拼音、解释与出处。两张图用于对照信息层级，不用于认定个人美术制作。</p><div class="idiom-assets-grid">${reference('home-reference.png','主界面参考',e,base)}${reference('definition-ui.png','释义界面资源',e,base)}</div></section>
     ${renderIdiomEvents(e,base)}
-    <details class="idiom-document-index"><summary>资料来源与公开范围</summary><ul><li>系统：养成玩法系统设计、每日挑战系统设计。</li><li>玩法：填字核心玩法文档说明。</li><li>交互：适配答题界面字块布局、新手引导说明、成语生词本设计。</li><li>活动：App每日断案玩法说明、七夕活动策划案、清明节活动说明、App龙舟赛玩法说明。</li><li>资源：上述文档的精选嵌入图片，以及项目 UI 释义界面资源。</li></ul><p>本文展示经筛选的图文与重新整理的规则摘要，不提供完整内部文档、配置表、统计报表或第三方素材库。历史方案中的目标不作为已达成指标，迭代设想不等于最终上线内容。</p></details>
+    <details class="idiom-document-index"><summary>资料来源与公开范围</summary><p>项目文档中的修改记录不能单独证明每份方案的作者。图中排名、奖励和时间为设计示例。</p><ul><li>系统：养成玩法系统设计、每日挑战系统设计。</li><li>玩法：填字核心玩法文档说明。</li><li>交互：适配答题界面字块布局、新手引导说明、成语生词本设计。</li><li>活动：App每日断案玩法说明、七夕活动策划案、清明节活动说明、App龙舟赛玩法说明。</li><li>资源：上述文档的精选嵌入图片，以及项目 UI 释义界面资源。</li></ul><p>本文展示经筛选的图文与重新整理的规则摘要，不提供完整内部文档、配置表、统计报表或第三方素材库。历史方案中的目标不作为已达成指标，迭代设想不等于最终上线内容。</p></details>
   </section>`;
 }

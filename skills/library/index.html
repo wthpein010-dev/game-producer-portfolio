@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="吴天昊的游戏开发 Skill 积累，收录玩法设计、试玩、界面、引擎及美术资产的学习笔记。"><link rel="icon" href="../../assets/app-mark.svg" type="image/svg+xml"><title>Skill 积累 · 吴天昊</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Skill 积累 · 吴天昊">
+<meta property="og:description" content="游戏设计、引擎开发与美术制作笔记，配合项目实例和可下载的 Markdown。">
+<meta property="og:image" content="https://wthpein.cn/skills/library/media/crisis.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/site-finder.css">
+<script src="../../assets/site-finder.js" defer></script>
 <style>
 :root{color-scheme:light;--paper:#e9f0f6;--surface:#f8fbfe;--surface-soft:#dbe7ef;--ink:#153b45;--muted:#4b6570;--line:#b8cbd5;--plum:#174b55;--plum-soft:#ddecee;--accent:#c04926;--accent-soft:#ffdfbf;--accent-ink:#803c16;--radius:14px;--page-gutter:clamp(18px,4vw,64px);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
@@ -20,6 +27,7 @@ h1,h2,h3,h4{line-height:1.35}
 .brand{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:700}
 .brand span{color:var(--accent-soft);background:var(--plum);width:38px;height:38px;border-radius:8px;display:grid;place-items:center;font-size:22px}
 .demo-header .brand{text-decoration:none}
+.demo-header nav{display:flex;align-items:center;gap:clamp(8px,2vw,18px)}
 .skill-library{padding-block:35px 45px;scroll-margin-top:22px}
 .skill-library h1{font-size:clamp(31px,4.2vw,49px);letter-spacing:.015em}
 .intro{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:22px}
@@ -71,14 +79,55 @@ h1,h2,h3,h4{line-height:1.35}
 .project-example{border-top:1px solid var(--line);padding-top:8px}
 .project-example strong{font-size:13px;color:var(--ink)}
 .note-figure{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#e9f0f6}
-.note-figure img{display:block;width:100%;height:auto;max-height:220px;object-fit:contain}
+.note-figure img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain}
 .note-figure figcaption{background:var(--surface);padding:7px 10px;color:var(--muted);font-size:12px}
 .actions{display:flex;gap:10px 19px;flex-wrap:wrap;margin-top:12px}
 .actions a,.actions button{font-size:14px;font-weight:650;color:var(--plum);text-decoration:none}
 .actions button{border:0;background:transparent;padding:0}
 .actions :is(a,button):hover{text-decoration:underline}
 .coverage{margin-top:15px;color:var(--muted);font-size:12px}
-.empty{color:var(--muted);padding:24px 0}
+.empty{color:var(--muted);text-align:center;padding:32px 0}
+.empty button,.related button{background:none;border:0;color:var(--plum);text-decoration:underline;text-underline-offset:4px;padding:5px 0;min-height:38px}
+.card-summary,.card-meta{overflow-wrap:anywhere}
+.card-foot .has-project{color:var(--accent-ink);font-weight:600}
+.card-meta .star{color:var(--accent);margin-right:5px;font-size:15px;line-height:1}
+.personal-hint{margin:0 0 14px;font-size:13px;color:var(--muted)}
+.note{scroll-margin-top:12px}
+.note-tools,.note-actions,.related{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+.note-tools{scroll-margin-top:32px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:15px}
+.note-tools button,.note-actions button,.note-actions a{font-size:13px;font-weight:650;color:var(--plum);padding:6px 10px;min-height:38px;background:var(--surface);border:1px solid var(--line);border-radius:7px;text-decoration:none;display:inline-flex;align-items:center}
+.note-tools button:hover,.note-actions button:hover,.note-actions a:hover{background:var(--plum-soft)}
+.note-tools button[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:white}
+.note-tools .back-to-card{margin-inline-start:auto;background:none;border-color:transparent}
+.note-actions{gap:7px;margin:14px 0 2px}
+.note-actions .primary{background:var(--plum);border-color:var(--plum);color:white}
+.note-actions .primary:hover{background:var(--ink)}
+.copy-status{font-size:13px;color:var(--plum)}
+.copy-status:not(:empty){margin-bottom:12px}
+.copy-fallback{width:100%;font:inherit;font-size:14px;color:var(--ink);margin-bottom:10px}
+.project-example dd strong{display:block;margin:0 0 4px}
+.project-disclosure{color:var(--muted);font-size:12px;margin-top:8px}
+.related{margin-top:17px;border-top:1px solid var(--line);padding-top:10px;font-size:14px;column-gap:18px}
+.related button{text-align:left;overflow-wrap:anywhere}
+.jump-filters{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));border-radius:8px;background:var(--plum);box-shadow:0 3px 12px #153b4526;color:white;font-size:13px;padding:10px 14px;text-decoration:none;z-index:3}
+@media(max-width:570px){
+  .demo-header,.demo-header nav{gap:8px}
+  .demo-header .brand{gap:6px}
+  .scope button{padding:7px 10px;min-height:40px}
+  .search input{font-size:16px}
+  .note-tools{gap:5px}
+  .note-tools button,.note-actions *{min-height:42px}
+  .note-tools button{padding-inline:7px}
+  .note-tools .back-to-card{padding-inline:1px}
+  .related{align-items:start;flex-direction:column;gap:1px;padding-right:45px}
+  .note-body{gap:14px}
+  .note-definition .project-example{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:360px){
+  .demo-header .brand span{display:none}
+  .note-tools button{font-size:12px}
+  .scope button{padding-inline:7px;font-size:12px}
+}
 @media(prefers-reduced-motion:no-preference){
   .skill-card,.filter{transition:background-color .16s,border-color .16s,transform .16s}
   .skill-card:hover{transform:translateY(-2px)}
@@ -91,19 +140,22 @@ h1,h2,h3,h4{line-height:1.35}
 </style>
 </head>
 <body>
-<header class="demo-header wrap"><a class="brand" href="../../index.html#skill-library"><span aria-hidden="true">↗</span>吴天昊</a><a class="source-library" href="../../index.html#skill-library">返回简历</a></header>
+<header class="demo-header wrap"><a class="brand" href="../../index.html#skill-library"><span aria-hidden="true">↗</span>吴天昊</a><nav aria-label="简历导航"><button class="site-find-open" type="button" hidden>全站搜索</button><a class="source-library" href="../../index.html#skill-library">返回简历</a></nav></header>
 <main>
 <section class="skill-library wrap" id="skill-library" aria-labelledby="skill-library-title">
   <header class="intro">
     <div>
       <h1 id="skill-library-title">Skill 积累</h1>
-      <p>点击卡片阅读操作步骤和验收要点，也可以下载 Markdown 笔记。</p>
+      <p>从玩法设计到开发验收，结合项目案例阅读、收藏或下载 Markdown 笔记。</p>
     </div>
     <span class="source-credit">目录来源 · SkillForge</span>
   </header>
   <div class="scope" role="group" aria-label="收录范围">
-    <button type="button" data-scope="curated" aria-pressed="false">重点笔记 <span></span></button>
     <button type="button" data-scope="all" aria-pressed="true">全部条目 <span></span></button>
+    <button type="button" data-scope="curated" aria-pressed="false">重点笔记 <span></span></button>
+    <button type="button" data-scope="projects" aria-pressed="false">项目案例 <span></span></button>
+    <button type="button" data-scope="saved" aria-pressed="false">我的收藏 <span></span></button>
+    <button type="button" data-scope="recent" aria-pressed="false">最近阅读 <span></span></button>
   </div>
   <div class="toolbar">
     <div class="filters" role="group" aria-label="Skill 分类">
@@ -119,185 +171,17 @@ h1,h2,h3,h4{line-height:1.35}
     <p id="skill-count" class="match-count" role="status"></p>
   </div>
 
+  <p class="personal-hint" hidden>收藏和最近阅读只保存在当前浏览器中。</p>
   <div class="skill-grid"></div>
-  <p class="empty" id="skill-empty" hidden>没有找到相关记录。试试 Skill 名或项目名。</p>
-  <section id="skill-note" class="note" aria-labelledby="note-title" hidden></section>
-  <p class="coverage">整理日期 2026-12-11 · 中文笔记附原条目和作者。有明确转载许可的条目同时提供上游 Markdown 和许可。</p>
+  <div class="empty" id="skill-empty" hidden><p></p><button type="button">查看全部笔记</button></div>
+  <section id="skill-note" class="note" aria-label="Skill 详情" hidden></section>
+  <p class="coverage">中文笔记附原条目和作者。有明确转载许可的条目同时提供上游 Markdown 和许可。</p>
 </section>
+<a href="#skill-library" class="jump-filters" hidden>筛选 ↑</a>
 </main>
 <script src="skillforge-records.js"></script>
 <script src="skillforge-directory.js"></script>
 <script src="skillforge-details.js"></script>
-<script>
-const portfolio = '../../';
-for (const existing of Object.values(existingRecords)) {
-  const entry = directoryRecords[existing.source];
-  directoryRecords[existing.source] = {
-    ...entry, ...existing, category: entry.category, id: entry.id, author: entry.author
-  };
-}
-const records = directoryRecords;
-for (const [key, item] of Object.entries(records)) {
-  item.featured = Boolean(item.steps);
-  Object.assign(item, guideDetails[key]);
-}
-const escapeHtml = value => String(value).replace(/[&<>"']/g, character =>
-  ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[character]));
-const grid = document.querySelector('.skill-grid');
-grid.innerHTML = Object.entries(records).map(([key, item]) =>
-  '<button class="skill-card" type="button" data-key="' + key + '" aria-controls="skill-note" aria-expanded="false">'
-  + '<span class="card-meta"><code>' + escapeHtml(item.id) + '</code><span>@' + escapeHtml(item.author) + '</span></span>'
-  + '<strong>' + escapeHtml(item.title) + '</strong><span class="card-summary">' + escapeHtml(item.summary) + '</span>'
-  + '<span class="card-foot"><small>' + (item.original ? '笔记与原始 Markdown' : '中文笔记')
-  + '</small><span class="open-label">查看详情 ↓</span></span></button>'
-).join('');
-const cards = [...grid.querySelectorAll('.skill-card')];
-const cardByKey = new Map(cards.map(card => [card.dataset.key, card]));
-const filters = [...document.querySelectorAll('.filter')];
-const scopes = [...document.querySelectorAll('[data-scope]')];
-const note = document.querySelector('#skill-note');
-grid.append(note);
-const status = document.querySelector('#skill-count');
-const empty = document.querySelector('#skill-empty');
-const search = document.querySelector('#skill-search');
-const clear = document.querySelector('#skill-clear');
-const norm = value => value.normalize('NFKC').toLowerCase();
-const searchIndex = Object.fromEntries(Object.entries(records).map(([key, item]) =>
-  [key, norm([key, item.id, item.author, item.title, item.summary, item.context,
-    ...(item.steps ?? []), ...item.topics, item.check, item.project, item.example].join(' '))]
-));
-const counts = {all: cards.length, curated: Object.values(records).filter(item => item.featured).length};
-for (const button of scopes) button.querySelector('span').textContent = counts[button.dataset.scope];
-
-let scope = 'all';
-let group = 'all';
-let active = null;
-let visibleCards = [];
-
-function placeNote() {
-  if (!active) return;
-  const activeIndex = visibleCards.indexOf(cardByKey.get(active));
-  const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
-  const rowEnd = Math.min((Math.floor(activeIndex / columns) + 1) * columns, visibleCards.length) - 1;
-  if (note.previousElementSibling !== visibleCards[rowEnd]) visibleCards[rowEnd].after(note);
-}
-
-function show(key, navigate = false) {
-  if (active) {
-    const previous = cardByKey.get(active);
-    previous.setAttribute('aria-expanded', 'false');
-    previous.querySelector('.open-label').textContent = '查看详情 ↓';
-  }
-  active = key;
-  note.hidden = !key;
-  if (!key) {
-    note.replaceChildren();
-    return;
-  }
-
-  const item = records[key];
-  const selected = cardByKey.get(key);
-  selected.setAttribute('aria-expanded', 'true');
-  selected.querySelector('.open-label').textContent = '收起 ↑';
-  const link = item.path ? portfolio + item.path : '';
-  const project = item.project
-    ? '<div class="project-example"><dt>项目对照</dt><dd><strong>' + escapeHtml(item.project)
-      + '</strong> ' + escapeHtml(item.example) + '</dd></div>'
-    : '';
-  const picture = item.image
-    ? '<figure class="note-figure"><a href="' + escapeHtml(link) + '"><img src="media/' + escapeHtml(item.image)
-      + '" alt="' + escapeHtml(item.alt) + '" width="' + item.width + '" height="' + item.height
-      + '"></a><figcaption>' + escapeHtml(item.caption) + '</figcaption></figure>'
-    : '';
-  const checklist = item.steps.map(step => '<li>' + escapeHtml(step) + '</li>').join('');
-  const body = '<div><dt>何时使用</dt><dd>' + escapeHtml(item.context)
-    + '</dd></div><div><dt>操作要点</dt><dd><ol>' + checklist
-    + '</ol></dd></div><div><dt>验收检查</dt><dd>' + escapeHtml(item.check) + '</dd></div>' + project;
-  const original = item.original;
-  const originalSection = original
-    ? '<details class="original-guide" data-document="original/' + escapeHtml(original.path) + '">'
-      + '<summary>阅读上游 Markdown</summary><p class="original-credit">'
-      + escapeHtml(original.repository + ' · ' + original.sourcePath + ' · ' + original.license)
-      + '</p><pre aria-label="上游 Markdown 正文" tabindex="0">正在读取 Markdown…</pre>'
-      + '<div class="actions"><a download href="original/' + escapeHtml(original.path) + '">下载上游 Markdown</a>'
-      + '<a download href="original/' + escapeHtml(original.licensePath) + '">下载许可</a></div></details>'
-    : '';
-
-  note.innerHTML = '<div class="note-body' + (picture ? '' : ' no-media') + '"><div><p class="subtitle">'
-    + escapeHtml(item.id) + ' · @' + escapeHtml(item.author) + '</p><h2 id="note-title" tabindex="-1">'
-    + escapeHtml(item.title) + '</h2><p class="note-summary">' + escapeHtml(item.summary)
-    + '</p><dl class="note-definition">' + body + '</dl><p class="source-credit">'
-    + escapeHtml(item.basis || '依据 SkillForge 收录指南整理 · ' + key)
-    + '</p><div class="actions"><a download href="notes/' + key + '.md">下载中文 Markdown</a>'
-    + (link ? '<a href="' + escapeHtml(link) + '">查看关联项目 ↗</a>' : '')
-    + '<button type="button" class="back-to-card">返回卡片 ↑</button></div>'
-    + originalSection + '</div>' + picture + '</div>';
-  placeNote();
-  if (navigate) note.querySelector('h2').focus();
-}
-
-function refresh() {
-  const needle = norm(search.value.trim());
-  for (const button of scopes) button.setAttribute('aria-pressed', String(button.dataset.scope === scope));
-  for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.group === group));
-
-  visibleCards = cards.filter(card => {
-    const key = card.dataset.key;
-    const item = records[key];
-    return (scope === 'all' || item.featured)
-      && (group === 'all' || item.category === group)
-      && searchIndex[key].includes(needle);
-  });
-  const visible = new Set(visibleCards);
-  for (const card of cards) card.hidden = !visible.has(card);
-  status.textContent = visibleCards.length + ' 条记录';
-  empty.hidden = visibleCards.length > 0;
-  clear.hidden = !search.value;
-  if (active && !visible.has(cardByKey.get(active))) show(null);
-  else placeNote();
-}
-
-for (const filter of filters) filter.addEventListener('click', () => {
-  if (group === filter.dataset.group) return;
-  group = filter.dataset.group;
-  refresh();
-});
-for (const button of scopes) button.addEventListener('click', () => {
-  if (scope === button.dataset.scope) return;
-  scope = button.dataset.scope;
-  refresh();
-});
-for (const card of cards) card.addEventListener('click', () => {
-  const key = card.dataset.key;
-  show(active === key ? null : key, active !== key);
-});
-note.addEventListener('click', event => {
-  if (!event.target.closest('.back-to-card')) return;
-  cardByKey.get(active)?.focus();
-});
-note.addEventListener('toggle', async event => {
-  const detail = event.target;
-  if (!detail.matches('.original-guide') || !detail.open || detail.dataset.loaded) return;
-  const reader = detail.querySelector('pre');
-  try {
-    detail.dataset.loaded = 'true';
-    const response = await fetch(detail.dataset.document);
-    if (!response.ok) throw new Error('Markdown request failed');
-    reader.textContent = await response.text();
-  } catch {
-    delete detail.dataset.loaded;
-    reader.textContent = '暂时无法读取，仍可通过下方链接下载 Markdown。';
-  }
-}, true);
-function onSearch() {
-  if (search.value.trim()) scope = 'all';
-  refresh();
-}
-search.addEventListener('input', event => { if (!event.isComposing) onSearch(); });
-search.addEventListener('compositionend', onSearch);
-clear.addEventListener('click', () => { search.value = ''; onSearch(); search.focus(); });
-window.addEventListener('resize', placeNote);
-refresh();
-</script>
+<script src="library.js"></script>
 </body>
 </html>

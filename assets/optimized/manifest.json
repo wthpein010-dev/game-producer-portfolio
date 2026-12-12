@@ -7263,6 +7263,492 @@
           "bytes": 50700
         }
       ]
+    },
+    "assets/silk-seven/menu.webp": {
+      "sourceSha256": "703bd0cfe608316a796e16b9b266ba531ba62ec8c3351e73024a867f4c1e3c36",
+      "width": 1366,
+      "height": 768,
+      "bytes": 1097656,
+      "variants": [
+        {
+          "src": "assets/optimized/silk-seven/menu.webp-703bd0cfe608316a-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 41976
+        },
+        {
+          "src": "assets/optimized/silk-seven/menu.webp-703bd0cfe608316a-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 127826
+        }
+      ]
+    },
+    "assets/silk-seven/banquet.webp": {
+      "sourceSha256": "380cf23a93717d6d6a36e3017132cb6a8bb39b3b3235c3d923c5326bd882074a",
+      "width": 1366,
+      "height": 768,
+      "bytes": 1034502,
+      "variants": [
+        {
+          "src": "assets/optimized/silk-seven/banquet.webp-380cf23a93717d6d-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 40186
+        },
+        {
+          "src": "assets/optimized/silk-seven/banquet.webp-380cf23a93717d6d-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 110560
+        }
+      ]
+    },
+    "assets/silk-seven/board.webp": {
+      "sourceSha256": "4e82198da978a234db749885b914e6fb7d43f70afabb0a975d23769f598b689f",
+      "width": 1366,
+      "height": 768,
+      "bytes": 1256032,
+      "variants": [
+        {
+          "src": "assets/optimized/silk-seven/board.webp-4e82198da978a234-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 56192
+        },
+        {
+          "src": "assets/optimized/silk-seven/board.webp-4e82198da978a234-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 173778
+        }
+      ]
+    },
+    "assets/silk-seven/delivery.webp": {
+      "sourceSha256": "a795cce1c59b62988d663390dec03dec17d4b4ddf0233ffb3423eb67511a42f8",
+      "width": 1366,
+      "height": 768,
+      "bytes": 1188348,
+      "variants": [
+        {
+          "src": "assets/optimized/silk-seven/delivery.webp-a795cce1c59b6298-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 53596
+        },
+        {
+          "src": "assets/optimized/silk-seven/delivery.webp-a795cce1c59b6298-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 166850
+        }
+      ]
+    },
+    "assets/silk-seven/dock.webp": {
+      "sourceSha256": "0631108e7fc5b0ba8ad0eff704b2e6102a647995020b517a6759d57350d4e065",
+      "width": 1366,
+      "height": 768,
+      "bytes": 1031550,
+      "variants": [
+        {
+          "src": "assets/optimized/silk-seven/dock.webp-0631108e7fc5b0ba-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 46516
+        },
+        {
+          "src": "assets/optimized/silk-seven/dock.webp-0631108e7fc5b0ba-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 148562
+        }
+      ]
+    },
+    "assets/silk-seven/tickets.webp": {
+      "sourceSha256": "95634a470f342f23252fb1d4fc5a34188fa4ca214418ce6272c939faf6617eaa",
+      "width": 1366,
+      "height": 768,
+      "bytes": 652074,
+      "variants": [
+        {
+          "src": "assets/optimized/silk-seven/tickets.webp-95634a470f342f23-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 25544
+        },
+        {
+          "src": "assets/optimized/silk-seven/tickets.webp-95634a470f342f23-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 76154
+        }
+      ]
+    },
+    "assets/silk-seven/matched.webp": {
+      "sourceSha256": "ae635e13bd40f30c9f45f31f7529a52f0730ec02b875345535e7d1c32ab06ccd",
+      "width": 1366,
+      "height": 768,
+      "bytes": 613642,
+      "variants": [
+        {
+          "src": "assets/optimized/silk-seven/matched.webp-ae635e13bd40f30c-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 21556
+        },
+        {
+          "src": "assets/optimized/silk-seven/matched.webp-ae635e13bd40f30c-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 61528
+        }
+      ]
+    },
+    "assets/silk-seven/verdict.webp": {
+      "sourceSha256": "e5c4311647bcdfb3b136c86594b9f852894b1ae3bc3b4498c1c1fd4455261989",
+      "width": 1366,
+      "height": 768,
+      "bytes": 1121670,
+      "variants": [
+        {
+          "src": "assets/optimized/silk-seven/verdict.webp-e5c4311647bcdfb3-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 40040
+        },
+        {
+          "src": "assets/optimized/silk-seven/verdict.webp-e5c4311647bcdfb3-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 117224
+        }
+      ]
+    },
+    "assets/silk-seven/routes.webp": {
+      "sourceSha256": "df43512edf23c52bc8d29dccd109f08a50786350f26837f80baf938c0905d784",
+      "width": 1366,
+      "height": 768,
+      "bytes": 749154,
+      "variants": [
+        {
+          "src": "assets/optimized/silk-seven/routes.webp-df43512edf23c52b-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 19654
+        },
+        {
+          "src": "assets/optimized/silk-seven/routes.webp-df43512edf23c52b-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 60656
+        }
+      ]
+    },
+    "assets/silk-seven/cast.webp": {
+      "sourceSha256": "e550d3b4138b97b90ccef0a77eb0177398e5ab29615a60682d17e9d14489389c",
+      "width": 1366,
+      "height": 768,
+      "bytes": 403724,
+      "variants": [
+        {
+          "src": "assets/optimized/silk-seven/cast.webp-e550d3b4138b97b9-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 21050
+        },
+        {
+          "src": "assets/optimized/silk-seven/cast.webp-e550d3b4138b97b9-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 60614
+        }
+      ]
+    },
+    "assets/silk-seven/chapters.webp": {
+      "sourceSha256": "49ff046a3c86d78ad03384c5b4ab1a52dac55ffd24b402bbfd39da0e9d034945",
+      "width": 1366,
+      "height": 768,
+      "bytes": 1159168,
+      "variants": [
+        {
+          "src": "assets/optimized/silk-seven/chapters.webp-49ff046a3c86d78a-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 44086
+        },
+        {
+          "src": "assets/optimized/silk-seven/chapters.webp-49ff046a3c86d78a-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 148338
+        }
+      ]
+    },
+    "assets/before-sign-off/light.webp": {
+      "sourceSha256": "76c4b2378e3360f9a9720a0412a28e956eb3f549a9c041d34c402bf50cbc455f",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 1733470,
+      "variants": [
+        {
+          "src": "assets/optimized/before-sign-off/light.webp-76c4b2378e3360f9-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 31602
+        },
+        {
+          "src": "assets/optimized/before-sign-off/light.webp-76c4b2378e3360f9-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 73668
+        }
+      ]
+    },
+    "assets/silk-seven/cover.webp": {
+      "sourceSha256": "b119c02b8381c18b00b3031339f164709fa3c6dd2fe4e0ccab4d7a7a78b6c740",
+      "width": 1280,
+      "height": 720,
+      "bytes": 980324,
+      "variants": [
+        {
+          "src": "assets/optimized/silk-seven/cover.webp-b119c02b8381c18b-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 41966
+        },
+        {
+          "src": "assets/optimized/silk-seven/cover.webp-b119c02b8381c18b-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 128124
+        }
+      ]
+    },
+    "assets/night-shift-driver/menu.webp": {
+      "sourceSha256": "f6c2d4f5203c6eee98656d92aa04d7c2c4f09f4fdbb9416c3bbe673e53285a4b",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1858870,
+      "variants": [
+        {
+          "src": "assets/optimized/night-shift-driver/menu.webp-f6c2d4f5203c6eee-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 48594
+        },
+        {
+          "src": "assets/optimized/night-shift-driver/menu.webp-f6c2d4f5203c6eee-800.webp",
+          "width": 800,
+          "height": 450,
+          "bytes": 110446
+        },
+        {
+          "src": "assets/optimized/night-shift-driver/menu.webp-f6c2d4f5203c6eee-1200.webp",
+          "width": 1200,
+          "height": 675,
+          "bytes": 196928
+        }
+      ]
+    },
+    "assets/night-shift-driver/handover.webp": {
+      "sourceSha256": "5655fa69e9788964be4e7f0d30ee5a03f28f443bbb7b5b8e00e8b68247394467",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1418438,
+      "variants": [
+        {
+          "src": "assets/optimized/night-shift-driver/handover.webp-5655fa69e9788964-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 38666
+        },
+        {
+          "src": "assets/optimized/night-shift-driver/handover.webp-5655fa69e9788964-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 99816
+        }
+      ]
+    },
+    "assets/night-shift-driver/receipt-choice.webp": {
+      "sourceSha256": "e5a57fba265a3945d00159e6648dbfd1d9e2dac7e3040e88e6db955a2676aec9",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1414098,
+      "variants": [
+        {
+          "src": "assets/optimized/night-shift-driver/receipt-choice.webp-e5a57fba265a3945-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 39830
+        },
+        {
+          "src": "assets/optimized/night-shift-driver/receipt-choice.webp-e5a57fba265a3945-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 102452
+        }
+      ]
+    },
+    "assets/night-shift-driver/receipt-clue.webp": {
+      "sourceSha256": "85e8fff3036f742aa8a6fd2c40174a53942f5e586a2c4273411ba2e34c710a30",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 531220,
+      "variants": [
+        {
+          "src": "assets/optimized/night-shift-driver/receipt-clue.webp-85e8fff3036f742a-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 10626
+        },
+        {
+          "src": "assets/optimized/night-shift-driver/receipt-clue.webp-85e8fff3036f742a-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 31524
+        }
+      ]
+    },
+    "assets/night-shift-driver/tool-ending.webp": {
+      "sourceSha256": "bf96467ba93228a52699b543195dd610d657671553dc578f70437281cb0fff81",
+      "width": 1280,
+      "height": 720,
+      "bytes": 298600,
+      "variants": [
+        {
+          "src": "assets/optimized/night-shift-driver/tool-ending.webp-bf96467ba93228a5-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 8396
+        },
+        {
+          "src": "assets/optimized/night-shift-driver/tool-ending.webp-bf96467ba93228a5-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 22860
+        }
+      ]
+    },
+    "assets/night-shift-driver/chapter-route.webp": {
+      "sourceSha256": "1129c9b4ddc39d397ffd5e6c6f8e9979da9dc1e01e074df1cba4c50397ab070b",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1300362,
+      "variants": [
+        {
+          "src": "assets/optimized/night-shift-driver/chapter-route.webp-1129c9b4ddc39d39-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 8586
+        },
+        {
+          "src": "assets/optimized/night-shift-driver/chapter-route.webp-1129c9b4ddc39d39-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 29388
+        }
+      ]
+    },
+    "assets/night-shift-driver/race-select.webp": {
+      "sourceSha256": "3d65eaf6c9f1fd959bf2a538bab3d6f6b3eac5d495388df29470e64fbc22d7fc",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1225072,
+      "variants": [
+        {
+          "src": "assets/optimized/night-shift-driver/race-select.webp-3d65eaf6c9f1fd95-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 28372
+        },
+        {
+          "src": "assets/optimized/night-shift-driver/race-select.webp-3d65eaf6c9f1fd95-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 92438
+        }
+      ]
+    },
+    "assets/night-shift-driver/chapters.webp": {
+      "sourceSha256": "aba103d02596577df9a723088bf360c3a040f28ac88bf4e6e8e0b7026ce687c5",
+      "width": 1280,
+      "height": 720,
+      "bytes": 652992,
+      "variants": [
+        {
+          "src": "assets/optimized/night-shift-driver/chapters.webp-aba103d02596577d-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 25620
+        },
+        {
+          "src": "assets/optimized/night-shift-driver/chapters.webp-aba103d02596577d-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 79970
+        }
+      ]
+    },
+    "assets/before-sign-off/vest.webp": {
+      "sourceSha256": "eddecef707c70cee655088912b5dddeb24399f4ba49d46eefab71f019fdf3b99",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 1686912,
+      "variants": [
+        {
+          "src": "assets/optimized/before-sign-off/vest.webp-eddecef707c70cee-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 17846
+        },
+        {
+          "src": "assets/optimized/before-sign-off/vest.webp-eddecef707c70cee-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 52816
+        }
+      ]
+    },
+    "assets/silk-seven/wages.webp": {
+      "sourceSha256": "0288eb522db046236392ce0201ee8d86ad842fc2adee2734ebb60847b8719598",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1846532,
+      "variants": [
+        {
+          "src": "assets/optimized/silk-seven/wages.webp-0288eb522db04623-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 75530
+        },
+        {
+          "src": "assets/optimized/silk-seven/wages.webp-0288eb522db04623-960.webp",
+          "width": 960,
+          "height": 960,
+          "bytes": 261318
+        }
+      ]
+    },
+    "assets/silk-seven/key.webp": {
+      "sourceSha256": "6be00552d4e5d924162e7609c07e71445140be4d1678ec878ccf289bcba92f61",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1715818,
+      "variants": [
+        {
+          "src": "assets/optimized/silk-seven/key.webp-6be00552d4e5d924-480.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 58694
+        },
+        {
+          "src": "assets/optimized/silk-seven/key.webp-6be00552d4e5d924-960.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 174914
+        }
+      ]
     }
   }
 }

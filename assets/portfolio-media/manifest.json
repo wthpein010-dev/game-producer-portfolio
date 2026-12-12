@@ -1,0 +1,388 @@
+{
+  "version": 1,
+  "images": {
+    "assets/yujiang-coffee/pour.webp": {
+      "sourceSha256": "c870f52da4b7097217343f1ffbce456203e30cd9d4d8646890b009776db8321b",
+      "width": 1600,
+      "height": 900,
+      "bytes": 1540238,
+      "variants": [
+        {
+          "src": "assets/portfolio-media/coffee-c870f52da4-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 43318
+        },
+        {
+          "src": "assets/portfolio-media/coffee-c870f52da4-768.webp",
+          "width": 768,
+          "height": 432,
+          "bytes": 97542
+        },
+        {
+          "src": "assets/portfolio-media/coffee-c870f52da4-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 136638
+        }
+      ]
+    },
+    "assets/my-life/title-screen.webp": {
+      "sourceSha256": "bef7d39825898b0abfbd093550020bd3e46842a350f31b17e61df2e2fb35e336",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1222342,
+      "variants": [
+        {
+          "src": "assets/portfolio-media/life-bef7d39825-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 33150
+        },
+        {
+          "src": "assets/portfolio-media/life-bef7d39825-768.webp",
+          "width": 768,
+          "height": 432,
+          "bytes": 64388
+        },
+        {
+          "src": "assets/portfolio-media/life-bef7d39825-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 83364
+        }
+      ]
+    },
+    "assets/taptap/fengshen-duel/maker-cover.jpg": {
+      "sourceSha256": "e0b3dfadb782f17fae986113e40db349e768ff748d6a090420f702a3e3584193",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1058780,
+      "variants": [
+        {
+          "src": "assets/portfolio-media/duel-e0b3dfadb7-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 67736
+        },
+        {
+          "src": "assets/portfolio-media/duel-e0b3dfadb7-768.webp",
+          "width": 768,
+          "height": 432,
+          "bytes": 160462
+        },
+        {
+          "src": "assets/portfolio-media/duel-e0b3dfadb7-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 242092
+        }
+      ]
+    },
+    "assets/token-game/main-menu.webp": {
+      "sourceSha256": "d4fb22bf28f3b907d83381f1276b286015e082c12db425f67c571195707c48a3",
+      "width": 1600,
+      "height": 900,
+      "bytes": 906204,
+      "variants": [
+        {
+          "src": "assets/portfolio-media/token-d4fb22bf28-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 36294
+        },
+        {
+          "src": "assets/portfolio-media/token-d4fb22bf28-768.webp",
+          "width": 768,
+          "height": 432,
+          "bytes": 74540
+        },
+        {
+          "src": "assets/portfolio-media/token-d4fb22bf28-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 104420
+        }
+      ]
+    },
+    "assets/nanjie-repair-shop/cover.webp": {
+      "sourceSha256": "0d62cbff980f97cba27861e2beb3380f63e517c58b49da2d73c50ef644023be3",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 347474,
+      "variants": [
+        {
+          "src": "assets/portfolio-media/repair-0d62cbff98-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 51056
+        },
+        {
+          "src": "assets/portfolio-media/repair-0d62cbff98-768.webp",
+          "width": 768,
+          "height": 432,
+          "bytes": 98112
+        },
+        {
+          "src": "assets/portfolio-media/repair-0d62cbff98-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 135102
+        }
+      ]
+    },
+    "assets/taptap/throne-war/cover.webp": {
+      "sourceSha256": "a1c181c63792e60fbc3f52ccf7572867dc47a6315addbd0c636d13176e405f72",
+      "width": 2048,
+      "height": 1152,
+      "bytes": 507734,
+      "variants": [
+        {
+          "src": "assets/portfolio-media/throne-a1c181c637-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 53976
+        },
+        {
+          "src": "assets/portfolio-media/throne-a1c181c637-768.webp",
+          "width": 768,
+          "height": 432,
+          "bytes": 121734
+        },
+        {
+          "src": "assets/portfolio-media/throne-a1c181c637-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 171302
+        }
+      ]
+    },
+    "assets/last-bus-town/cover.webp": {
+      "sourceSha256": "12ddfc4c10c57ad2e32d1fb97e973a8c5c1db852f6d5b63496ba0362160b03dd",
+      "width": 1440,
+      "height": 810,
+      "bytes": 223836,
+      "variants": [
+        {
+          "src": "assets/portfolio-media/bus-12ddfc4c10-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 44398
+        },
+        {
+          "src": "assets/portfolio-media/bus-12ddfc4c10-768.webp",
+          "width": 768,
+          "height": 432,
+          "bytes": 95872
+        },
+        {
+          "src": "assets/portfolio-media/bus-12ddfc4c10-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 131380
+        }
+      ]
+    },
+    "assets/monster-workshop/arena-robot.webp": {
+      "sourceSha256": "dd31594057f222106fd7a635938e7aab460e44e3a5663a688cbb7d270d65b7d9",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 179206,
+      "variants": [
+        {
+          "src": "assets/portfolio-media/monster-dd31594057-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 18672
+        },
+        {
+          "src": "assets/portfolio-media/monster-dd31594057-768.webp",
+          "width": 768,
+          "height": 432,
+          "bytes": 40058
+        },
+        {
+          "src": "assets/portfolio-media/monster-dd31594057-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 56626
+        }
+      ]
+    },
+    "assets/ai-game-covers/lighthouse-rescue.webp": {
+      "sourceSha256": "f5d6b113f0fe5c93aab6a91205a676c463c4bbdc519f88c66ea3a906d0656e61",
+      "width": 960,
+      "height": 540,
+      "bytes": 160690,
+      "variants": [
+        {
+          "src": "assets/portfolio-media/lighthouse-f5d6b113f0-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 53134
+        },
+        {
+          "src": "assets/portfolio-media/lighthouse-f5d6b113f0-768.webp",
+          "width": 768,
+          "height": 432,
+          "bytes": 122120
+        }
+      ]
+    },
+    "assets/hub-tools/gamespec-relay.png": {
+      "sourceSha256": "2b8f5fd43777b763a572694f8b655278c883066257c272c56ead4ca8c77e1f7c",
+      "width": 1200,
+      "height": 630,
+      "bytes": 557751,
+      "variants": [
+        {
+          "src": "assets/portfolio-media/relay-2b8f5fd437-480.webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 90032
+        },
+        {
+          "src": "assets/portfolio-media/relay-2b8f5fd437-768.webp",
+          "width": 768,
+          "height": 403,
+          "bytes": 215866
+        },
+        {
+          "src": "assets/portfolio-media/relay-2b8f5fd437-960.webp",
+          "width": 960,
+          "height": 504,
+          "bytes": 318468
+        }
+      ]
+    },
+    "assets/hub-tools/planmap.jpg": {
+      "sourceSha256": "9daf313fa5a426f97aaf05de02418f4973faa6e6447e496dd8120e9664296609",
+      "width": 1280,
+      "height": 720,
+      "bytes": 116220,
+      "variants": [
+        {
+          "src": "assets/portfolio-media/planmap-9daf313fa5-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 13926
+        },
+        {
+          "src": "assets/portfolio-media/planmap-9daf313fa5-768.webp",
+          "width": 768,
+          "height": 432,
+          "bytes": 28648
+        },
+        {
+          "src": "assets/portfolio-media/planmap-9daf313fa5-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 42222
+        }
+      ]
+    },
+    "assets/hub-tools/codex-multi-thread-workbench.jpg": {
+      "sourceSha256": "4e418608ba88bd86b3b14ec29325a2c267cb0401d40e0872fc0ea8e3d254d546",
+      "width": 1280,
+      "height": 720,
+      "bytes": 90100,
+      "variants": [
+        {
+          "src": "assets/portfolio-media/codex-4e418608ba-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 10666
+        },
+        {
+          "src": "assets/portfolio-media/codex-4e418608ba-768.webp",
+          "width": 768,
+          "height": 432,
+          "bytes": 23046
+        },
+        {
+          "src": "assets/portfolio-media/codex-4e418608ba-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 32676
+        }
+      ]
+    },
+    "assets/ai-pocket/home.webp": {
+      "sourceSha256": "e5e11ac382d785eac8543730e8207f7ee500fcbc4cb56afdd0d04f05a7c2535f",
+      "width": 1384,
+      "height": 835,
+      "bytes": 147006,
+      "variants": [
+        {
+          "src": "assets/portfolio-media/pocket-e5e11ac382-480.webp",
+          "width": 480,
+          "height": 290,
+          "bytes": 16810
+        },
+        {
+          "src": "assets/portfolio-media/pocket-e5e11ac382-768.webp",
+          "width": 768,
+          "height": 463,
+          "bytes": 33710
+        },
+        {
+          "src": "assets/portfolio-media/pocket-e5e11ac382-960.webp",
+          "width": 960,
+          "height": 579,
+          "bytes": 46476
+        }
+      ]
+    }
+  },
+  "previews": {
+    "assets/yujiang-coffee/pour.webp": {
+      "source": "assets/yujiang-coffee/brewing.mp4",
+      "sourceSha256": "73070e89f3cbc1de217fc517927b93aee12864c3697772b60774aade5c6ef40b",
+      "start": 15,
+      "src": "assets/portfolio-media/coffee-73070e89f3-15.mp4",
+      "bytes": 143022
+    },
+    "assets/taptap/fengshen-duel/maker-cover.jpg": {
+      "source": "assets/taptap/fengshen-duel/mobile-036-gameplay.mp4",
+      "sourceSha256": "018dc63603f9990dda5200ec969244e01ee90f60e7bea486fee4aab9d264da86",
+      "start": 21,
+      "src": "assets/portfolio-media/duel-018dc63603-21.mp4",
+      "bytes": 206748
+    },
+    "assets/nanjie-repair-shop/cover.webp": {
+      "source": "assets/nanjie-repair-shop/radio-repair.mp4",
+      "sourceSha256": "cdc27b31ee9db29acc003eef16b7a10d3aa144a1a7c699726a07757c3869e012",
+      "start": 9,
+      "src": "assets/portfolio-media/repair-cdc27b31ee-9.mp4",
+      "bytes": 49726
+    },
+    "assets/taptap/throne-war/cover.webp": {
+      "source": "assets/taptap/throne-war/battle-playback.mp4",
+      "sourceSha256": "65697bc3fa08bcee12e966eec023bbb24ee17408b5fcca029dc7428dabaefc6c",
+      "start": 6,
+      "src": "assets/portfolio-media/throne-65697bc3fa-6.mp4",
+      "bytes": 53266
+    },
+    "assets/fading-shadows/menu-cover.webp": {
+      "source": "assets/fading-shadows/gameplay-trailer.mp4",
+      "sourceSha256": "53555ffce741a40de54056a4923feae0765c3028bc0903738fd9d7dcadd1b19e",
+      "start": 20,
+      "src": "assets/portfolio-media/shadows-53555ffce7-20.mp4",
+      "bytes": 247552
+    },
+    "assets/taptap/food-car/campaign-cover.webp": {
+      "source": "assets/taptap/food-car/portrait-gameplay.mp4",
+      "sourceSha256": "38c84874b5bacacc04995c969d8b161f6ee1d3817b693eca03c9a3e75ef9a5b2",
+      "start": 15,
+      "src": "assets/portfolio-media/food-38c84874b5-15.mp4",
+      "bytes": 130884
+    },
+    "assets/project-design/home-showcase/sheep-match.webp": {
+      "source": "assets/project-design/sheep-match/slot-playback-redacted.mp4",
+      "sourceSha256": "56fdd746bf7d7fa9069619414b0c91fd7b52509ba3ec3921505db612b4505ac2",
+      "start": 7,
+      "src": "assets/portfolio-media/sheep-56fdd746bf-7.mp4",
+      "bytes": 401618
+    }
+  }
+}

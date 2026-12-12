@@ -2,53 +2,13 @@
   "images": [
     {
       "id": "hero",
-      "src": "assets/night-shift-driver/hero.webp",
+      "src": "assets/night-shift-driver/menu.webp",
       "width": 1920,
       "height": 1080,
-      "alt": "Unity 主菜单左侧显示游戏名和入口，右侧是暮色桥脚街、拖车与拖载的超跑",
-      "caption": "Unity 实机主菜单。周野倚在桥脚街的旧拖车旁，港城晚霞和车身贴膜定下整季的视觉基调。",
-      "source": "Unity改名主菜单.png",
-      "sha256": "be4ac94ce4c88daad60637b7e356c0d99b740accf6a38b01947b8bebd65e90f5"
-    },
-    {
-      "id": "choice",
-      "src": "assets/night-shift-driver/choice.webp",
-      "width": 1920,
-      "height": 1080,
-      "alt": "Unity 早期排练界面左侧显示拍卖更正剧本文字，右侧显示继续入口、现金和关系状态",
-      "caption": "Unity 早期实机排练。左侧演读当前片段，右侧承载继续操作和现金、欠款与好感信息。",
-      "source": "Unity实测-排练HUD.png",
-      "sha256": "92e2c777c222a7060a44e59178788c0b25fe8e5ca1fee07c36c5670b53d5fd4e"
-    },
-    {
-      "id": "route-map",
-      "src": "assets/night-shift-driver/route-map.webp",
-      "width": 1920,
-      "height": 1080,
-      "alt": "Unity 早期章节线路界面，上方可切换五章，图中标出已走、当前、未达和结局节点",
-      "caption": "Unity 早期实机线路。按章查看已走、当前与未到达的节点，已经解锁的检查点可用于回跳。",
-      "source": "Unity实测-章节线路.png",
-      "sha256": "5d41f97babad48420063ae18c4888c1d015a6d50d06471eb73f9e4daffc795a0"
-    },
-    {
-      "id": "race",
-      "src": "assets/night-shift-driver/race.webp",
-      "width": 1920,
-      "height": 1080,
-      "alt": "Unity 早期驾驶关卡显示三条车道、通过门数、剩余时间，以及换道和刹车按钮",
-      "caption": "Unity 早期驾驶实机。按时换道或刹车通过判定门，比赛结果回到剧情结算。",
-      "source": "Unity实测-赛车.png",
-      "sha256": "21288310c2d2673541de037d5b7bc719eb0d5aa5ac8ebb95843948dbcbcfa11c"
-    },
-    {
-      "id": "night-street",
-      "src": "assets/night-shift-driver/night-street.webp",
-      "width": 1672,
-      "height": 941,
-      "alt": "雨后的桥脚街路边亮着暖灯，两个人在排档外对话，湿路延伸到桥下",
-      "caption": "原创制片构图。暖色店灯与湿冷街道形成反差，用于第三章桥脚街夜景。",
-      "source": "NS-H3-C02-FRAMING-v01.png",
-      "sha256": "3d1883cbc0cd08c71a7d4274272c80d3a98235e82ced6ed186e261cee08d6cde"
+      "alt": "港城晚霞下，周野倚在拖车旁，左侧可进入章节线路、夜班档案和竞速模拟",
+      "caption": "Unity 实机主菜单。桥脚街的旧拖车上载着一辆贴满彩绘的跑车。",
+      "source": "主菜单-1920x1080.png",
+      "sha256": "f6c2d4f5203c6eee98656d92aa04d7c2c4f09f4fdbb9416c3bbe673e53285a4b"
     },
     {
       "id": "scene-reference",
@@ -59,6 +19,66 @@
       "caption": "原创制片参考静帧。《午夜落槌》开场在旧拖车旁交代拍卖和交割。",
       "source": "NS-H3-Z01-V1-START-v02.png",
       "sha256": "d35f3d57211767e882d260d0ad668c2d2f68b5f8bbdd61fa19b672e6b76ae70a"
+    },
+    {
+      "id": "choice",
+      "src": "assets/night-shift-driver/handover.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "周野在交割桌前，四个选项包括先封整车、按签收联交回物件和递交旧回单",
+      "caption": "交割桌上有四个选项。周野可以先封车，也可以把旧回单和签注送上桌。",
+      "source": "剧情抉择-4选-1920x1080.png",
+      "sha256": "5655fa69e9788964be4e7f0d30ee5a03f28f443bbb7b5b8e00e8b68247394467"
+    },
+    {
+      "id": "receipt-choice",
+      "src": "assets/night-shift-driver/receipt-choice.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "周野仍在交割桌前，画面上方给出重要选择提示，下方可以查看旧菜市回单原件",
+      "caption": "递上旧回单后，镜头仍对着周野。这一次要选的是「交割桌上，哪张纸能签」。",
+      "source": "真影片选前提示-1920x1080.png",
+      "sha256": "e5a57fba265a3945d00159e6648dbfd1d9e2dac7e3040e88e6db955a2676aec9"
+    },
+    {
+      "id": "receipt-clue",
+      "src": "assets/night-shift-driver/receipt-clue.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "屏幕左上角显示已记录旧菜市回单，正文列出两次到场和一次交清的时间",
+      "caption": "同一辆车在 03:18 和 03:42 两次到场，03:55 才交清。回单背面，第二天的三趟车却排在了同一时段。",
+      "source": "线索反馈-1920x1080.png",
+      "sha256": "85e8fff3036f742aa8a6fd2c40174a53942f5e586a2c4273411ba2e34c710a30"
+    },
+    {
+      "id": "tool-ending",
+      "src": "assets/night-shift-driver/tool-ending.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "序章失败结局《空掉的工具格》，画面下方可返回线路图或查看本轮详情",
+      "caption": "先封车，梁栀就拿不到复验工具。周野借不成车，也没法参赛。",
+      "source": "01-序章结局.png",
+      "sha256": "bf96467ba93228a52699b543195dd610d657671553dc578f70437281cb0fff81"
+    },
+    {
+      "id": "route-map",
+      "src": "assets/night-shift-driver/chapter-route.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "序章《午夜落槌》线路图显示拍卖更正节点的悬停说明和两条未开启的分支",
+      "caption": "鼠标移到剧照上，就能看到片段名称「拍卖更正」。右侧的两个问号标出还没走过的分支。",
+      "source": "线路悬停-1920x1080.png",
+      "sha256": "1129c9b4ddc39d397ffd5e6c6f8e9979da9dc1e01e074df1cba4c50397ab070b"
+    },
+    {
+      "id": "race",
+      "src": "assets/night-shift-driver/race-select.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "竞速模拟中选中港灯杯热身赛，右侧列出刹车门、通关条件和赛道示意图",
+      "caption": "港灯杯热身赛共 8 道门，其中 2 处要刹车。右侧折线标出每道门所在的车道。",
+      "source": "01-港灯杯热身赛.png",
+      "sha256": "3d65eaf6c9f1fd959bf2a538bab3d6f6b3eac5d495388df29470e64fbc22d7fc"
     },
     {
       "id": "race-reference",
@@ -72,13 +92,23 @@
     },
     {
       "id": "season-map",
-      "src": "assets/night-shift-driver/season-map.webp",
-      "width": 1800,
-      "height": 1120,
-      "alt": "全季分支总览设计图，依次展示序章、四章、各章凭据和事业结局分类",
-      "caption": "剧本 3.0 分支设计图。五章各自留下可回查的凭据，与主线选择共同影响终章签字。",
-      "source": "07-全季分支总览.png",
-      "sha256": "47dc49aad9dbc7cca56532402b81c3f72de5bcf2af70ff53ae7753ec06415e26"
+      "src": "assets/night-shift-driver/chapters.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "章节选择界面选中序章《午夜落槌》，下方依次列出序章和四章的入口",
+      "caption": "章节选择页显示当前章节已走过的片段数和收录的结局数。点「查看本章线路」可以回到分支图。",
+      "source": "04-章节选择.png",
+      "sha256": "aba103d02596577df9a723088bf360c3a040f28ac88bf4e6e8e0b7026ce687c5"
+    },
+    {
+      "id": "night-street",
+      "src": "assets/night-shift-driver/night-street.webp",
+      "width": 1672,
+      "height": 941,
+      "alt": "雨后的桥脚街路边亮着暖灯，两个人在排档外对话，湿路延伸到桥下",
+      "caption": "原创制片构图。暖色店灯与湿冷街道形成反差，用于第三章桥脚街夜景。",
+      "source": "NS-H3-C02-FRAMING-v01.png",
+      "sha256": "3d1883cbc0cd08c71a7d4274272c80d3a98235e82ced6ed186e261cee08d6cde"
     }
   ]
 }

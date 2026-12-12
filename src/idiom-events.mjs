@@ -10,7 +10,7 @@ export const idiomEventCases = [
     '区分未解锁、非开放时段、次数耗尽和已完成，让入口状态与玩家进度一致。',
     '答错后暂停计时，展示成语信息；视频续答回到原题，超时与重开走不同路径。',
     '兼顾离线题库、重启后的进度恢复，并定义入口、完成与视频续答的验证事件。'
-  ],output:'交付玩法规则、异常分支、UI 与音效需求；体现常驻内容如何从题材包装落到可实现的状态流程。',note:'正文与原图的倒计时不一致，图中计时视为历史方案，不认定最终版本。视频播放量提升是设计目标，不是已验证结果。'},
+  ],output:'交付玩法规则、异常分支、UI 与音效需求；体现常驻内容如何从题材包装落到可实现的状态流程。',note:'正文与原图的倒计时不一致，图中时长仅供参考。活动希望增加视频观看，实际结果未公开。'},
   {id:'idiom-qixi',title:'七夕活动：组队关系与共同目标',file:'qixi-team-flow.png',value:'社交活动与协作交互',lead:'将收集解锁、好友配对与共同答题串成节日活动路径。',points:[
     '预热收集与正式组队分阶段，配对后让关卡、结算和排行共同展示伙伴进度。',
     '处理未解锁、已有队友、重复点击邀请和活动结束后的分享链接，避免关系状态冲突。',
@@ -31,7 +31,7 @@ export const idiomEventCases = [
 export function renderIdiomEvents(e,base='../../') {
   const path=file=>`${base}assets/project-design/idiom-scholar/${file}`;
   const image=a=>`<img src="${path(a.file)}" width="${a.width}" height="${a.height}" loading="lazy" decoding="async" alt="${e(a.alt)}">`;
-  return `<section class="idiom-chapter" id="idiom-events" aria-labelledby="idiom-events-title"><p class="eyebrow">LIVE CONTENT / 玩法与活动</p><h2 id="idiom-events-title">常驻玩法与节日活动</h2><p class="idiom-chapter-lead">从成语核心玩法延伸内容、社交与周期目标，重点看规则和交互如何完整交付。</p><p class="idiom-boundary">本人项目唯一策划身份已确认。这四份资料未发现正文明确署名，不据修改用户名认定每份文档独立作者；历史方案不等同于最终上线版本，目标不作为已达成业绩。界面美术属于团队产出。</p><section class="matchmaking-design" id="idiom-activity-cases" aria-label="成语玩法与活动案例">${idiomEventCases.map(c=>{
+  return `<section class="idiom-chapter" id="idiom-events" aria-labelledby="idiom-events-title"><p class="eyebrow">LIVE CONTENT / 玩法与活动</p><h2 id="idiom-events-title">常驻玩法与节日活动</h2><p class="idiom-chapter-lead">从成语核心玩法延伸内容、社交与周期目标，重点看规则和交互如何完整交付。</p><p class="idiom-boundary">以下四份历史活动方案未发现正文署名，美术由团队制作。方案不代表最终上线版本，活动目标与实际业绩分开记录。</p><section class="matchmaking-design" id="idiom-activity-cases" aria-label="成语玩法与活动案例">${idiomEventCases.map(c=>{
     const a=idiomEventAssets.find(a=>a.file===c.file);
     return `<article class="matchmaking-map" id="${c.id}" aria-labelledby="${c.id}-title"><p class="eyebrow">${e(c.value)}</p><h3 id="${c.id}-title">${e(c.title)}</h3><figure><a href="${path(a.file)}" aria-label="查看${e(c.title)}原图">${image(a)}</a><figcaption>${e(a.source)} · 历史方案参考</figcaption></figure><div class="matchmaking-map-notes"><div><h4>设计工作</h4><p>${e(c.lead)}</p><h4>文档产出</h4><p>${e(c.output)}</p></div><div><h4>关键取舍</h4><ul>${c.points.map(p=>`<li>${e(p)}</li>`).join('')}</ul></div></div><p class="matchmaking-boundary">${e(c.note)}</p><a class="design-original" href="${path(a.file)}">查看原图（可缩放） ↗</a><details class="matchmaking-inspect"><summary>在页面内阅读${e(c.title)}大图</summary><div class="matchmaking-scroll" tabindex="0" role="region" aria-label="${e(c.title)}大图阅读区域">${image(a)}</div></details></article>`;
   }).join('')}</section></section>`;

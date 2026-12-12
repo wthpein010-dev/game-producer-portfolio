@@ -1,3 +1,4 @@
+import {buildSearchIndex} from '../src/discovery.mjs';
 import {materialCases,materialDiagram} from '../src/material-cases.mjs';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -14,7 +15,7 @@ import {renderYujiangCoffeePage,renderFadingShadowsPage,renderHubGameDetail} fro
 import {hubGames} from '../src/hub-tools.mjs';
 import {hubGameSlug} from '../src/hub-game-stories.mjs';
 import {recentGames} from '../src/portfolio-recent-games.mjs';
-import {renderAssemblyWorkshopPage,renderBeforeSignOffPage,renderIndieCaseStudyPage,renderRecentGamePage} from '../src/render.mjs';
+import {renderAssemblyWorkshopPage,renderBeforeSignOffPage,renderDramaPage,renderIndieCaseStudyPage,renderRecentGamePage} from '../src/render.mjs';
 import {indieCaseStudies} from '../src/indie-case-studies.mjs';
 export const siteRoot=fileURLToPath(new URL('../',import.meta.url));
 
@@ -40,7 +41,9 @@ export async function build() {
   const ai=await readFile(path.join(siteRoot,'src/ai.html'),'utf8');
   const theme=graphicTheme(await readFile(path.join(siteRoot,'assets/site.css'),'utf8'));
   await mkdir(path.join(siteRoot,'assets/diagrams'),{recursive:true});
-  await writeFile(path.join(siteRoot,'index.html'),renderHome(ai));
+  const home=renderHome(ai);
+  await writeFile(path.join(siteRoot,'index.html'),home);
+  await writeFile(path.join(siteRoot,'assets/search-index.json'),JSON.stringify(buildSearchIndex(home)));
   const collaborationDir=path.join(siteRoot,'skills','ai-collaboration');
   await mkdir(collaborationDir,{recursive:true});
   await writeFile(path.join(collaborationDir,'index.html'),renderCollaborationPage());
@@ -66,6 +69,9 @@ export async function build() {
     await mkdir(directory,{recursive:true});
     await writeFile(path.join(directory,'index.html'),renderIndieCaseStudyPage(project));
   }
+  const dramaDir=path.join(siteRoot,'projects','ai-dramas');
+  await mkdir(dramaDir,{recursive:true});
+  await writeFile(path.join(dramaDir,'index.html'),renderDramaPage());
   const signOffDir=path.join(siteRoot,'projects','before-sign-off');
   await mkdir(signOffDir,{recursive:true});
   await writeFile(path.join(signOffDir,'index.html'),renderBeforeSignOffPage());

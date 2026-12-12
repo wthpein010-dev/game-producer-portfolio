@@ -16,11 +16,12 @@
   const cards = [...section.querySelectorAll(cardSelector)].map(card => {
     const fields = [...card.querySelectorAll(fieldSelector)].map(node =>
       normalize(node.getAttribute('alt') ?? node.textContent).replace(/\s+/gu, ''));
+    if (card.closest('#ai-dramas')) fields.push('ai互动剧');
     return {card, fields};
   });
   const folds = [...section.querySelectorAll('.work-catalog-toggle')];
   const groups = [...section.querySelectorAll([
-    '.ai-game-works', '#mobile-games', '#wechat-works', '#steam-games', '.indie-games', '.ai-game-section', '.ai-game-grid',
+    '.ai-game-works', '#mobile-games', '#wechat-works', '#steam-games', '#ai-dramas', '.indie-games', '.ai-game-section', '.ai-game-grid',
     '#ai-tools', '.hub-featured-grid', '.hub-catalog', '.work-catalog-toggle',
   ].join(', '))].map(group => ({group, children: [...group.querySelectorAll(cardSelector)]}));
   let savedFolds;
@@ -48,8 +49,17 @@
     section.toggleAttribute('data-work-filtering', filtering);
     clear.disabled = !input.value;
     status.textContent = filtering
-      ? (matched.size ? `找到 ${matched.size} 个作品` : '没有找到匹配的作品。试试更短的关键词。')
+      ? (matched.size ? `找到 ${matched.size} 个作品` : '个人作品中没有匹配项。')
       : `可查找 ${cards.length} 个作品`;
+    if (filtering && !matched.size) {
+      const expand = document.createElement('button');
+      expand.type = 'button';
+      expand.textContent = '用这个关键词搜全站';
+      expand.addEventListener('click', () => {
+        document.dispatchEvent(new CustomEvent('portfolio-search', {detail: input.value}));
+      });
+      status.append(expand);
+    }
     section.dispatchEvent(new Event('work-filter-change', {bubbles: true}));
   }
 

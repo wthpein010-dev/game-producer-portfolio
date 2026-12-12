@@ -4,7 +4,7 @@ import {stat} from 'node:fs/promises';
 import {createReadStream} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 const defaultRoot=fileURLToPath(new URL('../',import.meta.url));
-const mime={'.mp4':'video/mp4','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8'};
+const mime={'.md':'text/markdown; charset=utf-8','.json':'application/json; charset=utf-8','.webm':'video/webm','.mp4':'video/mp4','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8'};
 export function createSiteServer({root=defaultRoot}={}) {
   const absolute=path.resolve(root);
   return http.createServer(async(req,res)=>{

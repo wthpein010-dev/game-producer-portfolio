@@ -349,15 +349,26 @@
       "sha256": "12ddfc4c10c57ad2e32d1fb97e973a8c5c1db852f6d5b63496ba0362160b03dd"
     },
     "night-shift-driver": {
-      "src": "assets/night-shift-driver/hero.webp",
-      "alt": "Unity 主菜单左侧显示游戏名和入口，右侧是暮色桥脚街、拖车与拖载的超跑",
+      "src": "assets/night-shift-driver/menu.webp",
+      "alt": "《我就开个夜班车！》实机主菜单，周野倚着旧拖车，身后是桥脚街的晚霞和车上的彩绘跑车",
       "width": 1920,
       "height": 1080,
-      "sha256": "be4ac94ce4c88daad60637b7e356c0d99b740accf6a38b01947b8bebd65e90f5",
+      "sha256": "f6c2d4f5203c6eee98656d92aa04d7c2c4f09f4fdbb9416c3bbe673e53285a4b",
       "sources": [
-        "assets/night-shift-driver/hero.webp"
+        "assets/night-shift-driver/menu.webp"
       ],
-      "bytes": 358534
+      "bytes": 1858870
+    },
+    "silk-seven": {
+      "src": "assets/silk-seven/cover.webp",
+      "alt": "《我的嫁妆进了宫》主菜单，女子手持金线绣花的红缎，左侧列出章节选择、人物戏簿和留春坊",
+      "width": 1280,
+      "height": 720,
+      "sha256": "b119c02b8381c18b00b3031339f164709fa3c6dd2fe4e0ccab4d7a7a78b6c740",
+      "sources": [
+        "assets/silk-seven/menu.webp"
+      ],
+      "bytes": 980324
     },
     "luoyu-killing-array": {
       "src": "assets/luoyu-killing-array/hero.webp",

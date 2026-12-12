@@ -1,15 +1,16 @@
+import {dramaCardLinks,dramaCrumb,dramaFooter,dramaPreview} from './ai-dramas.mjs';
 import {aiGameCovers,renderAiGameCard} from './ai-game-card.mjs';
 
 const slug = 'before-sign-off';
 const title = '停播之前';
 const version = '0.7.3';
 const status = `Unity · Windows ${version} 本地试玩`;
-export const beforeSignOffSummary = '雨夜电台里，接听来电、核对证据，再决定把哪段录音播出去。沿线路图重返关键选择，看同一夜如何走向不同结局。';
+export const beforeSignOffSummary = '十二年前的站务录音，今晚该不该播？你是深夜电台主持人林渡。接听来电、核对返航记录，在开播前决定是接入母带，还是再等一位证人。';
 
 const scenes = [
   {
     id: 'opening', nav: '故事开场', title: '从凌晨的电台走到雨中的码头',
-    description: '开场把雨窗、话筒和台本留在同一个镜头里，先交代主持人值夜的处境。跟着来电线索，故事从室内转向码头，人物在门边停下等待玩家决定调查方向。对白用单行字幕，长句在原配音时段内分页，画面留给人物反应和道具。',
+    description: '开场把雨窗、话筒和台本留在同一个镜头里，先交代主持人值夜的处境。跟着来电线索，故事从室内转向码头，人物在门边停下等待玩家决定调查方向。如果想在播出前等到证人，得先查过线路、整理好来话打印条。前面的调查决定了话筒打开时还有哪些选择。',
     shots: [
       {id:'opening', label:'电台开场', alt:'主持人坐在雨窗、台灯与话筒旁，底部显示对白字幕', caption:'台灯和雨窗先交代夜间电台的空间，台词接着把注意力引向来电。'},
       {id:'harbor', label:'码头镜头与调查选项', alt:'人物在雨中的码头门边回头，画面下方有两个调查选项', caption:'切到雨港后，人物留在同一场景里等待玩家选择先查哪里。'},
@@ -21,6 +22,14 @@ const scenes = [
     shots: [
       {id:'choice-hold', label:'长按确认中', alt:'序章监控台仍在播放，底部选项旁显示长按进度环', caption:'按住选项时可以从进度环判断还要等多久。'},
       {id:'choice', label:'选项已确认', alt:'序章监控台画面中，已确认的选项亮起，其余三个淡下', caption:'用暖色和亮度变化交代选择结果，再播放相应分支。'},
+    ],
+  },
+  {
+    id: 'manifest', nav: '返航名单', title: '三号艇，为什么只记了末站？',
+    description: '返航名单上只写了北码头。先查救生衣，会发现领了两件，柜里却只剩一件。追问「转交」给谁，船工才提起旧石阶。换条路去查靠岸灯，高灯和低灯的记录里竟都有三号艇。是两趟航程，还是同一趟多停了一站？带着这个问题去核对原始名单，才知道哪一行漏记了。',
+    shots: [
+      {id:'vest', width:2560, height:1440, label:'查救生衣单', alt:'柜内挂着一件救生衣，旁边有两枚吊签', caption:'先让玩家看出数量对不上，再顺着转交记录追问下船地点。'},
+      {id:'light', width:2560, height:1440, label:'去看靠岸灯', alt:'靠岸灯前，画面给出核对原始名单和照亮旧石阶两个选项', caption:'两处靠岸都有记录。可以回头核原始名单，也可以先照亮旧石阶。'},
     ],
   },
   {
@@ -56,30 +65,31 @@ const scenes = [
   },
 ];
 
-function renderShot({id,label,alt,caption}) {
+function renderShot({id,label,alt,caption,width=1920,height=1080}) {
   const src = `../../assets/${slug}/${id}.webp`;
   return `<figure data-shot-format="landscape">
-    <a class="taptap-image-link" href="${src}" aria-label="放大${label}原图"><img src="${src}" width="1920" height="1080" loading="lazy" decoding="async" alt="${alt}"></a>
+    <a class="taptap-image-link" href="${src}" aria-label="放大${label}原图"><img src="${src}" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${alt}"></a>
     <figcaption><strong>${label}</strong>${caption}</figcaption>
   </figure>`;
 }
 
 export function renderBeforeSignOffEntry() {
   return renderAiGameCard({id:slug,title,description:beforeSignOffSummary,
-    tags:['互动电影','悬疑分支','线路回看'],status,href:'projects/before-sign-off/',detailLabel:'查看剧情与交互设计'});
+    tags:['互动电影','悬疑分支','线路回看'],status,href:'projects/before-sign-off/',...dramaCardLinks(slug)});
 }
 
 export function renderBeforeSignOffBody() {
   const cover = aiGameCovers[slug];
   const coverSrc = '../../' + cover.src;
   return `<main id="main" class="detail-main wrap">
-    <nav class="breadcrumbs" aria-label="面包屑"><a href="../../index.html#${slug}" data-return-home>返回个人作品</a><span aria-hidden="true">/</span><span>${title}</span></nav>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="../../index.html#${slug}" data-return-home>返回个人作品</a><span aria-hidden="true">/</span>${dramaCrumb(slug)}<span>${title}</span></nav>
     <div class="recent-game-visual">
       <header class="detail-hero">
         <p class="eyebrow">互动电影 · 悬疑叙事</p>
         <h1>${title}<span class="title-dot">.</span></h1>
         <p class="detail-lede">${beforeSignOffSummary}</p>
         <p class="record-source">${status}</p>
+        ${dramaPreview(slug)}
       </header>
       <figure class="taptap-hero-shot" data-shot-format="landscape">
         <a class="taptap-image-link" href="${coverSrc}" aria-label="放大实机主菜单原图"><img src="${coverSrc}" width="${cover.width}" height="${cover.height}" loading="eager" decoding="async" fetchpriority="high" alt="${cover.alt}"></a>
@@ -95,6 +105,6 @@ export function renderBeforeSignOffBody() {
       <h2 id="film-edit-title">把生成镜头接进同一场戏</h2>
       <p>生成素材用于补人物反应、手部动作和转场景别。剪辑时对照前后姿态、光线与台词时码，把 80 段正片、20 段选项等待循环和主界面统一到 1440p。播报前的等待镜头沿用原场景重渲，保留原配音与字幕时码。Windows 实包已校验 20 个选择循环和 12 个结局。</p>
     </section>
-    <nav class="detail-footer" aria-label="继续浏览"><a class="button primary" href="../../index.html#${slug}">返回个人作品</a><a class="text-link" href="../night-shift-driver/">下一部互动剧 · 我就开个夜班车！ <span aria-hidden="true">→</span></a></nav>
+    ${dramaFooter(slug)}
   </main>`;
 }

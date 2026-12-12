@@ -14,6 +14,11 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const companySlugs = ['jianyou', 'hero-games', 'bolang', 'muyou', 'beta', 'haoteng', 'iceshi'];
 const layouts = ['producer', 'workbench', 'duology', 'blueprint', 'board', 'archive', 'lab'];
 const publicNotes = ['gameplay', 'team', 'data'];
+const dramas = [
+  {slug:'before-sign-off',title:'停播之前',stills:['harbor','vest','light']},
+  {slug:'night-shift-driver',title:'我就开个夜班车！',stills:['handover','tool-ending','receipt-choice']},
+  {slug:'silk-seven',title:'我的嫁妆进了宫',stills:['delivery','wages','key']},
+];
 const voidTags = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
 const hasClass = (node, name) => (node.attrs.class || '').split(/\s+/u).includes(name);
 const originalSource = node => node.attrs['data-original-src'] || node.attrs.src;
@@ -105,9 +110,11 @@ function site() {
     const ringHaven=await page('projects/ring-haven/index.html');
     const nanjie=await page('projects/nanjie-repair-shop/index.html');
     const coffee=await page('projects/yujiang-coffee/index.html');
-    const moreGames = await Promise.all(['token-game','zhuyin-jianghu','fading-shadows','poetry-letters','laurel-arena','monster-workshop','assembly-workshop','before-sign-off','last-bus-town','luoyu-killing-array','night-shift-driver'].map(slug => page(`projects/${slug}/index.html`)));
-    const gamePages = [...taptapPages, ...hubGamePages, ringHaven, nanjie, coffee, ...moreGames];
-    return { content, home, companies, projects, notes, projectRecords, taptapPages, hubGamePages, gamePages, pages: [home, ...companies, ...projects, ...notes, ...gamePages, collaboration, pocket, knowledge] };
+    const moreGames = await Promise.all(['token-game','zhuyin-jianghu','fading-shadows','poetry-letters','laurel-arena','monster-workshop','assembly-workshop','last-bus-town','luoyu-killing-array'].map(slug => page(`projects/${slug}/index.html`)));
+    const dramaCollection = await page('projects/ai-dramas/index.html');
+    const dramaPages = await Promise.all(dramas.map(({slug}) => page(`projects/${slug}/index.html`)));
+    const gamePages = [...taptapPages, ...hubGamePages, ringHaven, nanjie, coffee, ...moreGames, ...dramaPages];
+    return { content, home, companies, projects, notes, projectRecords, taptapPages, hubGamePages, gamePages, dramaCollection, dramaPages, pages: [home, ...companies, ...projects, ...notes, ...gamePages, dramaCollection, collaboration, pocket, knowledge] };
   })();
   return sitePromise;
 }
@@ -249,10 +256,11 @@ test('all career pages lead with work value and distinguish project evidence fro
   }
   for(const slug of ['words-with-colors','paper-girl','creation-factory']){
     const target=projects.find(p=>p.path===`projects/${slug}/index.html`);
-    const section=one(target.document,n=>n.attrs.id==='work-value','Shared duty scope');
-    assert.equal(section.attrs['data-work-basis'],'company');
-    assert.match(textOf(section),/任职.*共同|公司.*职责/u);assert.match(textOf(section),/未.*逐项|不.*专属/u);
-    for(const link of nodes(section,n=>n.tag==='a'))assert.match(link.attrs.href,/^\.\.\/\.\.\/experience\//u,'Shared scope must not reuse another project evidence');
+    const section=one(target.document,n=>n.attrs.id==='work-value','Project duty scope');
+    assert.equal(section.attrs['data-work-basis'],slug==='words-with-colors'?'document':'role');
+    const subjects={'words-with-colors':/图鉴/u,'paper-girl':/关卡调优/u,'creation-factory':/主.*支线/u};
+    assert.match(textOf(section),subjects[slug]);
+    for(const link of nodes(section,n=>n.tag==='a'))assert.equal(link.attrs.href,'../../projects/'+slug+'/#career-project-detail');
     for(const item of nodes(section,n=>hasClass(n,'work-value-item')))assert.doesNotMatch(textOf(item),/撰写.*锦标赛|填字判定|小镇.*流程图/u,'No other project-specific contribution in shared scope');
   }
   const word=projects.find(p=>p.path==='projects/word-villas/index.html');assert.match(textOf(one(word.document,n=>n.attrs.id==='work-value','Authored contribution')),/署名|撰写/u);
@@ -515,7 +523,7 @@ test('Game and WeChat project cards have one attributable landscape cover and al
   const cards=nodes(section,n=>hasClass(n,'ai-game-card'));
   const {covers}=JSON.parse(await readFile(join(root,'assets/ai-game-covers/manifest.json'),'utf8'));
   const coversBySource=new Map(Object.values(covers).map(cover=>[cover.src,cover]));
-  assert.equal(cards.length,34);
+  assert.equal(cards.length,35);
   for(const card of cards){
     const children=card.children.filter(child=>typeof child!=='string');
     assert.deepEqual(children.map(n=>n.tag),['header','figure','p','ul','p','footer']);
@@ -563,7 +571,7 @@ test('Fading Shadows links the personal-works card to the verified game design c
 
 test('All AI game details show play and design without standalone role and version panels',async()=>{
   const {home,gamePages,hubGamePages}=await site();
-  assert.equal(gamePages.length,33);
+  assert.equal(gamePages.length,34);
   for(const detail of gamePages){
     const main=one(detail.document,n=>n.tag==='main','Game details');
     assert.ok(nodes(main,n=>n.tag==='h2').length>=2,detail.path);
@@ -590,7 +598,7 @@ test('WeChat works follow mobile and contain exactly the three requested project
   assert.equal(wechat.parent,mobile.parent);
   assert.equal(wechat.parent,steam.parent);
   const sections=wechat.parent.children.filter(node=>typeof node!=='string'&&node.tag==='section');
-  assert.deepEqual(sections.map(node=>node.attrs.id),['mobile-games','wechat-works','steam-games']);
+  assert.deepEqual(sections.map(node=>node.attrs.id),['mobile-games','wechat-works','steam-games','ai-dramas']);
   const entries=[
     ['poetry-letters','projects/poetry-letters/','微信小游戏'],
     ['work-jigmeme','projects/taptap-jigmeme/','微信小游戏'],
@@ -626,19 +634,94 @@ test('Poetry Letters retains the old link in the WeChat section', async () => {
   assert.match(textOf(main),/开发版 0\.7\.6 已上传.*纵横灯谜.*1,100 关/u);
 });
 
-test('Before Sign Off presents the Windows trial as a computer project', async () => {
-  const {home,gamePages}=await site();
-  const catalog=one(home.document,node=>node.attrs.id==='hub-games','Computer and web works');
-  const card=one(catalog,node=>node.attrs.id==='before-sign-off','Before Sign Off card');
+test('AI dramas have their own homepage section and direct links to the collection and each story', async()=>{
+  const {home}=await site();
+  const games=one(home.document,n=>n.attrs.id==='ai-games','Games and interactive stories');
+  const desktop=one(games,n=>n.attrs.id==='hub-games','Computer and web works');
+  assert.equal(nodes(desktop,n=>hasClass(n,'ai-game-card')).length,5);
+  const catalog=one(games,n=>n.tag==='section'&&n.attrs.id==='ai-dramas','AI dramas');
+  assert.equal(catalog.parent,games);
+  one(catalog,n=>n.tag==='h3'&&textOf(n)==='AI互动剧','Drama section heading');
+  one(catalog,n=>n.tag==='a'&&n.attrs.href==='projects/ai-dramas/','Try a scene from the home section');
+  const shortcut=one(home.document,n=>n.tag==='nav'&&hasClass(n,'personal-work-nav'),'Category navigation');
+  one(shortcut,n=>n.tag==='a'&&n.attrs.href==='projects/ai-dramas/'&&textOf(n).includes('AI互动剧'),'Drama collection link');
+  const cards=nodes(catalog,n=>hasClass(n,'ai-game-card'));
+  assert.deepEqual(cards.map(n=>n.attrs.id),dramas.map(d=>d.slug));
+  for(const [i,{slug,title}] of dramas.entries()){
+    one(cards[i],n=>n.tag==='h4'&&textOf(n)===title,slug+' title');
+    one(cards[i],n=>n.tag==='a'&&n.attrs.href===`projects/${slug}/`,slug+' detail');
+    one(cards[i],n=>n.tag==='a'&&n.attrs.href===`projects/ai-dramas/#${slug}`,slug+' branch preview');
+    assert.equal(nodes(desktop,n=>n.attrs.id===slug).length,0);
+  }
+});
+
+test('the drama collection exposes three addressable scenes and two reversible choices per story', async()=>{
+  const {dramaCollection:{document:doc}}=await site();
+  one(doc,n=>n.tag==='h1'&&textOf(n)==='AI互动剧','Collection heading');
+  one(doc,n=>n.tag==='a'&&n.attrs.href==='../../index.html#ai-dramas','Back to the home section');
+  one(doc,n=>n.tag==='link'&&n.attrs.href?.split('?')[0]==='../../assets/ai-dramas.css','Collection stylesheet');
+  one(doc,n=>n.tag==='script'&&n.attrs.src?.split('?')[0]==='../../assets/ai-dramas.js'&&'defer' in n.attrs,'Scene script');
+  const nav=one(doc,n=>n.tag==='nav'&&hasClass(n,'reel-switch'),'Drama selection');
+  const links=nodes(nav,n=>n.tag==='a');
+  const reels=nodes(doc,n=>n.tag==='section'&&hasClass(n,'drama-reel'));
+  assert.deepEqual(links.map(n=>n.attrs['data-reel']),dramas.map(d=>d.slug));
+  assert.deepEqual(reels.map(n=>n.attrs.id),dramas.map(d=>d.slug));
+  for(const [i,{slug,title,stills}] of dramas.entries()){
+    const reel=reels[i],link=links[i];
+    assert.equal(link.attrs.href,'#'+slug);
+    assert.equal(link.attrs['aria-controls'],slug);
+    assert.ok(textOf(link).includes(title));
+    assert.ok(!('hidden' in reel.attrs),'All stories remain readable without scripts');
+    one(reel,n=>n.tag==='h2'&&textOf(n)===title,slug+' heading');
+    one(reel,n=>n.tag==='a'&&n.attrs.href===`../${slug}/`,slug+' detail link');
+    const stage=one(reel,n=>hasClass(n,'scene-stage'),slug+' opening');
+    const options=one(stage,n=>hasClass(n,'scene-choices')&&'hidden' in n.attrs,slug+' script-only choices');
+    const buttons=nodes(options,n=>n.tag==='button'&&n.attrs.type==='button');
+    const results=nodes(reel,n=>n.tag==='template');
+    assert.deepEqual(buttons.map(n=>n.attrs['data-choice']),['0','1']);
+    assert.deepEqual(results.map(n=>n.attrs['data-result']),['0','1']);
+    for(const [j,result] of results.entries()){
+      const label=textOf(buttons[j]).replace(/^[AB]\s*/u,'');
+      one(result,n=>hasClass(n,'scene-index')&&label&&textOf(n).includes(label),slug+' selected choice');
+      one(result,n=>n.tag==='button'&&'data-restart' in n.attrs&&textOf(n).includes('换个选择'),slug+' replay button');
+    }
+    for(const [j,scene] of [stage,...results].entries()){
+      one(scene,n=>n.tag==='h3'&&n.attrs.tabindex==='-1'&&textOf(n),slug+' focusable heading');
+      const src=`../../assets/${slug}/${stills[j]}.webp`;
+      const full=one(scene,n=>n.tag==='a'&&n.attrs.href===src,src);
+      one(full,n=>n.tag==='img'&&originalSource(n)===src&&n.attrs.alt,slug+' scene still');
+    }
+    const frames=one(reel,n=>hasClass(n,'scene-frames'),slug+' design notes');
+    assert.equal(nodes(frames,n=>n.tag==='figcaption'&&textOf(n)).length,3);
+  }
+});
+
+test('drama details return to the matching reel and home card, and cycle through all three stories', async()=>{
+  const {dramaPages}=await site();
+  for(const [i,{slug,title}] of dramas.entries()){
+    const {document:doc}=dramaPages[i];
+    const next=dramas[(i+1)%dramas.length];
+    const back=`../ai-dramas/#${slug}`;
+    one(doc,n=>n.tag==='h1'&&textOf(n).includes(title),slug+' title');
+    const crumbs=one(doc,n=>hasClass(n,'breadcrumbs'),slug+' breadcrumbs');
+    one(crumbs,n=>n.tag==='a'&&n.attrs.href===`../../index.html#${slug}`&&'data-return-home' in n.attrs,slug+' home card');
+    one(crumbs,n=>n.tag==='a'&&n.attrs.href===back&&textOf(n)==='AI互动剧',slug+' collection breadcrumb');
+    const footer=one(doc,n=>hasClass(n,'detail-footer'),slug+' footer');
+    one(footer,n=>n.tag==='a'&&n.attrs.href===back&&hasClass(n,'button'),slug+' return to scene');
+    one(footer,n=>n.tag==='a'&&n.attrs.href===`../${next.slug}/`&&textOf(n).includes(next.title),slug+' next story');
+  }
+});
+
+test('Before Sign Off presents the Windows trial and its six chapters', async () => {
+  const {home,dramaPages}=await site();
+  const card=one(home.document,node=>node.attrs.id==='before-sign-off','Before Sign Off card');
   assert.match(textOf(card), /Windows 0\.7\.3 本地试玩/u);
-  one(card,node=>node.tag==='a'&&node.attrs.href==='projects/before-sign-off/','Story case link');
   one(card,node=>node.tag==='img'&&originalSource(node)==='assets/before-sign-off/menu.webp','New menu cover');
-  const detail=gamePages.find(page=>page.path==='projects/before-sign-off/index.html');
+  const detail=dramaPages.find(page=>page.path==='projects/before-sign-off/index.html');
   const scenes=nodes(detail.document,node=>node.tag==='figure');
   assert.ok(scenes.length>=12);
   const choice=one(detail.document,node=>node.tag==='article'&&node.attrs.id==='choice','Interactive choice');
   one(choice,node=>node.tag==='img'&&originalSource(node)==='../../assets/before-sign-off/choice-hold.webp','Held choice feedback');
-  one(detail.document,node=>node.tag==='a'&&node.attrs.href==='../night-shift-driver/','Next interactive story');
   for (const id of ['opening','choice','evidence','story-map','chapters','endings']) {
     const part=one(detail.document,node=>node.tag==='article'&&node.attrs.id===id,'Interactive story case');
     const original='../../assets/before-sign-off/'+id+'.webp';
@@ -646,21 +729,14 @@ test('Before Sign Off presents the Windows trial as a computer project', async (
     one(part,node=>node.tag==='img'&&originalSource(node)===original&&node.attrs.srcset,'Responsive preview');
   }
   assert.match(textOf(detail.document),/序章、第一至第四章和终章，共六章/u);
-  one(detail.document,node=>node.tag==='a'&&node.attrs.href==='../../index.html#before-sign-off'&&hasClass(node,'button'),'Return to the card');
 });
 
-test('Night Shift Driver follows Before Sign Off and distinguishes the playable prototype from film production art', async()=>{
-  const {home,gamePages}=await site();
-  const catalog=one(home.document,node=>node.attrs.id==='hub-games','Computer and web works');
-  const cards=nodes(catalog,node=>hasClass(node,'ai-game-card'));
-  const signOffIndex=cards.findIndex(card=>card.attrs.id==='before-sign-off');
-  assert.ok(signOffIndex>=0);
-  const card=cards[signOffIndex+1];
-  assert.equal(card.attrs.id,'night-shift-driver');
-  one(card,node=>node.tag==='a'&&node.attrs.href==='projects/night-shift-driver/','Interactive story link');
-  const detail=gamePages.find(candidate=>candidate.path==='projects/night-shift-driver/index.html');
+test('Night Shift Driver distinguishes playable scenes and race evidence from film production art', async()=>{
+  const {dramaPages}=await site();
+  const detail=dramaPages.find(candidate=>candidate.path==='projects/night-shift-driver/index.html');
   const main=one(detail.document,node=>node.tag==='main','Night Shift Driver details');
   const media=JSON.parse(await readFile(join(root,'assets/night-shift-driver/media.json'),'utf8')).images;
+  assert.equal(media.length,11);
   const figures=nodes(main,node=>node.tag==='figure');
   assert.equal(figures.length,media.length);
   for(const shot of media){
@@ -670,8 +746,24 @@ test('Night Shift Driver follows Before Sign Off and distinguishes the playable 
     assert.equal(textOf(one(figure,node=>node.tag==='figcaption','Source caption')).trim(),shot.caption);
     assert.equal(createHash('sha256').update(await readFile(join(root,shot.src))).digest('hex'),shot.sha256);
   }
-  assert.match(textOf(main),/我就开个夜班车！.*Unity · 可玩剧情原型.*8,000 元/u);
-  assert.match(textOf(main),/Unity 早期驾驶实机.*原创制片构图.*剧本 3\.0 分支设计图/u);
+  for(const term of ['Unity · 可玩剧情原型','8,000 元','03:18','03:42','港灯杯热身赛','原创制片构图'])assert.ok(textOf(main).includes(term),term);
+});
+
+test('Silk Seven shows the six-act illustrated edition, its inventory choices and four endings', async()=>{
+  const {dramaPages}=await site();
+  const detail=dramaPages.find(candidate=>candidate.path==='projects/silk-seven/index.html');
+  const main=one(detail.document,node=>node.tag==='main','Silk Seven details');
+  for(const term of ['第一卷《七号缎》','六回','56 场','四个终局','织娘','公库钥匙','递签问话','重演'])assert.ok(textOf(main).includes(term),term);
+  const nav=one(main,n=>hasClass(n,'taptap-section-nav'),'Silk Seven section links');
+  assert.equal(nodes(nav,n=>n.tag==='a').length,6);
+  const figures=nodes(main,n=>n.tag==='figure');
+  assert.equal(figures.length,11);
+  for(const name of ['menu','banquet','chapters','board','delivery','cast','routes','dock','tickets','matched','verdict']){
+    const src=`../../assets/silk-seven/${name}.webp`;
+    const figure=one(main,n=>n.tag==='figure'&&nodes(n,link=>link.tag==='a'&&link.attrs.href===src).length,src);
+    one(figure,n=>n.tag==='img'&&originalSource(n)===src&&n.attrs.srcset&&n.attrs.alt,src+' responsive still');
+    one(figure,n=>n.tag==='figcaption'&&textOf(n),src+' caption');
+  }
 });
 
 test('Last Bus Town appears once in mobile works with a promotional cover and sourced play examples', async()=>{
@@ -803,7 +895,7 @@ test('homepage independent games retain original screenshots and confirmed two-p
   const contentBlocks = selected.children.filter(node => typeof node !== 'string');
   assert.equal(contentBlocks[1].tag, 'nav', 'Personal works provides category shortcuts');
   assert.equal(indie.parent?.attrs.id,'steam-games');
-  assert.deepEqual(nodes(contentBlocks[1],node=>node.tag==='a').map(node=>node.attrs.href),['#mobile-games','#wechat-works','#steam-games','#ai-tools']);
+  assert.deepEqual(nodes(contentBlocks[1],node=>node.tag==='a').map(node=>node.attrs.href),['#mobile-games','#wechat-works','#steam-games','projects/ai-dramas/','#ai-tools']);
   assert.match(textOf(indie), /参与《中国式相亲》期间[^。]*闲暇时间[^。]*一位程序员[^。]*两人团队/u);
   assert.doesNotMatch(textOf(indie), /AI 协作|负责美术|独立完成/u);
   const games = nodes(indie, node => node.tag === 'article');
@@ -1223,7 +1315,7 @@ test('home publishes three landscape covers and seven linked gallery images', as
   const galleryLinks=nodes(gallery,n=>n.tag==='a');
   assert.deepEqual(galleryLinks.map(n=>n.attrs.href),[
     'projects/sheep-match/','projects/my-town/','projects/zuoyaoji-x/','projects/vanity-fair/',
-    '#indie-magicar','#indie-exorcism','projects/crisis-dawn/'
+    'projects/magicar/','projects/exorcism/','projects/crisis-dawn/'
   ]);
   assert.equal(nodes(gallery,n=>n.tag==='p'||n.tag==='article').length,0);
   for(const link of galleryLinks){
@@ -1323,7 +1415,8 @@ test('exorcism retrospective adds scoped planning evidence without claiming all 
   assert.equal(nodes(section,n=>n.tag==='li').length,5);
   for(const term of ['祖玛','卡牌','部位','数值','UI/UE','单局','交接'])assert.ok(textOf(section).includes(term),term);
   assert.match(textOf(section),/AI.*整理/u);
-  assert.match(textOf(section),/不作为.*全部上线.*证明/u);
+  assert.match(textOf(section),/开发阶段的策划案例/u);
+  assert.doesNotMatch(textOf(section),/已全部上线|全部完成上线/u);
   assert.match(textOf(section),/程序.*合作者/u);
   assert.doesNotMatch(textOf(section),/790|1968|0\.2|feishu\.cn|UniREST|结算金额|全部由我完成/u);
   assert.ok(home.html.indexOf('id="exorcism-planning"')>home.html.indexOf('<h4>除灵事务所</h4>'));
@@ -1361,6 +1454,7 @@ test('browser artifacts stay private and the publish tree has no PDF files', asy
 test('every responsive preview candidate exists and retains the reviewed original identity',async()=>{
   const {pages}=await site();
   const manifest=JSON.parse(await readFile(join(root,'assets/optimized/manifest.json'),'utf8'));
+  Object.assign(manifest.images,JSON.parse(await readFile(join(root,'assets/portfolio-media/manifest.json'),'utf8')).images);
   let previews=0;
   for(const current of pages)for(const img of nodes(current.document,n=>n.tag==='img'&&n.attrs['data-original-src'])) {
     previews++;
@@ -1393,5 +1487,45 @@ test('chapter navigation accessible names include their visible chapter number',
   for(const link of nodes(rail,n=>n.tag==='a')) {
     const visible=link.children.filter(n=>typeof n==='string').join('').trim();
     assert.ok(link.attrs['aria-label'].includes(visible),`Accessible name includes ${visible}`);
+  }
+});
+
+test('the shared search index covers all four collections with working destinations', async () => {
+  const {home, projectRecords, companies} = await site();
+  const {buildSearchIndex,skillCount,personalEntries} = await import('../src/discovery.mjs');
+  const rows = JSON.parse(await readFile(join(root,'assets/search-index.json'),'utf8'));
+  assert.deepEqual(rows, buildSearchIndex(home.html));
+  const counts = {'工作经历':companies.length,'职业项目':projectRecords.length,'个人作品':personalEntries(home.html).length,'Skill':skillCount};
+  assert.equal(counts.个人作品,59);
+  const stories=rows.filter(row=>row.group==='个人作品'&&row.detail==='AI互动剧');
+  assert.deepEqual(stories.map(row=>[row.name,row.link]),dramas.map(d=>[d.title,`projects/${d.slug}/`]));
+  for (const [group,n] of Object.entries(counts)) {
+    assert.ok(n > 0);
+    assert.equal(rows.filter(row => row.group === group).length,n,group);
+  }
+  for (const row of rows) {
+    const route = routeFor(row.link,home.path);
+    assert.ok((await stat(join(root,route.path))).isFile(),row.name);
+    if (row.group === 'Skill') {
+      assert.match(route.hash,/^[\w-]+$/);
+      assert.ok((await stat(join(root,'skills/library/notes',route.hash+'.md'))).size > 0,row.name);
+    } else if (route.hash) {
+      assert.ok(home.html.includes('id="'+route.hash+'"'),row.name);
+    }
+  }
+});
+
+test('share cards use real portfolio files and the employer covers are distinct', async () => {
+  const {pages,home,companies} = await site();
+  const cover = doc => doc.html.match(/property="og:image" content="([^"]+)"/)?.[1];
+  assert.match(cover(home),/\/assets\/resume-share\.jpg$/);
+  assert.equal(new Set(companies.map(cover)).size,companies.length);
+  for (const doc of pages) {
+    const link = cover(doc);
+    assert.ok(link,doc.path);
+    assert.equal(new URL(link).origin,new URL(process.env.PORTFOLIO_PUBLIC_URL || 'https://wthpein.cn/').origin,doc.path);
+    const path = decodeURIComponent(new URL(link).pathname);
+    assert.ok(path.includes('/assets/'),doc.path);
+    assert.ok((await stat(join(root,path.slice(path.indexOf('/assets/')+1)))).size > 0,doc.path);
   }
 });

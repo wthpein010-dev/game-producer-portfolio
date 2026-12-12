@@ -1,0 +1,61 @@
+.header-tools,.site-find-open:not([hidden]),.find-row,.find-groups,.find-tips {
+  display:flex; align-items:center; gap:8px
+}
+.site-find-open[hidden] { display:none }
+.site-find-open,.site-finder button {
+  cursor:pointer; font:inherit; font-size:14px; font-weight:600; color:#174b55;
+  padding:0 12px; min-height:42px; border:1px solid #b8cbd5; border-radius:8px; background:#f8fbfe;
+}
+.site-find-open kbd {font:12px/1.6 system-ui; background:#e4eef3; border-radius:4px; padding:0 5px; color:#45626a}
+.site-find-open:hover,.site-finder button:hover {border-color:#174b55}
+body:has(dialog.site-finder[open]) {overflow:hidden}
+dialog.site-finder {
+  width:min(670px,94vw); max-width:none; max-height:88dvh; padding:0; margin:9dvh auto auto;
+  border:1px solid #b8cbd5; border-radius:16px; background:#f8fbfe; color:#153b45;
+  box-shadow:0 18px 80px #102c3c45; font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+}
+.site-finder::backdrop {background:rgba(7,34,42,.57);backdrop-filter:blur(4px)}
+.site-finder .find-inside {padding:18px; display:flex; flex-direction:column; max-height:78dvh; box-sizing:border-box}
+.site-finder .find-row {border-bottom:1px solid #b8cbd5;padding-bottom:12px}
+.site-finder input {display:block; flex:1; min-width:0; width:auto; padding:8px; color:#153b45; background:none; border:0; font-size:18px; outline-offset:1px}
+.site-finder input::placeholder {color:#526f7b}
+.site-finder .find-close {font:26px/1 system-ui; width:42px; padding:0; border:0; background:#e7f0f5}
+.find-groups,.find-tips {flex-wrap:wrap; gap:6px}
+.find-groups {padding:14px 0 10px}
+.find-groups button {border-color:transparent; min-height:38px}
+.find-groups button[aria-pressed=true] {background:#174b55; color:white}
+.site-finder .find-status {color:#4b6570; margin:2px 3px 8px; font-size:13px}
+.find-results {overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable; padding:0 4px}
+.find-tips {padding:5px 0 16px}
+.find-tips button {font-size:13px;font-weight:500;min-height:34px;background:#eef5f8}
+.site-finder .find-results a {
+  display:grid; grid-template-columns:74px minmax(0,1fr); gap:3px 10px; align-items:center;
+  padding:12px 8px; text-decoration:none; color:#153b45; border-top:1px solid #d6e3eb; outline-offset:-2px;
+}
+.site-finder .find-results a:is(:focus,:hover) {background:#e1f0ef}
+.find-results a span {font-size:12px; color:#174b55; text-align:center; border-radius:5px; background:#ddecee; padding:3px; grid-row:span 2}
+.find-results a strong {font-size:16px; line-height:1.5}
+.find-results a small {font-size:13px;color:#4b6570;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1040px){.site-find-open kbd{display:none}}
+@media(max-width:760px){
+  .header-tools{gap:5px}
+  .header-tools .site-find-open{padding:0; width:40px;justify-content:center;min-height:40px}
+  .header-tools .hub-link{font-size:12px;min-height:40px;padding:0 9px}
+  .header-tools .site-find-open span{display:none}
+  dialog.site-finder {margin-top:4dvh; max-height:92dvh}
+  .site-finder .find-inside {padding:12px;max-height:88dvh}
+  .site-finder input {font-size:16px}
+  .site-finder .find-groups {gap:2px; justify-content:space-between; padding-block:6px}
+  .find-groups button {padding:0 5px; font-size:13px}
+  .site-finder .find-results a{grid-template-columns:60px minmax(0,1fr);padding:12px 2px}
+  .site-finder .find-results a small{font-size:12px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .site-finder[open]{animation:finder-in .18s ease-out}
+  @keyframes finder-in {from{opacity:.2;transform:translateY(-8px)}}
+}
+@media print {.header-tools,.site-find-open:not([hidden]),dialog.site-finder{display:none}}
+.reading-progress {position:fixed;z-index:70;top:0;left:0;width:100%;height:3px;pointer-events:none;background:linear-gradient(90deg,#174b55 30%,#3b8584 70%,#c04926);transform-origin:0 0;transform:scaleX(0)}
+@media print {.reading-progress {display:none}}
+.reading-progress {position:fixed;z-index:70;top:0;left:0;width:100%;height:3px;pointer-events:none;background:linear-gradient(90deg,#174b55 30%,#3b8584 70%,#c04926);transform-origin:0 0;transform:scaleX(0)}
+@media print {.reading-progress {display:none}}

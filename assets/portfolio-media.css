@@ -1,0 +1,56 @@
+/* A clip is an optional overlay. The linked cover always sets the layout. */
+.clip-host, .clip-link { position: relative; }
+.clip-link .clip-video {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: rgb(8 25 30 / 70%);
+  opacity: 0;
+}
+.clip-video.is-playing { opacity: 1; }
+.clip-host .clip-toggle {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  min-width: 50px;
+  min-height: 28px;
+  padding: 4px 9px;
+  border-radius: 99px;
+  border: 1px solid rgb(255 255 255 / 55%);
+  color: white;
+  background: rgb(12 42 49 / 84%);
+  font: 600 12px/1.4 system-ui, sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+.clip-toggle::before {
+  content: "";
+  width: 8px;
+  height: 10px;
+  background: currentColor;
+  clip-path: polygon(0 0,100% 50%,0 100%);
+}
+.clip-toggle[aria-pressed="true"]::before {
+  clip-path: none;
+  width: 8px;
+  height: 8px;
+}
+.clip-host .clip-toggle:is(:hover,:focus-visible) { background: var(--plum); }
+.clip-host .clip-toggle:focus-visible { outline: 3px solid white; outline-offset: 2px; }
+@media (pointer: coarse) {
+  .clip-host .clip-toggle::after { content: ""; position: absolute; inset: -8px 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .clip-video { transition: opacity .18s ease-out; }
+}
+@media print {
+  .clip-host .clip-toggle, .clip-host video { display: none; }
+}

@@ -203,7 +203,16 @@
     event.preventDefault();
     image.src=link.href;image.alt=img.alt;
     caption.textContent=link.closest('figure').querySelector('figcaption')?.textContent || img.alt;
+    const box=img.getBoundingClientRect();
     original.href=link.href;close.after(image);dialog.showModal();
+    if (!reduced.matches && dialog.animate && box.width) {
+      const current=dialog.getBoundingClientRect();
+      const x=box.left+box.width/2-current.left-current.width/2;
+      const y=box.top+box.height/2-current.top-current.height/2;
+      const scale=Math.min(1,Math.max(.35,box.width/current.width));
+      dialog.animate([{transform:'translate('+x+'px,'+y+'px) scale('+scale+')',opacity:.2},{transform:'none',opacity:1}],
+        {duration:245,easing:'cubic-bezier(.2,.8,.25,1)'});
+    }
   });
 
   let printState=[];

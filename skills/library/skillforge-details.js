@@ -7,7 +7,15 @@ const guideDetails = {
       "repository": "gamedev-skills/awesome-gamedev-agent-skills",
       "revision": "38c4a0267b7fc7e454a53186992ba30d209f04ac",
       "sourcePath": "skills/disciplines/game-ui-ux/SKILL.md"
-    }
+    },
+    "project": "《危机曙光》",
+    "example": "背包只留了一个小格，详情面板却需要精确数量。我把中英文单位、紧凑格缩写和完整数字拆开规定，验收时对照同一件物品，看切换语言和面板后数量是否还读得准。",
+    "path": "projects/crisis-dawn/#hero-numbers",
+    "imageSrc": "media/crisis.webp",
+    "alt": "危机曙光 PC 端公开画面",
+    "caption": "《危机曙光》 · PC 端界面 · 项目公开画面",
+    "width": 960,
+    "height": 540
   },
   "gh-balance-check": {
     "original": {
@@ -17,7 +25,15 @@ const guideDetails = {
       "repository": "donchitos/claude-code-game-studios",
       "revision": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
       "sourcePath": ".claude/skills/balance-check/SKILL.md"
-    }
+    },
+    "project": "《作妖计》",
+    "example": "魔罩进阶面板并排列出当前与下一级的吸收伤害值。检查这条成长线时，可以把相邻两级的增量和材料成本放在一起看，再分别核对材料不足、可进阶、已满级时的提示。",
+    "path": "projects/zuoyaoji-x/#zuoyao-shield",
+    "imageSrc": "../../assets/optimized/project-design/zuoyaoji-x/shield-annotated.png-bf3daaca7fdd3291-480.webp",
+    "alt": "完整魔罩界面说明，含阵位切换、角色动画、属性对比、材料需求、进阶与返回",
+    "caption": "《作妖计》 · 魔罩进阶 · 历史交互设计稿",
+    "width": 1198,
+    "height": 1005
   },
   "gh-playtest-report": {
     "original": {
@@ -27,7 +43,15 @@ const guideDetails = {
       "repository": "donchitos/claude-code-game-studios",
       "revision": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
       "sourcePath": ".claude/skills/playtest-report/SKILL.md"
-    }
+    },
+    "project": "《羊了个羊：对对碰》",
+    "example": "把一局录屏停在槽位快满的时候，记下棋盘还露着哪些牌、下一步能配哪一对。复看时就能区分两种反馈，一种是没有合适的选择，另一种是有解但玩家没看清。",
+    "path": "projects/sheep-match/#sheep-playtest",
+    "imageSrc": "../../assets/project-design/sheep-match/slot-frame-75.jpg?v=6c368020f532",
+    "alt": "线上游戏的槽位占用与剩余棋盘",
+    "caption": "《羊了个羊：对对碰》 · 槽位与剩余牌面 · 正式版录屏",
+    "width": 720,
+    "height": 1350
   },
   "gh-unity-build-size": {
     "original": {
@@ -37,7 +61,15 @@ const guideDetails = {
       "repository": "gamedev-skills/awesome-gamedev-agent-skills",
       "revision": "38c4a0267b7fc7e454a53186992ba30d209f04ac",
       "sourcePath": "skills/unity/unity-build-size/SKILL.md"
-    }
+    },
+    "project": "《环环小憩》",
+    "example": "精简运行时资源后，Android 0.5.1 的 ARM64 本地测试包从 112.05 MB 降到 69.39 MB。复测时还要分别打开普通关、每日挑战和换装，确认减掉的资源没有影响这些入口。",
+    "path": "projects/ring-haven/",
+    "imageSrc": "../../assets/ring-haven/normal.webp",
+    "alt": "环环小憩普通关完整棋盘，多枚彩色圆环通过开口与连接关系形成解谜目标",
+    "caption": "《环环小憩》 · 普通关棋盘 · Unity 0.5.0 编辑器演示",
+    "width": 640,
+    "height": 1138
   },
   "gh-pixijs-performance": {
     "original": {
@@ -309,7 +341,15 @@ const guideDetails = {
       "repository": "pixijs/pixijs-skills",
       "revision": "d87a2c50b5ab022e60365827854923bd9d1de48f",
       "sourcePath": "skills/pixijs/references/events.md"
-    }
+    },
+    "project": "《拼拼不烧心》",
+    "example": "两块碎片拼合后，玩家拖动的是整个小组。把这个手势放到网页端做练习时，可以分别在原格、相邻格和棋盘外松手，检查是否只移动一次、有没有残留的选中状态。",
+    "path": "projects/taptap-jigmeme/#gameplay",
+    "imageSrc": "../../assets/taptap/jigmeme/android-060/zh-after-deal.webp",
+    "alt": "第一关棋盘展开后等待拼合的橘猫碎片",
+    "caption": "《拼拼不烧心》 · 拼合与整组拖动 · 拼图棋盘",
+    "width": 1080,
+    "height": 1920
   },
   "gh-pixijs-scene-core-concepts": {
     "context": "定位游戏对象在错误层级显示、变换不对、遮罩失效或生命周期异常。",
@@ -526,7 +566,15 @@ const guideDetails = {
       "用手柄方向输入规划，可区分正常、聚焦和禁用态后再验证键盘和触控。",
       "在最低目标配置和不同显示比例上测试文字可读性、色对比、安全区和提示动画。"
     ],
-    "check": "首次进入的用户能在目标设备找到关键状态，独立完成操作及回退。"
+    "check": "首次进入的用户能在目标设备找到关键状态，独立完成操作及回退。",
+    "project": "《为你赋诗》",
+    "example": "来信只突出当前段落，前后文留作线索。字块填入后在原位淡出，旁边的字不重新排队，玩家发现填错时就能沿着刚才的视线，把未锁定的字点回字盘。",
+    "path": "projects/poetry-letters/#case-2",
+    "imageSrc": "../../assets/optimized/poetry-letters/cover.webp-da5f1d96ef6b3f64-960.webp",
+    "alt": "书信首页、三行字盘和完成后的信件",
+    "caption": "《为你赋诗》 · 读信、填字和完成 · 0.6.4 界面一览",
+    "width": 960,
+    "height": 540
   },
   "ssh2-pixel-art-sprites": {
     "context": "适用于画低分辨率人物、物件、连续动作帧或能拼接的游戏图块。",
@@ -932,7 +980,15 @@ const guideDetails = {
       "复用高频对象前，列出归还时需复位的可视、物理、碰撞和计时状态。对象隐藏后仍可能收到回调，让逻辑先判断对象是否活跃。",
       "为存档定义版本、字段和范围检查，先写临时文件再替换正式文件。加载、保存或删除失败分别向玩家给出可恢复状态。"
     ],
-    "check": "验证初始状态、快速重复切换和复用对象的停用行为。用旧版、损坏和正常存档测试回读，性能差异通过 Profiler 复核。"
+    "check": "验证初始状态、快速重复切换和复用对象的停用行为。用旧版、损坏和正常存档测试回读，性能差异通过 Profiler 复核。",
+    "project": "《又没Token了！》",
+    "example": "接单后先扣额度，委托收入到日结才入账。用这个流程检查状态切换时，可以连续触发两次收工，核对日期只推进一天、存款只结算一笔，再重进确认账单与余额对得上。",
+    "path": "projects/token-game/#token-game-day",
+    "imageSrc": "../../assets/token-game/settlement.webp",
+    "alt": "日结账单显示实际到账金额与计算过程",
+    "caption": "《又没Token了！》 · 工作室日结 · 游戏界面",
+    "width": 1280,
+    "height": 800
   },
   "gh-factorio-ai-companion": {
     "context": "了解 Factorio 模组从游戏聊天到外部 MCP 工具的双向信息流程，可作为本地原型架构参考。",
@@ -960,5 +1016,95 @@ const guideDetails = {
       "第一轮出来后检查轮廓和背景，调整单个关键变量重试。透明底图片再经过图像编辑器或引擎复核。"
     ],
     "check": "放到实际卡面或场景里预览，主体不被裁切，边缘没有白晕，成组资产在相同缩放时容易辨认。"
+  },
+  "sm-level-design": {
+    "project": "《落狱杀阵》",
+    "example": "在熔炉监区的白模里，先从俯视图找主路和奖励支路，再切到三维视角看平台落点。双开关都亮了，玩家站的位置能否看见门打开？这比单独验证开门信号更能说明路线是否清楚。",
+    "path": "projects/luoyu-killing-array/#case-5",
+    "imageSrc": "../../assets/luoyu-killing-array/editor.webp",
+    "alt": "三维白模编辑器中的熔炉监区示例，标出高低平台、区域和机关节点",
+    "caption": "《落狱杀阵》 · 关卡白模 · 熔炉监区编辑器",
+    "width": 960,
+    "height": 650
+  },
+  "gh-tycoon-game-economy-design-agent-skill": {
+    "project": "《我的小镇》",
+    "example": "小卖部有空货架，食品加工厂却可能还没出货。复盘时从一份货物的成本、售价和数量算起，再把加工时间、上架容量和到店人数放进同一轮经营，找出究竟是哪一步限制了收入。",
+    "path": "projects/my-town/#town-economy",
+    "imageSrc": "../../assets/optimized/project-design/my-town/town-supply-annotated.png-fb19b0c7728aca22-960.webp",
+    "alt": "带箭头和旁注的店铺供应设计稿，说明在售和待上架、工厂材料与货物升级状态",
+    "caption": "《我的小镇》 · 进货与生产 · 历史交互设计稿",
+    "width": 2459,
+    "height": 615
+  },
+  "ssh2-game-design-theory": {
+    "project": "《中国式相亲》",
+    "example": "在城里交谈招募会员，回会所对照双方诉求，再安排席位观察结果。若现有会员里找不到合适人选，下一次出门就有了明确目标。这样，城市探索和会所经营就能彼此推动。",
+    "path": "projects/matchmaking-inc/#matchmaking-club-visuals",
+    "imageSrc": "../../assets/optimized/project-design/matchmaking-inc/match-state.webp-4c39ff26272fbf30-960.webp",
+    "alt": "双人匹配界面上下对照，展示候选列表、条件勾选和安排按钮的可用与置灰状态",
+    "caption": "《中国式相亲》 · 从待选到入座 · 团队界面效果图",
+    "width": 1980,
+    "height": 1904
+  },
+  "game-design-documentation": {
+    "project": "《名利游戏》",
+    "example": "两个对话选项通向不同片段，汇合后还要读一次前置条件才能决定结局。写规则时把“本轮选了什么”和“此前获得了什么”分两栏，测试时就能逐一核对四种组合。",
+    "path": "projects/vanity-fair/#vanity-branch-decision",
+    "imageSrc": "../../assets/project-design/vanity-fair/branch-decision-reviewed.webp",
+    "alt": "对话选择进入两个分支，汇合后根据状态判定进入两种结算",
+    "caption": "《名利游戏》 · 对话分支与结算 · 脱敏流程图",
+    "width": 688,
+    "height": 822
+  },
+  "sm-develop-web-game": {
+    "project": "《弹幕怪物工厂》",
+    "example": "拼装工坊允许观众在截止前改票。复测时可固定同一位观众，先投潮鳞再改投赤鳞，对照旧票是否撤回、领先材料是否随之变化，再和最后亮相的部件核对。",
+    "path": "projects/monster-workshop/#case-3",
+    "imageSrc": "../../assets/monster-workshop/workshop-vote-landscape.webp",
+    "alt": "横屏观众采集画面，新一单展示三张头部候选卡和上一单成品摘要",
+    "caption": "《弹幕怪物工厂》 · 工坊投票 · Web 本机演示",
+    "width": 960,
+    "height": 540
+  },
+  "gh-godot-master": {
+    "project": "《影逝之境》",
+    "example": "前两击共用一套起手，第三击才按方向分成常规收尾、追击和退身。用这一段练习拆分角色职责时，可以让输入层记录方向，动作层判断衔接时机，再由表现层按命中结果给出反馈。",
+    "path": "projects/fading-shadows/#fading-combat",
+    "imageSrc": "../../assets/fading-shadows/hit-feedback-034.webp",
+    "alt": "影逝之境两名侠客近身交手，三帧并排展示普通受击后的姿态变化",
+    "caption": "《影逝之境》 · 普攻命中反馈 · 开发版动作对照",
+    "width": 900,
+    "height": 210
+  },
+  "ssh2-unity-developer": {
+    "project": "《我就开个夜班车！》",
+    "example": "从线路图回跳，现金、车权和人物关系需要回到当时，已经收录的结局却要保留。可以把这两类数据分别写成回归检查，按同一路线重玩，再换一个选择核对变化。",
+    "path": "projects/night-shift-driver/#case-3",
+    "imageSrc": "../../assets/optimized/night-shift-driver/route-map.webp-5d41f97babad4842-960.webp",
+    "alt": "Unity 早期章节线路界面，上方可切换五章，图中标出已走、当前、未达和结局节点",
+    "caption": "《我就开个夜班车！》 · 章节线路 · Unity 早期实机",
+    "width": 1920,
+    "height": 1080
+  },
+  "gh-game-design-skills-bundle": {
+    "project": "《Wordvillas》",
+    "example": "锦标赛把拼词、收集蝴蝶、阶段领奖和赛季排名连在一起。评审时分别站在两类玩家的角度看结算页，冲榜的人能否看到名次，暂时追不上榜首的人能否看懂下一份阶段奖励还差多少。",
+    "path": "projects/word-villas/#word-tournament-excerpt",
+    "imageSrc": "../../assets/optimized/project-design/word-villas/championship-annotated.png-519bfebb074f4302-480.webp",
+    "alt": "锦标赛界面流程，包含活动预热、排行榜、关卡、奖励、兑换和赛季展示",
+    "caption": "《Wordvillas》 · 锦标赛 · 历史交互设计稿",
+    "width": 1908,
+    "height": 1120
+  },
+  "gh-game-automation": {
+    "project": "《停播之前》",
+    "example": "先在影片里做一次选择，再从线路图重进刚才的节点。核对镜头是否回到了等待选择的时刻，改选另一条路后，已走过的分支和新增结局也应该能在图上分别找到。",
+    "path": "projects/before-sign-off/#story-map",
+    "imageSrc": "../../assets/optimized/before-sign-off/story-map.webp-4e038e31427a9ec4-960.webp",
+    "alt": "第一章线路图显示可回溯的选择、正片之间的连线与分支结局",
+    "caption": "《停播之前》 · 线路回看 · Windows 实机",
+    "width": 1920,
+    "height": 1080
   }
 };

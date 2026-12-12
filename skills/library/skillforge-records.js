@@ -8,10 +8,7 @@ const existingRecords = {
       '把血量、计时和提示放进安全区。弹层打开时指定首个焦点，关闭后把焦点还给原界面。',
       '用屏幕栈管理弹层与返回。订阅事件更新 HUD 时，在开始监听时先填一次当前值。'
     ],
-    check:'用目标设备上最窄和最宽的屏幕分别走一遍菜单，核对弹窗能否退出、焦点能否回到原按钮。',
-    project:'《危机曙光》',example:'已有署名的中英文数字显示规范与 QA 检查点，可对照界面规则的写法。',
-    image:'crisis.webp',alt:'危机曙光项目公开画面',caption:'《危机曙光》项目画面 · 具体规则见案例',
-    width:960,height:540,path:'projects/crisis-dawn/#hero-numbers'
+    check:'用目标设备上最窄和最宽的屏幕分别走一遍菜单，核对弹窗能否退出、焦点能否回到原按钮。'
   },
   theory: {
     category:'docs',id:'game-design-theory',title:'玩法结构与核心循环',author:'pluginagentmarketplace',source:'ssh2-game-design-theory',
@@ -33,9 +30,7 @@ const existingRecords = {
       '从构建报告找出体积占比最高的资源，按影响逐项处理纹理、音频和内嵌资源。',
       '用干净目录重打同一目标构建，测同一个文件，并启动到实际玩法验证。'
     ],
-    check:'分别记录渠道下载包和构建报告的未压缩大小。比较前后包体时始终用同一口径。',
-    project:'《环环小憩》',example:'Android 0.5.1 ARM64 本地测试包从 112.05 MB 降到 69.39 MB。',
-    path:'projects/ring-haven/'
+    check:'分别记录渠道下载包和构建报告的未压缩大小。比较前后包体时始终用同一口径。'
   },
   character: {
     category:'art',id:'character-design-sheet',title:'角色设定图',author:'inferen-sh',source:'sm-character-design-sheet',

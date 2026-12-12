@@ -1,8 +1,10 @@
+import {silkImages,silkSeven} from './silk-seven.mjs';
+import {dramaCardLinks,dramaCrumb,dramaFooter,dramaPreview,isDrama} from './ai-dramas.mjs';
 import {renderAiGameCard} from './ai-game-card.mjs';
 import recentMedia from './portfolio-recent-media.json' with {type:'json'};
 import nightShiftMedia from '../assets/night-shift-driver/media.json' with {type:'json'};
 
-const media = {...recentMedia, 'night-shift-driver':nightShiftMedia.images};
+const media = {...recentMedia, 'night-shift-driver':nightShiftMedia.images, 'silk-seven':silkImages};
 
 export const recentGames = [
   {
@@ -67,21 +69,22 @@ export const recentGames = [
   },
   {
     slug:'night-shift-driver', title:'我就开个夜班车！', genre:'都市互动剧 / 剧情选择与赛车',
-    summary:'你是港城的夜班拖车司机。午夜前，要么跑出足够的奖金赎回家里的旧拖车，要么另想办法保住明晚的生计。接单、借车、出赛，每一个答应下来的承诺都会影响下一趟车。',
-    tags:['剧情分支','三车道赛车','线路回跳'], status:'Unity · 可玩剧情原型',
-    heroShot:'hero',
+    summary:'午夜前凑齐 8,000 元，周野就能保住家里唯一的拖车。隔壁热身赛的冠军奖金刚好够数。可要是现在签字封车，连参赛的车都未必借得到。',
+    tags:['剧情分支','三车道赛车','线路回跳'], status:'Unity · 可玩剧情原型', heroShot:'hero',
     sections:[
-      ['午夜一到，这辆车就要易主','父亲把家里唯一的拖车送去拍卖，午夜前交 8,000 元能撤拍，隔壁热身赛的冠军奖金也正好是 8,000 元。玩家先决定去公开清点还是到后台验车，再选跑比赛、借车或接班。手里的车、钱和答应过的事，会决定下一单还能怎么接。',['scene-reference','choice'],'夜班开局'],
-      ['比赛结果会写进下一场戏','三条车道上可以左右换道、踩刹车过判定点。比赛打完直接回到剧情，实测胜利分支会到账 8,000 元，改变序章能走的路线。也能选剧情模式，把注意力留给故事里的取舍。',['race','race-reference'],'赛车与赛果'],
-      ['重回分歧点，看看另一种选择','从序章到第四章，线路图标出走过的节点、可重试的分歧和锁定结局。试另一条路时，会恢复当时的现金、车权和关系状态，已收录的结局留在图鉴。这样既能看见一个承诺后来影响了谁，也能回到当初再选一次。',['route-map','season-map'],'线路回看'],
-      ['给关键抉择留一段等得住的镜头','正式影片按前情、选择等待和结果片段拆分。等玩家做决定时，让街边的灯光、人物反应和环境声维持场景，选定后接到对应结果。当前 Unity 原型已接入文字剧情、选择和赛车，章节路线按五章组织。桥脚街的湿路、店灯和人物站位，是拍摄夜景时要延续的要素。',['night-street'],'场景与影片设计'],
+      ['午夜一到，这辆车就要易主','25 岁的夜班司机周野赶到拍卖场，父亲已经签字把旧拖车送拍。检录灯亮了，车里还有别人暂放的东西。交割桌上有四种处理办法，可以逐件签收，也可以先封车。前一个镜头让玩家算出赎车差多少钱，后一个镜头让他看清，赶着参赛可能耽误谁的事。',['scene-reference','choice'],'午夜落槌'],
+      ['两次到场，为什么还是丢了单？','把旧回单和签注送上桌，镜头停在原地，问题变成「哪张纸能签」。旧菜市的回单上，父子俩在 03:18 和 03:42 两次到场，03:55 交清。翻到背面才发现，第二天要同时出三辆车，而他们只有一辆。玩家记下凭据后，查过的选项就会收起，剩下的决定交还给玩家。',['receipt-choice','receipt-clue'],'回单追问'],
+      ['一张封条，断了借车的路','选「先封车，稍后补还工具」，梁栀的工具会一起封在车里。没有工具，车棚就没法完成复验。周野借不到赛车，故事走向《空掉的工具格》。从线路图回到交割桌，现金、车权和人物关系都会回到当时的状态。玩家可以放心尝试其他路线，已收录的结局依然保留。',['tool-ending','route-map'],'分支回看'],
+      ['一场比赛，决定明晚还有没有车开','港灯杯热身赛把换道和刹车放进三条车道。选关时能看到八道门的位置，其中两处要刹车。玩家既可以自己跑，也可以选剧情模式。拿下冠军，8,000 元就会记到周野账上。下一场戏读取这笔现金，判断他能否在午夜前把车赎回来。',['race','race-reference'],'赛车与赛果'],
+      ['答应了 23:40 留车，暴潮来了怎么办？','周野答应给罗玫留一辆车，她就会撤掉原来的司机。等到暴潮来临，景区客户也要求优先派车，玩家要决定把车开向哪里。五章故事把早先的承诺留到有代价时再兑现。当前 Unity 原型可体验文字剧情、分支和赛车。影片按前情、等待和结果分段设计，用桥脚街的店灯、湿路与人物站位衔接不同镜头。',['season-map','night-street'],'承诺与场景'],
     ],
   },
+  silkSeven,
 ];
 
 export function renderRecentGameEntry(game, {legacyAnchor} = {}) {
   return renderAiGameCard({id:game.slug,title:game.title,description:game.summary,
-    tags:game.tags,status:game.status,href:`projects/${game.slug}/`,secondaryLink:game.secondaryLink,legacyAnchor});
+    tags:game.tags,status:game.status,href:`projects/${game.slug}/`,...(isDrama(game.slug)?dramaCardLinks(game.slug):{secondaryLink:game.secondaryLink}),legacyAnchor});
 }
 
 export function renderRecentGameBody(game,e) {
@@ -107,12 +110,12 @@ export function renderRecentGameBody(game,e) {
   const relatedLink = game.secondaryLink
     ? `<p class="taptap-hero-actions"><a class="text-link" href="${e(game.secondaryLink.href)}">${e(game.secondaryLink.label)} <span aria-hidden="true">↗</span></a></p>`
     : '';
-  const heading = `<header class="detail-hero"><p class="eyebrow">${e(game.genre)}</p><h1>${e(game.title)}<span class="title-dot">.</span></h1><p class="detail-lede">${e(game.summary)}</p><p class="record-source">${e(game.status)}</p>${relatedLink}</header>`;
+  const heading = `<header class="detail-hero"><p class="eyebrow">${e(game.genre)}</p><h1>${e(game.title)}<span class="title-dot">.</span></h1><p class="detail-lede">${e(game.summary)}</p><p class="record-source">${e(game.status)}</p>${isDrama(game.slug)?dramaPreview(game.slug):relatedLink}</header>`;
   const hero = game.heroShot ? `<div class="recent-game-visual">${heading}${figure(game.heroShot,{featured:true})}</div>` : heading;
   const navigation = sectionLinks ? `    <nav class="taptap-section-nav" aria-label="玩法导览">${sectionLinks}</nav>\n` : '';
   return `<main id="main" class="detail-main wrap ring-haven-page">
-    <nav class="breadcrumbs" aria-label="面包屑"><a href="../../index.html#${e(game.slug)}" data-return-home>返回个人作品</a><span aria-hidden="true">/</span><span>${e(game.title)}</span></nav>
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="../../index.html#${e(game.slug)}" data-return-home>返回个人作品</a><span aria-hidden="true">/</span>${isDrama(game.slug)?dramaCrumb(game.slug):''}<span>${e(game.title)}</span></nav>
     ${hero}
 ${navigation}    ${game.compactGallery ? `<div class="ring-haven-section ring-haven-pair">${sections}</div>` : sections}
-  </main>`;
+${isDrama(game.slug)?'    '+dramaFooter(game.slug)+'\n':''}  </main>`;
 }

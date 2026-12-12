@@ -8,6 +8,10 @@ const attributes=tag=>Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(?:"(
 const hasClass=(nodes,name)=>nodes.some(node=>(node.attrs.class||'').split(/\s+/).includes(name));
 
 function imageSizes(nodes,entry) {
+  if(hasClass(nodes,'reel-switch'))return '(max-width: 730px) 30vw, 136px';
+  if(hasClass(nodes,'scene-stage') || nodes.some(n=>'data-result' in n.attrs))return '(max-width: 860px) 94vw, min(60vw, 760px)';
+  if(hasClass(nodes,'scene-frames'))return '(max-width: 730px) 94vw, min(30vw, 390px)';
+  if(nodes.some(n=>n.attrs.id==='ai-dramas')&&hasClass(nodes,'ai-game-cover'))return '(max-width: 620px) calc(100vw - 44px), (max-width: 1000px) 46vw, 384px';
   if(hasClass(nodes,'taptap-cover')) {
     const landscape=nodes.some(node=>node.attrs['data-shot-format']==='landscape');
     return `(max-width: 620px) calc(100vw - 85px), ${landscape?'366px':'240px'}`;
